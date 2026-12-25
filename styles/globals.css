@@ -415,3 +415,16 @@ h1{line-height:1.25}h2{line-height:1.35}
   .corner-motif{width:20px;height:20px;font-size:11px;top:17px}
   .corner-motif-left{left:8px}.corner-motif-right{right:8px}
 }
+
+/* Floating return-to-playing-line button */
+.return-to-active{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:60;
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.65rem 1.15rem;border-radius:999px;border:1px solid rgba(255,255,255,.5);
+  background:linear-gradient(145deg,#00c389,#007a5c);color:#ffffff;
+  font-size:.9rem;font-weight:700;box-shadow:0 12px 32px rgba(0,95,71,.45);
+  animation:returnIn .3s cubic-bezier(.22,1,.36,1);
+}
+.return-to-active:hover{transform:translateX(-50%) translateY(-2px)}
+.return-to-active:active{transform:translateX(-50%) scale(.97)}
+@keyframes returnIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%)}}
