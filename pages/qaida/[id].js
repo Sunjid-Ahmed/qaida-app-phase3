@@ -148,7 +148,14 @@ export default function LessonPage() {
       <Link href="/qaida" className="text-xs opacity-60 underline">
         ← পাঠ তালিকা
       </Link>
-      <h1 className="text-xl font-semibold mt-1 mb-1">{lesson.titleBn}</h1>
+      <div className="surah-panel">
+        <div className="surah-panel-ornament" aria-hidden="true">✦ ✦ ✦</div>
+        <h1 className="surah-panel-title">{lesson.titleBn}</h1>
+        <svg className="surah-panel-mosque" viewBox="0 0 720 90" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="rgba(0,95,71,.55)" d="M0 90 L0 74 L46 74 L46 58 L52 58 L52 44 L56 34 L60 44 L60 58 L66 58 L66 74 L118 74 C118 56 132 48 146 42 L146 34 L150 26 L154 34 L154 42 C168 48 182 56 182 74 L236 74 L236 62 L242 62 L242 40 L247 28 L252 40 L252 62 L258 62 L258 74 L300 74 C300 48 324 34 352 26 L352 16 L360 6 L368 16 L368 26 C396 34 420 48 420 74 L462 74 L462 62 L468 62 L468 40 L473 28 L478 40 L478 62 L484 62 L484 74 L538 74 C538 56 552 48 566 42 L566 34 L570 26 L574 34 L574 42 C588 48 602 56 602 74 L654 74 L654 58 L660 58 L660 44 L664 34 L668 44 L668 58 L674 58 L674 74 L720 74 L720 90 Z" />
+          <path fill="rgba(0,95,71,.55)" d="M366 2 a7 7 0 1 0 6 11 a5.6 5.6 0 1 1 -6 -11 Z" />
+        </svg>
+      </div>
       {lesson.needsReview && (
         <p className="text-xs text-gold mb-4">
           ⚠️ এই পাঠের বাংলা উচ্চারণ ও তাজবীদ নোট এখনো একজন যোগ্য ক্বারী কর্তৃক পর্যালোচিত
@@ -157,7 +164,7 @@ export default function LessonPage() {
       )}
 
       {mode === "lines" && (
-        <>
+        <div className="reader-shell">
           <DisplayToggles prefs={prefs} showMeaningToggle={false}>
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-1">
@@ -214,7 +221,7 @@ export default function LessonPage() {
           >
             কুইজ শুরু করুন
           </button>
-        </>
+        </div>
       )}
 
       {mode === "quiz" && <QuizPlayer quiz={lesson.quiz} onFinish={finishQuiz} />}
