@@ -52,8 +52,10 @@ export default function AyahRow({
           : "border-teal/20 dark:border-gold-soft/20"
       }`}
     >
+      <span className="corner-motif corner-motif-left" aria-hidden="true">✦</span>
+      <span className="corner-motif corner-motif-right" aria-hidden="true">✦</span>
       <div className="flex items-start justify-between gap-3">
-        <span className="text-xs opacity-50 mt-1">{ayah.verseNumber}</span>
+        <span className="ayah-badge" aria-label={`আয়াত ${ayah.verseNumber}`}>{ayah.verseNumber}</span>
 
         {scriptMode === "tajweed" ? (
           <div

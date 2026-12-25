@@ -50,6 +50,8 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
           : "border-teal/20 dark:border-gold-soft/20"
       }`}
     >
+      <span className="corner-motif corner-motif-left" aria-hidden="true">✦</span>
+      <span className="corner-motif corner-motif-right" aria-hidden="true">✦</span>
       <div className="flex flex-col items-center text-center gap-1">
         <div className="arabic-text text-4xl">{line.arabic}</div>
         {showPronunciation && (
