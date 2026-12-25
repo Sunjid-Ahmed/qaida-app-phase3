@@ -62,7 +62,7 @@ export default function Layout({ children }) {
       <footer className="developer-footer">
         <div className="islamic-divider" aria-hidden="true"><span>✦ ✦ ✦</span></div>
         <section className="developer-card" aria-label="Developer">
-          <p className="developer-name">Sunjid Ahmed Siyem</p>
+          <p className="developer-name">Developed By : Sunjid Ahmed Siyem</p>
           <div className="developer-links">
             <a
               className="developer-link"
