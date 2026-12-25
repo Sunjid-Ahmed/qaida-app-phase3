@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/router";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   fetchChapterVerses,
   fetchTajweedBySurah,
@@ -9,6 +10,14 @@ import {
 import AyahRow from "./AyahRow";
 import AttributionFooter from "./AttributionFooter";
 import DisplayToggles, { useDisplayPrefs } from "./DisplayToggles";
+import { useAudio } from "./AudioProvider";
+
+// Playback itself lives in the global AudioProvider (single <audio>
+// element above the page tree), so a surah keeps playing — with the top
+// mini player visible — when the user navigates to the dashboard or any
+// other page. This reader only builds the queue, mirrors the shared
+// state (repeat / slow / auto-play controls stay in sync with the mini
+// player), and auto-scrolls the active ayah into view line by line.
 
 export default function SurahReader({
   chapterNumber,
@@ -19,47 +28,48 @@ export default function SurahReader({
   hideIntro, // suppress the translator-note paragraph (for repeated sections on a Juz page)
   hideTitle, // suppress the <h1> (Juz page renders its own heading per section)
 }) {
+  const router = useRouter();
+  const audio = useAudio();
   const [verses, setVerses] = useState(null);
   const [tajweedMap, setTajweedMap] = useState({});
-  const [audioData, setAudioData] = useState(null);
+  const [ayahAudio, setAyahAudio] = useState({});
+  const [segments, setSegments] = useState({});
   const [error, setError] = useState(null);
   const [scriptMode, setScriptMode] = useState("indopak"); // indopak | tajweed
-
-  const [currentVerseKey, setCurrentVerseKey] = useState(null);
-  const [activeWordIndex, setActiveWordIndex] = useState(null);
-  const [repeatCount, setRepeatCount] = useState(1);
-  const [slow, setSlow] = useState(false);
-  const [autoPlay, setAutoPlay] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const prefs = useDisplayPrefs();
 
-  const audioRef = useRef(null);
-  const repeatsLeftRef = useRef(0);
-  const autoPlayRef = useRef(false);
-  const versesRef = useRef(null);
-  const audioDataRef = useRef(null);
-  const ayahAudioRef = useRef({});
-  const modeRef = useRef(null); // 'ayah' | 'word'
-  const preloadRef = useRef(null);
+  const returnHref = router.asPath.split("#")[0];
+  const queueId = `${returnHref}|${chapterNumber}|${ayahRange ? `${ayahRange.start}-${ayahRange.end}` : "full"}`;
 
-  useEffect(() => {
-    autoPlayRef.current = autoPlay;
-  }, [autoPlay]);
+  const queue = useMemo(() => {
+    if (!verses) return null;
+    return {
+      queueId,
+      chapterNumber,
+      titleBn: nameBn || `সূরা ${chapterNumber}`,
+      returnHref,
+      items: verses.map((v) => ({
+        verseKey: v.verseKey,
+        verseNumber: v.verseNumber,
+        url: ayahAudio[v.verseKey] || null,
+        startMs: segments[v.verseKey]?.startMs || 0,
+        segments: segments[v.verseKey]?.segments || [],
+        words: v.words,
+      })),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verses, ayahAudio, segments, queueId, chapterNumber, returnHref]);
 
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.playbackRate = slow ? 0.7 : 1;
-  }, [slow]);
+  const isThisQueue = audio.now?.queueId === queueId;
+  const currentVerseKey = isThisQueue ? audio.now.verseKey : null;
+  const activeWordIndex = isThisQueue ? audio.now.activeWordIndex : null;
+  const isPlaying = isThisQueue && audio.isPlaying;
 
+  // Bangla name can arrive after playback started — keep mini player fresh.
   useEffect(() => {
-    function onKey(e) {
-      if (e.code !== "Space") return;
-      const tag = e.target?.tagName;
-      if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(tag)) return;
-      if (togglePauseResume()) e.preventDefault();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+    if (nameBn) audio.updateTitle(queueId, nameBn);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nameBn, queueId]);
 
   useEffect(() => {
     if (!chapterNumber) return;
@@ -72,18 +82,16 @@ export default function SurahReader({
       fetchChapterAudioWithSegments(chapterNumber).catch(() => null), // timing only
       fetchAyahAudio(chapterNumber),
     ])
-      .then(([v, tajweed, audio, ayahAudio]) => {
+      .then(([v, tajweed, chapterAudio, ayahAudioMap]) => {
         if (!active) return;
         const filtered = ayahRange
           ? v.filter((a) => a.verseNumber >= ayahRange.start && a.verseNumber <= ayahRange.end)
           : v;
         setVerses(filtered);
-        versesRef.current = filtered;
         setTajweedMap(tajweed);
-        setAudioData(audio);
-        audioDataRef.current = audio;
-        ayahAudioRef.current = ayahAudio;
-        preloadAyah(filtered[0]?.verseKey);
+        setSegments(chapterAudio?.byVerseKey || {});
+        setAyahAudio(ayahAudioMap);
+        audio.preload(ayahAudioMap[filtered[0]?.verseKey]);
       })
       .catch((err) => {
         if (active) setError(err.message || "ডেটা লোড করা যায়নি");
@@ -91,108 +99,60 @@ export default function SurahReader({
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterNumber]);
 
-  // Preload an ayah mp3 in background so play starts instantly.
-  function preloadAyah(verseKey) {
-    const url = verseKey && ayahAudioRef.current[verseKey];
-    if (!url || typeof Audio === "undefined") return;
-    if (preloadRef.current?.src === url) return;
-    const a = new Audio();
-    a.preload = "auto";
-    a.src = url;
-    preloadRef.current = a;
-  }
+  // ---- Auto line-wise scroll -------------------------------------------
+  // While this surah plays, keep the active ayah centred. A manual scroll
+  // (wheel / touch / scroll keys) pauses auto-scroll for 5 seconds so the
+  // page never fights the reader. Reduced-motion gets an instant jump.
+  const manualScrollUntilRef = useRef(0);
+  const scrolledForRef = useRef(null);
 
-  // Single shared <audio>: only touch src when it actually changes.
-  // (Resetting src to the big chapter mp3 on every play/seek was the
-  // stutter cause — browser re-buffered from scratch each time.)
-  function playUrl(url) {
-    const audio = audioRef.current;
-    if (!audio || !url) return;
-    if (audio.src !== url) audio.src = url;
-    else audio.currentTime = 0;
-    audio.playbackRate = slow ? 0.7 : 1;
-    audio.play().catch(() => {});
-  }
-
-  function handleTimeUpdate() {
-    const audio = audioRef.current;
-    if (!audio || !currentVerseKey || modeRef.current !== "ayah") return;
-    const verseAudio = audioDataRef.current?.byVerseKey[currentVerseKey];
-    if (!verseAudio?.segments?.length) return;
-    // segments are chapter-file ms; per-ayah file starts at verse start
-    const nowMs = verseAudio.startMs + audio.currentTime * 1000;
-    const seg = verseAudio.segments.find((s) => nowMs >= s[1] && nowMs < s[2]);
-    setActiveWordIndex(seg ? seg[0] : null);
-  }
-
-  function playAyah(verseKey) {
-    const url = ayahAudioRef.current[verseKey];
-    if (!url) return;
-    modeRef.current = "ayah";
-    setCurrentVerseKey(verseKey);
-    setActiveWordIndex(null);
-    playUrl(url);
-    const list = versesRef.current || [];
-    const idx = list.findIndex((v) => v.verseKey === verseKey);
-    preloadAyah(list[idx + 1]?.verseKey);
-  }
-
-  function playWord(verseKey, wordPosition) {
-    const verse = (versesRef.current || []).find((v) => v.verseKey === verseKey);
-    const word = verse?.words.find((w) => w.position === wordPosition);
-    if (!word?.audioUrl) return;
-    modeRef.current = "word";
-    repeatsLeftRef.current = 1;
-    setCurrentVerseKey(verseKey);
-    setActiveWordIndex(wordPosition);
-    playUrl(word.audioUrl);
-  }
-
-  // Instant pause/resume: same element, never touch src/currentTime.
-  function togglePauseResume() {
-    const audio = audioRef.current;
-    if (!audio || !audio.src) return false;
-    if (!audio.paused) { audio.pause(); return true; }
-    if (audio.currentTime > 0 && !audio.ended) {
-      audio.playbackRate = slow ? 0.7 : 1;
-      audio.play().catch(() => {});
-      return true;
+  useEffect(() => {
+    function markManual() {
+      manualScrollUntilRef.current = Date.now() + 5000;
     }
-    return false;
-  }
+    function onKey(e) {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(e.key)) markManual();
+    }
+    window.addEventListener("wheel", markManual, { passive: true });
+    window.addEventListener("touchmove", markManual, { passive: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", markManual);
+      window.removeEventListener("touchmove", markManual);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
-  function toggleAyah(verseKey) {
-    if (currentVerseKey === verseKey && modeRef.current === "ayah" && togglePauseResume()) return;
-    repeatsLeftRef.current = repeatCount;
-    playAyah(verseKey);
-  }
+  useEffect(() => {
+    if (!verses || !currentVerseKey || !isPlaying) return;
+    if (Date.now() < manualScrollUntilRef.current) return;
+    const el = document.getElementById(`ayah-${currentVerseKey}`);
+    if (!el) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+  }, [verses, currentVerseKey, isPlaying]);
 
-  function handleEnded() {
-    setIsPlaying(false);
-    if (modeRef.current === "word") {
-      setActiveWordIndex(null);
-      return;
-    }
-    repeatsLeftRef.current -= 1;
-    if (repeatsLeftRef.current > 0 && currentVerseKey) {
-      playUrl(ayahAudioRef.current[currentVerseKey]); // same src, no re-buffer
-      return;
-    }
-    if (autoPlayRef.current) {
-      const list = versesRef.current || [];
-      const idx = list.findIndex((v) => v.verseKey === currentVerseKey);
-      const next = list[idx + 1];
-      if (next) {
-        repeatsLeftRef.current = repeatCount;
-        playAyah(next.verseKey);
-        return;
-      }
-      setAutoPlay(false);
-    }
-    setActiveWordIndex(null);
-  }
+  // Returning to the reader mid-playback (or via mini-player title link
+  // #ayah-2:5): jump straight to the active / linked ayah once loaded.
+  useEffect(() => {
+    if (!verses) return;
+    const hashKey = window.location.hash.replace("#ayah-", "");
+    const targetKey =
+      (hashKey && verses.some((v) => v.verseKey === hashKey) && hashKey) ||
+      (isThisQueue && currentVerseKey) ||
+      null;
+    if (!targetKey || scrolledForRef.current === targetKey) return;
+    scrolledForRef.current = targetKey;
+    const el = document.getElementById(`ayah-${targetKey}`);
+    if (!el) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // Small delay so layout/toolbar heights settle before centring.
+    setTimeout(() => el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }), 60);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verses]);
 
   return (
     <div>
@@ -220,7 +180,7 @@ export default function SurahReader({
 
       {!verses && !error && <div className="skeleton-list" aria-label="লোড হচ্ছে"><div className="skeleton-card"/><div className="skeleton-card"/><div className="skeleton-card"/></div>}
 
-      {verses && (
+      {verses && queue && (
         <>
           <DisplayToggles prefs={prefs}>
           <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -238,8 +198,8 @@ export default function SurahReader({
             <label className="flex items-center gap-1">
               পুনরাবৃত্তি:
               <select
-                value={repeatCount}
-                onChange={(e) => setRepeatCount(Number(e.target.value))}
+                value={audio.repeatCount}
+                onChange={(e) => audio.setRepeatCount(Number(e.target.value))}
                 className="border rounded px-2 py-1 bg-transparent"
               >
                 <option value={1}>১ বার</option>
@@ -249,37 +209,25 @@ export default function SurahReader({
               </select>
             </label>
             <label className="flex items-center gap-1">
-              <input type="checkbox" checked={slow} onChange={(e) => setSlow(e.target.checked)} />
+              <input type="checkbox" checked={audio.slow} onChange={(e) => audio.setSlow(e.target.checked)} />
               ধীর গতি
             </label>
             <button
               onClick={() => {
-                if (autoPlay && togglePauseResume()) return; // pause/resume in place
-                const next = !autoPlay;
-                setAutoPlay(next);
-                if (next && verses[0]) {
-                  repeatsLeftRef.current = repeatCount;
-                  playAyah(verses[0].verseKey);
-                } else if (!next) {
-                  audioRef.current?.pause();
+                if (isThisQueue && audio.autoPlay) {
+                  audio.togglePlayPause(); // pause/resume in place
+                  return;
                 }
+                audio.startAutoPlay(queue);
               }}
               className="px-3 py-1 rounded-full border border-teal/40 dark:border-gold-soft/40"
             >
-              {autoPlay ? (isPlaying ? "⏸ বিরতি দিন" : "▶ আবার চালান") : "▶ পুরো সূরা অটো-প্লে করুন"}
+              {isThisQueue && audio.autoPlay
+                ? isPlaying ? "⏸ বিরতি দিন" : "▶ আবার চালান"
+                : "▶ পুরো সূরা অটো-প্লে করুন"}
             </button>
           </div>
           </DisplayToggles>
-
-          <audio
-            ref={audioRef}
-            onTimeUpdate={handleTimeUpdate}
-            onEnded={handleEnded}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
-            preload="auto"
-            className="hidden"
-          />
 
           {verses.map((ayah) => (
             <AyahRow
@@ -292,9 +240,9 @@ export default function SurahReader({
               showPronunciation={prefs.showPronunciation}
               showMeaning={prefs.showMeaning}
               isPlaying={isPlaying && currentVerseKey === ayah.verseKey}
-              isPaused={!isPlaying && currentVerseKey === ayah.verseKey}
-              onPlayAyah={() => toggleAyah(ayah.verseKey)}
-              onPlayWord={(pos) => playWord(ayah.verseKey, pos)}
+              isPaused={!isPlaying && currentVerseKey === ayah.verseKey && !audio.ended}
+              onPlayAyah={() => audio.toggleAyah(queue, ayah.verseKey)}
+              onPlayWord={(pos) => audio.playWord(queue, ayah.verseKey, pos)}
             />
           ))}
 

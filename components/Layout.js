@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadProgress, saveProgress, setDarkMode } from "../lib/syncProgress";
 import { useAuth } from "./AuthContext";
+import MiniPlayer from "./MiniPlayer";
 
 export default function Layout({ children }) {
   const [dark, setDark] = useState(false);
@@ -54,6 +55,7 @@ export default function Layout({ children }) {
             </button>
           </div>
         </div>
+        <MiniPlayer />
       </header>
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-6">{children}</main>
       <footer className="islamic-footer" aria-hidden="true">✦ ✦ ✦</footer>

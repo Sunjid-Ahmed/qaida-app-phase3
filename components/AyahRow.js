@@ -45,7 +45,8 @@ export default function AyahRow({
 
   return (
     <div
-      className={`islamic-card reader-card rounded-3xl border p-4 mb-3 ${
+      id={`ayah-${ayah.verseKey}`}
+      className={`islamic-card reader-card ayah-anchor rounded-3xl border p-4 mb-3 ${
         isActiveAyah
           ? "is-active border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"
