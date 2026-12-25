@@ -13,7 +13,7 @@ function SurahCard({ c, juz }) {
   return (
     <Link
       href={`/quran/${c.number}`}
-      className="islamic-card rounded-2xl border border-teal/25 dark:border-gold-soft/25 p-3 flex items-center gap-3 hover:border-gold/60 transition-colors"
+      className="islamic-card rounded-2xl border border-teal/25 dark:border-gold-soft/25 p-3 flex items-center gap-3 card-hover card-hover hover:border-gold/60"
     >
       <span className="shrink-0 w-10 h-10 rounded-full border-2 border-gold/60 bg-teal/10 dark:bg-gold/10 flex items-center justify-center font-bold text-sm">
         {c.number}
@@ -107,7 +107,7 @@ export default function QuranHome() {
       </div>
 
       {error && <p className="text-sm text-red-500">লোড করতে সমস্যা হয়েছে: {error}</p>}
-      {!chapters && !error && <p className="text-sm opacity-70">লোড হচ্ছে...</p>}
+      {!chapters && !error && <div className="skeleton-list" aria-label="লোড হচ্ছে"><div className="skeleton-card"/><div className="skeleton-card"/><div className="skeleton-card"/></div>}
 
       {tab === "surah" && chapters && (
         <div>
@@ -169,12 +169,12 @@ export default function QuranHome() {
 
       {tab === "juz" && (
         <div className="grid grid-cols-3 gap-2">
-          {!juzs && !error && <p className="text-sm opacity-70 col-span-3">লোড হচ্ছে...</p>}
+          {!juzs && !error && <div className="skeleton-list col-span-3" aria-label="লোড হচ্ছে"><div className="skeleton-card"/><div className="skeleton-card"/></div>}
           {juzs?.map((j) => (
             <Link
               key={j.juzNumber}
               href={`/quran/juz/${j.juzNumber}`}
-              className="islamic-card rounded-2xl border border-teal/25 dark:border-gold-soft/25 p-3 text-center font-semibold hover:border-gold/60"
+              className="islamic-card rounded-2xl border border-teal/25 dark:border-gold-soft/25 p-3 text-center font-semibold card-hover hover:border-gold/60"
             >
               পারা {j.juzNumber}
               <span className="block text-[11px] font-normal opacity-60 mt-1">
