@@ -4,15 +4,15 @@
 
 ### কুরআন শিক্ষা — Quran reading for Bangla beginners, step by step: **Qaida → Amma Para → Full Quran**
 
-[![Live](https://img.shields.io/badge/🌐_Live-qaida--app--phase3.vercel.app-0B4F4A?style=for-the-badge)](https://qaida-app-phase3.vercel.app)
+[![Live](https://img.shields.io/badge/🌐_Live-quran--app--bn.vercel.app-0B4F4A?style=for-the-badge)](https://quran-app-bn.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth_%2B_Sync-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com)
 
-**Live site:** https://qaida-app-phase3.vercel.app ·
-**Repository:** https://github.com/Sunjid-Ahmed/qaida-app-phase3
+**Live site:** https://quran-app-bn.vercel.app ·
+**Repository:** https://github.com/Sunjid-Ahmed/quran-app
 
 A free, Bangla-interface web app that teaches Quran reading from the very
 first letter: Qaida lessons (letters, harakat, tanween, sukoon, madd,
