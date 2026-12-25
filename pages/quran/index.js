@@ -106,7 +106,7 @@ export default function QuranHome() {
         ))}
       </div>
 
-      {error && <p className="text-sm text-red-500">লোড করতে সমস্যা হয়েছে: {error}</p>}
+      {error && <p className="text-sm text-red-500">লোড করতে সমস্যা হয়েছে। পেজ রিফ্রেশ করুন।</p>}
       {!chapters && !error && <div className="skeleton-list" aria-label="লোড হচ্ছে"><div className="skeleton-card"/><div className="skeleton-card"/><div className="skeleton-card"/></div>}
 
       {tab === "surah" && chapters && (
@@ -150,9 +150,6 @@ export default function QuranHome() {
 
       {tab === "topic" && chapters && (
         <div className="grid gap-5">
-          <p className="text-xs opacity-60">
-            বিষয় অনুসারে সাজানো সংগ্রহ — প্রতিটি বিষয়ে পরিচিত সূরাগুলো দেওয়া আছে, যেকোনোটিতে চাপ দিলেই পড়া শুরু হবে।
-          </p>
           {TOPIC_COLLECTIONS.map((topic) => (
             <section key={topic.id} className="islamic-card rounded-3xl border border-gold/40 p-4">
               <h2 className="font-bold text-base mb-1">{topic.icon} {topic.titleBn}</h2>
