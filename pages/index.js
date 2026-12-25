@@ -25,10 +25,13 @@ export default function Home() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold mb-1">আসসালামু আলাইকুম</h1>
-      <p className="opacity-70 mb-6">ধাপে ধাপে কুরআন পড়া শিখুন — আজ থেকেই শুরু করি।</p>
+      <div className="islamic-hero mb-6">
+        <div className="text-gold text-lg tracking-[0.5em]" aria-hidden="true">✦ ✦ ✦</div>
+        <h1 className="text-3xl font-bold mb-1">আসসালামু আলাইকুম</h1>
+        <p className="opacity-80">ধাপে ধাপে কুরআন পড়া শিখুন — আজ থেকেই শুরু করি।</p>
+      </div>
 
-      <div className="rounded-xl border border-teal/20 dark:border-gold-soft/20 p-4 mb-6 flex items-center justify-between">
+      <div className="islamic-card rounded-2xl border border-teal/20 dark:border-gold-soft/20 p-4 mb-6 flex items-center justify-between">
         <div>
           <div className="text-sm opacity-70">ধারাবাহিক দিন (স্ট্রিক)</div>
           <div className="text-xl font-semibold">🔥 {progress.streak.count} দিন</div>
