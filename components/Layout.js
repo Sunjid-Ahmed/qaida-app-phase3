@@ -35,9 +35,9 @@ export default function Layout({ children }) {
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
           <Link href="/" className="brand-link flex items-center gap-2.5 text-lg font-bold">
             <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
-              <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill="none" stroke="#D9A441" strokeWidth="2.2"/>
-              <rect x="15" y="15" width="18" height="18" transform="rotate(45 24 24)" fill="none" stroke="#ECD9AB" strokeWidth="1.4"/>
-              <circle cx="24" cy="24" r="4.5" fill="#D9A441"/>
+              <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill="none" stroke="#0F766E" strokeWidth="2.2"/>
+              <rect x="15" y="15" width="18" height="18" transform="rotate(45 24 24)" fill="none" stroke="#B98A2F" strokeWidth="1.4"/>
+              <circle cx="24" cy="24" r="4.5" fill="#B98A2F"/>
             </svg>
             Quran App
           </Link>
@@ -58,7 +58,7 @@ export default function Layout({ children }) {
         </div>
         <MiniPlayer />
       </header>
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-6">{children}</main>
+      <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-8">{children}</main>
       <footer className="islamic-footer" aria-hidden="true">✦ ✦ ✦</footer>
     </div>
   );
