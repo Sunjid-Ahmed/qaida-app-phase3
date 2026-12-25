@@ -431,8 +431,8 @@ export const qaidaLessons = [
       {
         "id": "l1-30",
         "arabic": "لا",
-        "nameBn": "লাম-আলিফ (অতিরিক্ত)",
-        "banglaPronunciation": "লাম-আলিফ (অতিরিক্ত)",
+        "nameBn": "লাম-আলিফ",
+        "banglaPronunciation": "লাম-আলিফ",
         "makhrajNoteBn": "লাম ও আলিফ একসাথে যুক্ত রূপ — আলাদা হরফ নয়। পরের হরফের সাথে যুক্ত হয় না।",
         "shapes": {
           "initial": "لا",
@@ -445,8 +445,8 @@ export const qaidaLessons = [
       {
         "id": "l1-31",
         "arabic": "ة",
-        "nameBn": "তা মারবূতা (অতিরিক্ত)",
-        "banglaPronunciation": "তা মারবূতা (অতিরিক্ত)",
+        "nameBn": "তা মারবূতা",
+        "banglaPronunciation": "তা মারবূতা",
         "makhrajNoteBn": "শব্দের শেষে আসে; থামলে 'হা', মিলিয়ে পড়লে 'তা' ধ্বনি হয়। পরের হরফের সাথে যুক্ত হয় না।",
         "shapes": {
           "initial": "ة",
@@ -459,8 +459,8 @@ export const qaidaLessons = [
       {
         "id": "l1-32",
         "arabic": "ى",
-        "nameBn": "আলিফ মাকসূরা (অতিরিক্ত)",
-        "banglaPronunciation": "আলিফ মাকসূরা (অতিরিক্ত)",
+        "nameBn": "আলিফ মাকসূরা",
+        "banglaPronunciation": "আলিফ মাকসূরা",
         "makhrajNoteBn": "শব্দের শেষে আলিফের ধ্বনি দেয়, রূপ ইয়ার মতো (নুকতা ছাড়া)। পরের হরফের সাথে যুক্ত হয় না।",
         "shapes": {
           "initial": "ى",
