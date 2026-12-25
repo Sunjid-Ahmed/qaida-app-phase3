@@ -2,78 +2,1045 @@
 // Per project rule: nothing here is verified by a qualified qari yet.
 // Every lesson/line carries needsReview: true until that review happens.
 // audioUrl is null until a licensed qari recording is uploaded for that line.
+// Lesson 1 contains all 29 Arabic letters (incl. hamza) plus 3 extra
+// forms (lam-alif, ta marbuta, alif maqsura), each with initial/medial/
+// final shapes (tatweel ـ shows the joining stroke).
 
 export const qaidaLessons = [
   {
-    id: "lesson-1",
-    order: 1,
-    titleBn: "পাঠ ১: হরফ পরিচিতি (১-১০)",
-    type: "letters",
-    needsReview: true,
-    lines: [
-      { id: "l1-1", arabic: "ا", banglaPronunciation: "আলিফ", makhrajNoteBn: "গলার সবচেয়ে গভীর অংশ থেকে, মুখ খুলে টেনে উচ্চারণ।", audioUrl: null },
-      { id: "l1-2", arabic: "ب", banglaPronunciation: "বা", makhrajNoteBn: "দুই ঠোঁট একসাথে চেপে উচ্চারণ।", audioUrl: null },
-      { id: "l1-3", arabic: "ت", banglaPronunciation: "তা", makhrajNoteBn: "জিহ্বার আগা উপরের দুই সামনের দাঁতের গোড়ায়।", audioUrl: null },
-      { id: "l1-4", arabic: "ث", banglaPronunciation: "ছা", makhrajNoteBn: "জিহ্বার আগা দাঁতের ডগায় রেখে হালকা বাতাস ছেড়ে।", audioUrl: null },
-      { id: "l1-5", arabic: "ج", banglaPronunciation: "জীম", makhrajNoteBn: "জিহ্বার মধ্যভাগ তালুর মাঝ অংশে চেপে।", audioUrl: null },
-      { id: "l1-6", arabic: "ح", banglaPronunciation: "হা (ভারী)", makhrajNoteBn: "গলার মধ্যভাগ থেকে, বাংলা 'হ' থেকে ভারী।", audioUrl: null },
-      { id: "l1-7", arabic: "خ", banglaPronunciation: "খ", makhrajNoteBn: "গলার উপরের অংশ থেকে, ঘর্ষণজনিত শব্দসহ।", audioUrl: null },
-      { id: "l1-8", arabic: "د", banglaPronunciation: "দাল", makhrajNoteBn: "জিহ্বার আগা উপরের দাঁতের গোড়ায় চেপে।", audioUrl: null },
-      { id: "l1-9", arabic: "ذ", banglaPronunciation: "যাল", makhrajNoteBn: "জিহ্বার আগা দাঁতের ডগায়, কম্পনসহ।", audioUrl: null },
-      { id: "l1-10", arabic: "ر", banglaPronunciation: "রা", makhrajNoteBn: "জিহ্বার আগা তালুর সামনের অংশে কম্পনসহ।", audioUrl: null },
+    "id": "lesson-1",
+    "order": 1,
+    "titleBn": "পাঠ ১: হরফ পরিচিতি (সব ২৯টি হরফ)",
+    "type": "letters",
+    "needsReview": true,
+    "lines": [
+      {
+        "id": "l1-1",
+        "arabic": "ا",
+        "nameBn": "আলিফ",
+        "banglaPronunciation": "আলিফ",
+        "makhrajNoteBn": "গলার সবচেয়ে গভীর অংশ থেকে, মুখ খুলে টেনে উচ্চারণ। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ا",
+          "medial": "ـا",
+          "final": "ـا"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-2",
+        "arabic": "ب",
+        "nameBn": "বা",
+        "banglaPronunciation": "বা",
+        "makhrajNoteBn": "দুই ঠোঁট একসাথে চেপে উচ্চারণ।",
+        "shapes": {
+          "initial": "بـ",
+          "medial": "ـبـ",
+          "final": "ـب"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-3",
+        "arabic": "ت",
+        "nameBn": "তা",
+        "banglaPronunciation": "তা",
+        "makhrajNoteBn": "জিহ্বার আগা উপরের দুই সামনের দাঁতের গোড়ায়।",
+        "shapes": {
+          "initial": "تـ",
+          "medial": "ـتـ",
+          "final": "ـت"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-4",
+        "arabic": "ث",
+        "nameBn": "ছা",
+        "banglaPronunciation": "ছা",
+        "makhrajNoteBn": "জিহ্বার আগা দাঁতের ডগায় রেখে হালকা বাতাস ছেড়ে।",
+        "shapes": {
+          "initial": "ثـ",
+          "medial": "ـثـ",
+          "final": "ـث"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-5",
+        "arabic": "ج",
+        "nameBn": "জীম",
+        "banglaPronunciation": "জীম",
+        "makhrajNoteBn": "জিহ্বার মধ্যভাগ তালুর মাঝ অংশে চেপে।",
+        "shapes": {
+          "initial": "جـ",
+          "medial": "ـجـ",
+          "final": "ـج"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-6",
+        "arabic": "ح",
+        "nameBn": "হা (ভারী)",
+        "banglaPronunciation": "হা (ভারী)",
+        "makhrajNoteBn": "গলার মধ্যভাগ থেকে, বাংলা 'হ' থেকে ভারী।",
+        "shapes": {
+          "initial": "حـ",
+          "medial": "ـحـ",
+          "final": "ـح"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-7",
+        "arabic": "خ",
+        "nameBn": "খ",
+        "banglaPronunciation": "খ",
+        "makhrajNoteBn": "গলার উপরের অংশ থেকে, ঘর্ষণজনিত শব্দসহ।",
+        "shapes": {
+          "initial": "خـ",
+          "medial": "ـخـ",
+          "final": "ـخ"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-8",
+        "arabic": "د",
+        "nameBn": "দাল",
+        "banglaPronunciation": "দাল",
+        "makhrajNoteBn": "জিহ্বার আগা উপরের দাঁতের গোড়ায় চেপে। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "د",
+          "medial": "ـد",
+          "final": "ـد"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-9",
+        "arabic": "ذ",
+        "nameBn": "যাল",
+        "banglaPronunciation": "যাল",
+        "makhrajNoteBn": "জিহ্বার আগা দাঁতের ডগায়, কম্পনসহ। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ذ",
+          "medial": "ـذ",
+          "final": "ـذ"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-10",
+        "arabic": "ر",
+        "nameBn": "রা",
+        "banglaPronunciation": "রা",
+        "makhrajNoteBn": "জিহ্বার আগা তালুর সামনের অংশে কম্পনসহ। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ر",
+          "medial": "ـر",
+          "final": "ـر"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-11",
+        "arabic": "ز",
+        "nameBn": "যা",
+        "banglaPronunciation": "যা",
+        "makhrajNoteBn": "জিহ্বার আগা নিচের দাঁতের কাছে রেখে শিসধ্বনিসহ। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ز",
+          "medial": "ـز",
+          "final": "ـز"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-12",
+        "arabic": "س",
+        "nameBn": "সীন",
+        "banglaPronunciation": "সীন",
+        "makhrajNoteBn": "জিহ্বার আগা নিচের দাঁতের কাছে, হালকা শিসধ্বনিসহ।",
+        "shapes": {
+          "initial": "سـ",
+          "medial": "ـسـ",
+          "final": "ـس"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-13",
+        "arabic": "ش",
+        "nameBn": "শীন",
+        "banglaPronunciation": "শীন",
+        "makhrajNoteBn": "জিহ্বার মধ্যভাগ তালুর দিকে তুলে বাতাস ছড়িয়ে।",
+        "shapes": {
+          "initial": "شـ",
+          "medial": "ـشـ",
+          "final": "ـش"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-14",
+        "arabic": "ص",
+        "nameBn": "সোয়াদ",
+        "banglaPronunciation": "সোয়াদ",
+        "makhrajNoteBn": "সীনের মতো, তবে ভারী ও মোটা করে (তাফখীম)।",
+        "shapes": {
+          "initial": "صـ",
+          "medial": "ـصـ",
+          "final": "ـص"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-15",
+        "arabic": "ض",
+        "nameBn": "দোয়াদ",
+        "banglaPronunciation": "দোয়াদ",
+        "makhrajNoteBn": "জিহ্বার পাশ উপরের মাড়ির দাঁতে চেপে, ভারী করে।",
+        "shapes": {
+          "initial": "ضـ",
+          "medial": "ـضـ",
+          "final": "ـض"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-16",
+        "arabic": "ط",
+        "nameBn": "ত্বা",
+        "banglaPronunciation": "ত্বা",
+        "makhrajNoteBn": "তার মতো, তবে ভারী ও মোটা করে (তাফখীম)।",
+        "shapes": {
+          "initial": "طـ",
+          "medial": "ـطـ",
+          "final": "ـط"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-17",
+        "arabic": "ظ",
+        "nameBn": "য্বা",
+        "banglaPronunciation": "য্বা",
+        "makhrajNoteBn": "যালের মতো, তবে ভারী ও মোটা করে (তাফখীম)।",
+        "shapes": {
+          "initial": "ظـ",
+          "medial": "ـظـ",
+          "final": "ـظ"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-18",
+        "arabic": "ع",
+        "nameBn": "আইন",
+        "banglaPronunciation": "আইন",
+        "makhrajNoteBn": "গলার মধ্যভাগ চেপে, হা (ح)-এর কাছাকাছি জায়গা থেকে।",
+        "shapes": {
+          "initial": "عـ",
+          "medial": "ـعـ",
+          "final": "ـع"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-19",
+        "arabic": "غ",
+        "nameBn": "গাইন",
+        "banglaPronunciation": "গাইন",
+        "makhrajNoteBn": "গলার উপরের অংশ থেকে, খ-এর কাছাকাছি জায়গা থেকে ভারী করে।",
+        "shapes": {
+          "initial": "غـ",
+          "medial": "ـغـ",
+          "final": "ـغ"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-20",
+        "arabic": "ف",
+        "nameBn": "ফা",
+        "banglaPronunciation": "ফা",
+        "makhrajNoteBn": "উপরের দাঁত নিচের ঠোঁটের ভিতরের অংশে ছুঁয়ে।",
+        "shapes": {
+          "initial": "فـ",
+          "medial": "ـفـ",
+          "final": "ـف"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-21",
+        "arabic": "ق",
+        "nameBn": "ক্বাফ",
+        "banglaPronunciation": "ক্বাফ",
+        "makhrajNoteBn": "জিহ্বার সবচেয়ে পেছনের অংশ তালুর পেছনে চেপে, ভারী করে।",
+        "shapes": {
+          "initial": "قـ",
+          "medial": "ـقـ",
+          "final": "ـق"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-22",
+        "arabic": "ك",
+        "nameBn": "কাফ",
+        "banglaPronunciation": "কাফ",
+        "makhrajNoteBn": "ক্বাফের চেয়ে একটু সামনে থেকে, হালকা করে।",
+        "shapes": {
+          "initial": "كـ",
+          "medial": "ـكـ",
+          "final": "ـك"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-23",
+        "arabic": "ل",
+        "nameBn": "লাম",
+        "banglaPronunciation": "লাম",
+        "makhrajNoteBn": "জিহ্বার আগা উপরের মাড়িতে চেপে।",
+        "shapes": {
+          "initial": "لـ",
+          "medial": "ـلـ",
+          "final": "ـل"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-24",
+        "arabic": "م",
+        "nameBn": "মীম",
+        "banglaPronunciation": "মীম",
+        "makhrajNoteBn": "দুই ঠোঁট চেপে, নাক দিয়ে গুন্নাহসহ।",
+        "shapes": {
+          "initial": "مـ",
+          "medial": "ـمـ",
+          "final": "ـم"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-25",
+        "arabic": "ن",
+        "nameBn": "নূন",
+        "banglaPronunciation": "নূন",
+        "makhrajNoteBn": "জিহ্বার আগা উপরের মাড়িতে, নাক দিয়ে গুন্নাহসহ।",
+        "shapes": {
+          "initial": "نـ",
+          "medial": "ـنـ",
+          "final": "ـن"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-26",
+        "arabic": "و",
+        "nameBn": "ওয়াও",
+        "banglaPronunciation": "ওয়াও",
+        "makhrajNoteBn": "ঠোঁট গোল করে সামনে এগিয়ে। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "و",
+          "medial": "ـو",
+          "final": "ـو"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-27",
+        "arabic": "ه",
+        "nameBn": "হা",
+        "banglaPronunciation": "হা",
+        "makhrajNoteBn": "গলার সবচেয়ে গভীর অংশ থেকে হালকা করে।",
+        "shapes": {
+          "initial": "هـ",
+          "medial": "ـهـ",
+          "final": "ـه"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-28",
+        "arabic": "ء",
+        "nameBn": "হামযা",
+        "banglaPronunciation": "হামযা",
+        "makhrajNoteBn": "গলার সবচেয়ে গভীর অংশ থেকে হঠাৎ থামিয়ে। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ء",
+          "medial": "ـئـ",
+          "final": "ـئ"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-29",
+        "arabic": "ي",
+        "nameBn": "ইয়া",
+        "banglaPronunciation": "ইয়া",
+        "makhrajNoteBn": "জিহ্বার মধ্যভাগ তালুর দিকে তুলে।",
+        "shapes": {
+          "initial": "يـ",
+          "medial": "ـيـ",
+          "final": "ـي"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-30",
+        "arabic": "لا",
+        "nameBn": "লাম-আলিফ (অতিরিক্ত)",
+        "banglaPronunciation": "লাম-আলিফ (অতিরিক্ত)",
+        "makhrajNoteBn": "লাম ও আলিফ একসাথে যুক্ত রূপ — আলাদা হরফ নয়। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "لا",
+          "medial": "ـلا",
+          "final": "ـلا"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-31",
+        "arabic": "ة",
+        "nameBn": "তা মারবূতা (অতিরিক্ত)",
+        "banglaPronunciation": "তা মারবূতা (অতিরিক্ত)",
+        "makhrajNoteBn": "শব্দের শেষে আসে; থামলে 'হা', মিলিয়ে পড়লে 'তা' ধ্বনি হয়। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ة",
+          "medial": "ـة",
+          "final": "ـة"
+        },
+        "audioUrl": null
+      },
+      {
+        "id": "l1-32",
+        "arabic": "ى",
+        "nameBn": "আলিফ মাকসূরা (অতিরিক্ত)",
+        "banglaPronunciation": "আলিফ মাকসূরা (অতিরিক্ত)",
+        "makhrajNoteBn": "শব্দের শেষে আলিফের ধ্বনি দেয়, রূপ ইয়ার মতো (নুকতা ছাড়া)। পরের হরফের সাথে যুক্ত হয় না।",
+        "shapes": {
+          "initial": "ى",
+          "medial": "ـى",
+          "final": "ـى"
+        },
+        "audioUrl": null
+      }
     ],
-    quiz: [
+    "quiz": [
       {
-        id: "q1-1",
-        questionBn: "এই হরফটি কোনটি? — ب",
-        options: ["আলিফ", "বা", "তা", "জীম"],
-        correctIndex: 1,
+        "id": "q1-1",
+        "questionBn": "এই হরফটি কোনটি? — ب",
+        "options": [
+          "আলিফ",
+          "বা",
+          "তা",
+          "জীম"
+        ],
+        "correctIndex": 1
       },
       {
-        id: "q1-2",
-        questionBn: "'হা (ভারী)' হরফের আরবি রূপ কোনটি?",
-        options: ["خ", "ح", "ه", "ك"],
-        correctIndex: 1,
+        "id": "q1-2",
+        "questionBn": "'হা (ভারী)' হরফের আরবি রূপ কোনটি?",
+        "options": [
+          "خ",
+          "ح",
+          "ه",
+          "ك"
+        ],
+        "correctIndex": 1
       },
       {
-        id: "q1-3",
-        questionBn: "কম্পন (lightly vibrating) দিয়ে উচ্চারিত হয় কোন হরফ?",
-        options: ["দাল", "যাল", "তা", "বা"],
-        correctIndex: 1,
+        "id": "q1-3",
+        "questionBn": "কোন হরফটি পরের হরফের সাথে যুক্ত হয় না?",
+        "options": [
+          "ب",
+          "م",
+          "ر",
+          "س"
+        ],
+        "correctIndex": 2
       },
-    ],
+      {
+        "id": "q1-4",
+        "questionBn": "এই হরফটি কোনটি? — ق",
+        "options": [
+          "কাফ",
+          "ফা",
+          "ক্বাফ",
+          "গাইন"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "q1-5",
+        "questionBn": "আরবি হরফ মোট কয়টি (হামযাসহ)?",
+        "options": [
+          "২৭টি",
+          "২৮টি",
+          "২৯টি",
+          "৩০টি"
+        ],
+        "correctIndex": 2
+      }
+    ]
   },
   {
-    id: "lesson-2",
-    order: 2,
-    titleBn: "পাঠ ২: হরকত (যবর, যের, পেশ)",
-    type: "harakat",
-    needsReview: true,
-    lines: [
-      { id: "l2-1", arabic: "اَ", banglaPronunciation: "আ (যবর/ফাতহা)", makhrajNoteBn: "হরফের উপরে দাগ — ছোট 'আ' ধ্বনি।", audioUrl: null },
-      { id: "l2-2", arabic: "اِ", banglaPronunciation: "ই (যের/কাসরা)", makhrajNoteBn: "হরফের নিচে দাগ — ছোট 'ই' ধ্বনি।", audioUrl: null },
-      { id: "l2-3", arabic: "اُ", banglaPronunciation: "উ (পেশ/দাম্মা)", makhrajNoteBn: "হরফের উপরে ছোট 'و' আকৃতির চিহ্ন — ছোট 'উ' ধ্বনি।", audioUrl: null },
-      { id: "l2-4", arabic: "بَ", banglaPronunciation: "বা", makhrajNoteBn: "ব + ছোট আ।", audioUrl: null },
-      { id: "l2-5", arabic: "بِ", banglaPronunciation: "বি", makhrajNoteBn: "ব + ছোট ই।", audioUrl: null },
-      { id: "l2-6", arabic: "بُ", banglaPronunciation: "বু", makhrajNoteBn: "ব + ছোট উ।", audioUrl: null },
-      { id: "l2-7", arabic: "تَ", banglaPronunciation: "তা", makhrajNoteBn: "ত + ছোট আ।", audioUrl: null },
-      { id: "l2-8", arabic: "تِ", banglaPronunciation: "তি", makhrajNoteBn: "ত + ছোট ই।", audioUrl: null },
-    ],
-    quiz: [
+    "id": "lesson-2",
+    "order": 2,
+    "titleBn": "পাঠ ২: হরকত (যবর, যের, পেশ)",
+    "type": "harakat",
+    "needsReview": true,
+    "lines": [
       {
-        id: "q2-1",
-        questionBn: "হরফের নিচে দাগ (যের) দিলে কোন ধ্বনি হয়?",
-        options: ["আ", "ই", "উ", "অ"],
-        correctIndex: 1,
+        "id": "l2-1",
+        "arabic": "اَ",
+        "banglaPronunciation": "আ (যবর/ফাতহা)",
+        "makhrajNoteBn": "হরফের উপরে দাগ — ছোট 'আ' ধ্বনি।",
+        "audioUrl": null
       },
       {
-        id: "q2-2",
-        questionBn: "بُ — এর উচ্চারণ কী?",
-        options: ["বা", "বি", "বু", "ব"],
-        correctIndex: 2,
+        "id": "l2-2",
+        "arabic": "اِ",
+        "banglaPronunciation": "ই (যের/কাসরা)",
+        "makhrajNoteBn": "হরফের নিচে দাগ — ছোট 'ই' ধ্বনি।",
+        "audioUrl": null
       },
+      {
+        "id": "l2-3",
+        "arabic": "اُ",
+        "banglaPronunciation": "উ (পেশ/দাম্মা)",
+        "makhrajNoteBn": "হরফের উপরে ছোট 'و' আকৃতির চিহ্ন — ছোট 'উ' ধ্বনি।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-4",
+        "arabic": "بَ",
+        "banglaPronunciation": "বা",
+        "makhrajNoteBn": "ব + ছোট আ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-5",
+        "arabic": "بِ",
+        "banglaPronunciation": "বি",
+        "makhrajNoteBn": "ব + ছোট ই।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-6",
+        "arabic": "بُ",
+        "banglaPronunciation": "বু",
+        "makhrajNoteBn": "ব + ছোট উ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-7",
+        "arabic": "تَ",
+        "banglaPronunciation": "তা",
+        "makhrajNoteBn": "ত + ছোট আ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-8",
+        "arabic": "تِ",
+        "banglaPronunciation": "তি",
+        "makhrajNoteBn": "ত + ছোট ই।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-9",
+        "arabic": "تُ",
+        "banglaPronunciation": "তু",
+        "makhrajNoteBn": "ত + ছোট উ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-10",
+        "arabic": "مَ",
+        "banglaPronunciation": "মা",
+        "makhrajNoteBn": "ম + ছোট আ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-11",
+        "arabic": "مِ",
+        "banglaPronunciation": "মি",
+        "makhrajNoteBn": "ম + ছোট ই।",
+        "audioUrl": null
+      },
+      {
+        "id": "l2-12",
+        "arabic": "مُ",
+        "banglaPronunciation": "মু",
+        "makhrajNoteBn": "ম + ছোট উ।",
+        "audioUrl": null
+      }
     ],
+    "quiz": [
+      {
+        "id": "q2-1",
+        "questionBn": "হরফের নিচে দাগ (যের) দিলে কোন ধ্বনি হয়?",
+        "options": [
+          "আ",
+          "ই",
+          "উ",
+          "অ"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "q2-2",
+        "questionBn": "بُ — এর উচ্চারণ কী?",
+        "options": [
+          "বা",
+          "বি",
+          "বু",
+          "ব"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "q2-3",
+        "questionBn": "تُ — এর উচ্চারণ কী?",
+        "options": [
+          "তা",
+          "তি",
+          "তু",
+          "ত"
+        ],
+        "correctIndex": 2
+      }
+    ]
   },
+  {
+    "id": "lesson-3",
+    "order": 3,
+    "titleBn": "পাঠ ৩: তানবীন (দুই যবর, দুই যের, দুই পেশ)",
+    "type": "tanween",
+    "needsReview": true,
+    "lines": [
+      {
+        "id": "l3-1",
+        "arabic": "اً",
+        "banglaPronunciation": "আন (দুই যবর)",
+        "makhrajNoteBn": "হরফের উপরে দুই দাগ — শেষে 'ন' ধ্বনি যোগ হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-2",
+        "arabic": "اٍ",
+        "banglaPronunciation": "ইন (দুই যের)",
+        "makhrajNoteBn": "হরফের নিচে দুই দাগ — শেষে 'ন' ধ্বনি যোগ হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-3",
+        "arabic": "اٌ",
+        "banglaPronunciation": "উন (দুই পেশ)",
+        "makhrajNoteBn": "হরফের উপরে দুই পেশ — শেষে 'ন' ধ্বনি যোগ হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-4",
+        "arabic": "بً",
+        "banglaPronunciation": "বান",
+        "makhrajNoteBn": "বা + ন ধ্বনি।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-5",
+        "arabic": "بٍ",
+        "banglaPronunciation": "বিন",
+        "makhrajNoteBn": "বি + ন ধ্বনি।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-6",
+        "arabic": "بٌ",
+        "banglaPronunciation": "বুন",
+        "makhrajNoteBn": "বু + ন ধ্বনি।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-7",
+        "arabic": "تً",
+        "banglaPronunciation": "তান",
+        "makhrajNoteBn": "তা + ন ধ্বনি।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-8",
+        "arabic": "تٍ",
+        "banglaPronunciation": "তিন",
+        "makhrajNoteBn": "তি + ন ধ্বনি।",
+        "audioUrl": null
+      },
+      {
+        "id": "l3-9",
+        "arabic": "تٌ",
+        "banglaPronunciation": "তুন",
+        "makhrajNoteBn": "তু + ন ধ্বনি।",
+        "audioUrl": null
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q3-1",
+        "questionBn": "তানবীনে কোন ধ্বনি যোগ হয়?",
+        "options": [
+          "ম",
+          "ন",
+          "ল",
+          "র"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "q3-2",
+        "questionBn": "بٍ — এর উচ্চারণ কী?",
+        "options": [
+          "বান",
+          "বিন",
+          "বুন",
+          "বি"
+        ],
+        "correctIndex": 1
+      }
+    ]
+  },
+  {
+    "id": "lesson-4",
+    "order": 4,
+    "titleBn": "পাঠ ৪: সুকূন (জযম)",
+    "type": "sukoon",
+    "needsReview": true,
+    "lines": [
+      {
+        "id": "l4-1",
+        "arabic": "اْ",
+        "banglaPronunciation": "সুকূন/জযম চিহ্ন",
+        "makhrajNoteBn": "হরফের উপরে ছোট গোল চিহ্ন — হরফটি থামিয়ে, স্বরধ্বনি ছাড়া পড়তে হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l4-2",
+        "arabic": "أَبْ",
+        "banglaPronunciation": "আব",
+        "makhrajNoteBn": "বা থামিয়ে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l4-3",
+        "arabic": "أَتْ",
+        "banglaPronunciation": "আত",
+        "makhrajNoteBn": "তা থামিয়ে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l4-4",
+        "arabic": "أَسْ",
+        "banglaPronunciation": "আস",
+        "makhrajNoteBn": "সীন থামিয়ে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l4-5",
+        "arabic": "أَمْ",
+        "banglaPronunciation": "আম",
+        "makhrajNoteBn": "মীম থামিয়ে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l4-6",
+        "arabic": "أَنْ",
+        "banglaPronunciation": "আন",
+        "makhrajNoteBn": "নূন থামিয়ে পড়ুন।",
+        "audioUrl": null
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q4-1",
+        "questionBn": "সুকূন থাকলে হরফ কীভাবে পড়তে হয়?",
+        "options": [
+          "টেনে",
+          "থামিয়ে, স্বরধ্বনি ছাড়া",
+          "দুইবার",
+          "নাক দিয়ে"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "q4-2",
+        "questionBn": "أَمْ — এর উচ্চারণ কী?",
+        "options": [
+          "আমা",
+          "আমি",
+          "আম",
+          "আমু"
+        ],
+        "correctIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "lesson-5",
+    "order": 5,
+    "titleBn": "পাঠ ৫: মাদ্দ (টেনে পড়া)",
+    "type": "madd",
+    "needsReview": true,
+    "lines": [
+      {
+        "id": "l5-1",
+        "arabic": "بَا",
+        "banglaPronunciation": "বা— (টেনে)",
+        "makhrajNoteBn": "যবরের পর আলিফ থাকলে টেনে পড়তে হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-2",
+        "arabic": "بِي",
+        "banglaPronunciation": "বী— (টেনে)",
+        "makhrajNoteBn": "যেরের পর ইয়া (সুকূনসহ) থাকলে টেনে পড়তে হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-3",
+        "arabic": "بُو",
+        "banglaPronunciation": "বূ— (টেনে)",
+        "makhrajNoteBn": "পেশের পর ওয়াও (সুকূনসহ) থাকলে টেনে পড়তে হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-4",
+        "arabic": "تَا",
+        "banglaPronunciation": "তা— (টেনে)",
+        "makhrajNoteBn": "যবর + আলিফ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-5",
+        "arabic": "تِي",
+        "banglaPronunciation": "তী— (টেনে)",
+        "makhrajNoteBn": "যের + ইয়া।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-6",
+        "arabic": "تُو",
+        "banglaPronunciation": "তূ— (টেনে)",
+        "makhrajNoteBn": "পেশ + ওয়াও।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-7",
+        "arabic": "مَا",
+        "banglaPronunciation": "মা— (টেনে)",
+        "makhrajNoteBn": "যবর + আলিফ।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-8",
+        "arabic": "مِي",
+        "banglaPronunciation": "মী— (টেনে)",
+        "makhrajNoteBn": "যের + ইয়া।",
+        "audioUrl": null
+      },
+      {
+        "id": "l5-9",
+        "arabic": "مُو",
+        "banglaPronunciation": "মূ— (টেনে)",
+        "makhrajNoteBn": "পেশ + ওয়াও।",
+        "audioUrl": null
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q5-1",
+        "questionBn": "যবরের পর কোন হরফ থাকলে টেনে পড়তে হয়?",
+        "options": [
+          "আলিফ",
+          "বা",
+          "মীম",
+          "সীন"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "q5-2",
+        "questionBn": "بُو — এখানে টেনে পড়ার কারণ কী?",
+        "options": [
+          "যবর + আলিফ",
+          "যের + ইয়া",
+          "পেশ + ওয়াও",
+          "তানবীন"
+        ],
+        "correctIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "lesson-6",
+    "order": 6,
+    "titleBn": "পাঠ ৬: তাশদীদ (শাদ্দা)",
+    "type": "tashdeed",
+    "needsReview": true,
+    "lines": [
+      {
+        "id": "l6-1",
+        "arabic": "بَّ",
+        "banglaPronunciation": "ব্বা",
+        "makhrajNoteBn": "তাশদীদ থাকলে হরফটি দ্বিগুণ/চেপে পড়তে হয়।",
+        "audioUrl": null
+      },
+      {
+        "id": "l6-2",
+        "arabic": "بِّ",
+        "banglaPronunciation": "ব্বি",
+        "makhrajNoteBn": "চেপে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l6-3",
+        "arabic": "بُّ",
+        "banglaPronunciation": "ব্বু",
+        "makhrajNoteBn": "চেপে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l6-4",
+        "arabic": "تَّ",
+        "banglaPronunciation": "ত্তা",
+        "makhrajNoteBn": "চেপে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l6-5",
+        "arabic": "مَّ",
+        "banglaPronunciation": "ম্মা",
+        "makhrajNoteBn": "মীমে তাশদীদ হলে গুন্নাহসহ চেপে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l6-6",
+        "arabic": "نَّ",
+        "banglaPronunciation": "ন্না",
+        "makhrajNoteBn": "নূনে তাশদীদ হলে গুন্নাহসহ চেপে পড়ুন।",
+        "audioUrl": null
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q6-1",
+        "questionBn": "তাশদীদ থাকলে হরফ কীভাবে পড়তে হয়?",
+        "options": [
+          "হালকা করে",
+          "দ্বিগুণ/চেপে",
+          "টেনে",
+          "থামিয়ে"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "q6-2",
+        "questionBn": "নূন ও মীমে তাশদীদ হলে কী হয়?",
+        "options": [
+          "কলকলা",
+          "গুন্নাহ",
+          "মাদ্দ",
+          "ওয়াকফ"
+        ],
+        "correctIndex": 1
+      }
+    ]
+  },
+  {
+    "id": "lesson-7",
+    "order": 7,
+    "titleBn": "পাঠ ৭: মৌলিক তাজবীদ (কলকলা ও গুন্নাহ)",
+    "type": "tajweed",
+    "needsReview": true,
+    "lines": [
+      {
+        "id": "l7-1",
+        "arabic": "قْ",
+        "banglaPronunciation": "ক্বাফ — কলকলা",
+        "makhrajNoteBn": "কলকলার হরফ: ق ط ب ج د — সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l7-2",
+        "arabic": "طْ",
+        "banglaPronunciation": "ত্বা — কলকলা",
+        "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l7-3",
+        "arabic": "بْ",
+        "banglaPronunciation": "বা — কলকলা",
+        "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l7-4",
+        "arabic": "جْ",
+        "banglaPronunciation": "জীম — কলকলা",
+        "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l7-5",
+        "arabic": "دْ",
+        "banglaPronunciation": "দাল — কলকলা",
+        "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l7-6",
+        "arabic": "نّ",
+        "banglaPronunciation": "নূন — গুন্নাহ",
+        "makhrajNoteBn": "নাক দিয়ে ধ্বনি বের করে পড়ুন।",
+        "audioUrl": null
+      },
+      {
+        "id": "l7-7",
+        "arabic": "مّ",
+        "banglaPronunciation": "মীম — গুন্নাহ",
+        "makhrajNoteBn": "নাক দিয়ে ধ্বনি বের করে পড়ুন।",
+        "audioUrl": null
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q7-1",
+        "questionBn": "কলকলার হরফ কোনগুলো?",
+        "options": [
+          "ق ط ب ج د",
+          "ا و ي",
+          "م ن",
+          "ح ع"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "q7-2",
+        "questionBn": "গুন্নাহ কোন দুই হরফে হয়?",
+        "options": [
+          "বা ও তা",
+          "নূন ও মীম",
+          "সীন ও শীন",
+          "কাফ ও লাম"
+        ],
+        "correctIndex": 1
+      }
+    ]
+  }
 ];
 
 export function getLessonById(id) {
