@@ -19,8 +19,8 @@
   --line:#d9efe5;
   --shadow-card:0 6px 24px rgba(0,122,92,.08),0 1px 4px rgba(0,122,92,.05);
   --shadow-lift:0 14px 34px rgba(0,122,92,.16),0 2px 8px rgba(0,122,92,.07);
-  --pattern-white:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.16' stroke-width='1.4'%3E%3Cpath d='M90 8 C112 44 136 68 172 90 C136 112 112 136 90 172 C68 136 44 112 8 90 C44 68 68 44 90 8 Z'/%3E%3Cpath d='M90 42 C104 64 116 76 138 90 C116 104 104 116 90 138 C76 116 64 104 42 90 C64 76 76 64 90 42 Z'/%3E%3Ccircle cx='90' cy='90' r='13'/%3E%3C/g%3E%3C/svg%3E");
-  --pattern-teal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%2300a878' stroke-opacity='0.07' stroke-width='1.4'%3E%3Cpath d='M90 8 C112 44 136 68 172 90 C136 112 112 136 90 172 C68 136 44 112 8 90 C44 68 68 44 90 8 Z'/%3E%3Cpath d='M90 42 C104 64 116 76 138 90 C116 104 104 116 90 138 C76 116 64 104 42 90 C64 76 76 64 90 42 Z'/%3E%3Ccircle cx='90' cy='90' r='13'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-white:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.3%27%3E%3Cg%20stroke-opacity%3D%270.20%27%3E%3Crect%20x%3D%2748%27%20y%3D%2748%27%20width%3D%2764%27%20height%3D%2764%27%2F%3E%3Cpath%20d%3D%27M80%2035%20L125%2080%20L80%20125%20L35%2080%20Z%27%2F%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%2780%27%20r%3D%2717%27%2F%3E%3Cpath%20d%3D%27M80%2063%20L97%2080%20L80%2097%20L63%2080%20Z%27%2F%3E%3C%2Fg%3E%3Cg%20stroke-opacity%3D%270.12%27%3E%3Cpath%20d%3D%27M0%2080%20H35%20M125%2080%20H160%20M80%200%20V35%20M80%20125%20V160%27%2F%3E%3Cpath%20d%3D%27M0%2022%20L22%200%20L44%2022%20L22%2044%20Z%20M116%2022%20L138%200%20L160%2022%20L138%2044%20Z%20M0%20138%20L22%20116%20L44%20138%20L22%20160%20Z%20M116%20138%20L138%20116%20L160%20138%20L138%20160%20Z%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%2722%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27138%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27138%27%20r%3D%275%27%2F%3E%3Cpath%20d%3D%27M22%2044%20L48%2070%20M138%2044%20L112%2070%20M22%20116%20L48%2090%20M138%20116%20L112%2090%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pattern-teal:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%20viewBox%3D%270%200%20160%20160%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%2300a878%27%20stroke-width%3D%271.3%27%3E%3Cg%20stroke-opacity%3D%270.13%27%3E%3Crect%20x%3D%2748%27%20y%3D%2748%27%20width%3D%2764%27%20height%3D%2764%27%2F%3E%3Cpath%20d%3D%27M80%2035%20L125%2080%20L80%20125%20L35%2080%20Z%27%2F%3E%3Ccircle%20cx%3D%2780%27%20cy%3D%2780%27%20r%3D%2717%27%2F%3E%3Cpath%20d%3D%27M80%2063%20L97%2080%20L80%2097%20L63%2080%20Z%27%2F%3E%3C%2Fg%3E%3Cg%20stroke-opacity%3D%270.08%27%3E%3Cpath%20d%3D%27M0%2080%20H35%20M125%2080%20H160%20M80%200%20V35%20M80%20125%20V160%27%2F%3E%3Cpath%20d%3D%27M0%2022%20L22%200%20L44%2022%20L22%2044%20Z%20M116%2022%20L138%200%20L160%2022%20L138%2044%20Z%20M0%20138%20L22%20116%20L44%20138%20L22%20160%20Z%20M116%20138%20L138%20116%20L160%20138%20L138%20160%20Z%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%2722%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%27138%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%27138%27%20r%3D%275%27%2F%3E%3Cpath%20d%3D%27M22%2044%20L48%2070%20M138%2044%20L112%2070%20M22%20116%20L48%2090%20M138%20116%20L112%2090%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 .dark{
   --line:rgba(127,231,196,.16);
@@ -39,16 +39,18 @@ body{
   background-image:
     radial-gradient(820px 380px at 50% -140px,rgba(0,195,137,.16),transparent 65%),
     linear-gradient(180deg,#eafaf2 0%,#f7fdf9 42%,#eef9f3 100%),
-    var(--pattern-teal);
-  background-size:auto,auto,180px 180px;
+    var(--pattern-teal),var(--pattern-teal);
+  background-size:auto,auto,160px 160px,160px 160px;
+  background-position:0 0,0 0,0 0,80px 80px;
 }
 .dark body{
   background-color:#06231c;
   background-image:
     radial-gradient(820px 400px at 50% -140px,rgba(0,195,137,.20),transparent 65%),
     linear-gradient(180deg,#083026 0%,#06231c 55%,#041a15 100%),
-    var(--pattern-white);
-  background-size:auto,auto,180px 180px;
+    var(--pattern-white),var(--pattern-white);
+  background-size:auto,auto,160px 160px,160px 160px;
+  background-position:0 0,0 0,0 0,80px 80px;
 }
 
 ::selection{background:rgba(0,195,137,.28)}
@@ -63,14 +65,14 @@ body{
   background:
     var(--pattern-white),
     linear-gradient(120deg,#00c389 0%,#00a878 55%,#007a5c 100%);
-  background-size:180px 180px,auto;
+  background-size:140px 140px,auto;
   box-shadow:0 8px 24px rgba(0,122,92,.25);
 }
 .dark .islamic-header{
   background:
     var(--pattern-white),
     linear-gradient(120deg,#007a5c 0%,#005f47 60%,#043d2e 100%);
-  background-size:180px 180px,auto;
+  background-size:140px 140px,auto;
 }
 .brand-link{color:#ffffff;letter-spacing:.01em}
 .account-link{color:rgba(255,255,255,.88)}
@@ -90,14 +92,14 @@ body{
   background:
     var(--pattern-white),
     linear-gradient(160deg,#00d69a 0%,#00c389 42%,#009e73 78%,#007a5c 100%);
-  background-size:180px 180px,auto;
+  background-size:140px 140px,auto;
   box-shadow:0 18px 40px rgba(0,158,115,.30);
 }
 .dark .islamic-hero{
   background:
     var(--pattern-white),
     linear-gradient(160deg,#009e73 0%,#007a5c 55%,#00503c 100%);
-  background-size:180px 180px,auto;
+  background-size:140px 140px,auto;
   box-shadow:0 18px 40px rgba(0,0,0,.42);
 }
 .islamic-hero>*{position:relative;z-index:1}
@@ -200,7 +202,33 @@ input:focus,select:focus{box-shadow:0 0 0 4px rgba(0,195,137,.20)}
 .dark input,.dark select{color:#eafff5}
 .dark select option{color:#12312a}
 h1{line-height:1.25}h2{line-height:1.35}
-.islamic-footer{text-align:center;color:rgba(0,158,115,.65);letter-spacing:.6em;padding:1rem 0 1.5rem;font-size:.8rem}
+/* ---------- Ornamental divider + developer footer ---------- */
+.islamic-divider{display:flex;align-items:center;gap:.8rem;color:var(--teal);margin:0 auto 1.1rem;max-width:22rem}
+.islamic-divider::before,.islamic-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(0,168,120,.55))}
+.islamic-divider::after{background:linear-gradient(90deg,rgba(0,168,120,.55),transparent)}
+.islamic-divider span{font-size:.85rem;letter-spacing:.45em;padding-left:.45em}
+.developer-footer{padding:1.4rem 1rem 2rem}
+.developer-card{
+  position:relative;overflow:hidden;text-align:center;color:#ffffff;
+  max-width:42rem;margin:0 auto;border-radius:28px;padding:1.6rem 1.25rem 1.4rem;
+  background:var(--pattern-white),linear-gradient(135deg,#00c389 0%,#00a878 55%,#007a5c 100%);
+  background-size:140px 140px,auto;
+  box-shadow:0 16px 36px rgba(0,122,92,.28);
+}
+.dark .developer-card{background:var(--pattern-white),linear-gradient(135deg,#007a5c 0%,#005f47 60%,#043d2e 100%);background-size:140px 140px,auto}
+.developer-label{font-size:.72rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.developer-name{font-size:1.35rem;font-weight:800;line-height:1.3;margin-top:.25rem}
+.developer-role{font-size:.86rem;color:rgba(255,255,255,.88)}
+.developer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin-top:1rem}
+.developer-link{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .95rem;border-radius:999px;
+  font-size:.85rem;font-weight:700;color:#007a5c;background:#ffffff;
+  box-shadow:0 6px 16px rgba(0,95,71,.22);
+}
+.developer-link:hover{transform:translateY(-2px);color:#005f47}
+.developer-link-ghost{color:#ffffff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.developer-link-ghost:hover{color:#ffffff;background:rgba(255,255,255,.30)}
+.developer-copy{margin-top:1rem;font-size:.76rem;color:rgba(255,255,255,.78)}
 
 /* Skeleton shimmer */
 @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
