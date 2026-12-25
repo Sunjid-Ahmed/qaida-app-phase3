@@ -121,11 +121,6 @@ export default function Home() {
         </Link>
       </div>
 
-      <p className="text-xs opacity-60 mt-6">
-        কায়দা, আম্মা পারা ও সম্পূর্ণ কুরআন — তিনটি মডিউলই এখন পরীক্ষার জন্য
-        প্রস্তুত। আরবি টেক্সট, বাংলা অনুবাদ ও ক্বারীর অডিও সরাসরি Quran.com ও
-        AlQuran.cloud থেকে আনা হয়।
-      </p>
     </div>
   );
 }
