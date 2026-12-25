@@ -256,7 +256,7 @@ export function AudioProvider({ children }) {
     try {
       navigator.mediaSession.metadata = new window.MediaMetadata({
         title: `${now.titleBn || `সূরা ${now.chapterNumber}`} — আয়াত ${toBnDigits(now.verseNumber)}`,
-        artist: "কুরআন শিক্ষা",
+        artist: "Quran App",
       });
       navigator.mediaSession.setActionHandler("play", () => togglePlayPause());
       navigator.mediaSession.setActionHandler("pause", () => togglePlayPause());

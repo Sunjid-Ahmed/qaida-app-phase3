@@ -34,7 +34,7 @@ export default function MiniPlayer() {
         </span>
 
         <Link href={returnHref} className="flex-1 min-w-0 leading-tight">
-          <span className="block truncate text-sm font-semibold text-teal dark:text-gold-soft">
+          <span className="block truncate text-sm font-semibold text-gold-soft">
             {now.titleBn || `সূরা ${toBnDigits(now.chapterNumber)}`}
             <span className="font-normal opacity-80"> · আয়াত {toBnDigits(now.verseNumber)}</span>
           </span>

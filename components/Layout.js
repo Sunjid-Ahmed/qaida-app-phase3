@@ -33,23 +33,24 @@ export default function Layout({ children }) {
     <div className="min-h-screen flex flex-col">
       <header className="islamic-header">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-teal dark:text-gold-soft">
-            <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
-              <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill="none" stroke="#C9922B" strokeWidth="2.4"/>
-              <circle cx="24" cy="24" r="5" fill="#0B4F4A"/>
+          <Link href="/" className="brand-link flex items-center gap-2.5 text-lg font-bold">
+            <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+              <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill="none" stroke="#D9A441" strokeWidth="2.2"/>
+              <rect x="15" y="15" width="18" height="18" transform="rotate(45 24 24)" fill="none" stroke="#ECD9AB" strokeWidth="1.4"/>
+              <circle cx="24" cy="24" r="4.5" fill="#D9A441"/>
             </svg>
-            কুরআন শিক্ষা
+            Quran App
           </Link>
           <div className="flex items-center gap-2">
             {configured && (
-              <Link href="/account" className="text-xs underline opacity-80">
+              <Link href="/account" className="account-link text-xs underline underline-offset-4">
                 {user ? "অ্যাকাউন্ট" : "সাইন ইন"}
               </Link>
             )}
             <button
               onClick={toggleDark}
               aria-label="ডার্ক মোড পরিবর্তন করুন"
-              className="text-sm px-3 py-1 rounded-full border border-teal/40 dark:border-gold-soft/50"
+              className="theme-toggle-btn text-sm px-3.5 py-1.5"
             >
               {dark ? "☀️ লাইট" : "🌙 ডার্ক"}
             </button>
