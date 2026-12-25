@@ -23,7 +23,7 @@ export default function QaidaList() {
   return (
     <div>
       <h1 className="text-xl font-semibold mb-4">কায়দা — পাঠসমূহ</h1>
-      <div className="grid gap-3">
+      <div className="grid gap-3 stagger">
         {qaidaLessons.map((lesson) => {
           const unlocked = isLessonUnlocked(progress, lesson.id);
           const done = progress.completedLessonIds.includes(lesson.id);
@@ -31,7 +31,7 @@ export default function QaidaList() {
           return (
             <div
               key={lesson.id}
-              className={`rounded-xl border p-4 flex items-center justify-between ${
+              className={`islamic-card card-hover rounded-2xl border p-4 flex items-center justify-between ${
                 unlocked
                   ? "border-teal/30 dark:border-gold-soft/30"
                   : "border-teal/10 dark:border-gold-soft/10 opacity-50"
