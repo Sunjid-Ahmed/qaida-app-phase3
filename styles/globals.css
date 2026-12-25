@@ -71,3 +71,52 @@ button:active { transform: scale(.97); }
 h1, h2 { letter-spacing: .01em; }
 .arabic-text { font-family: "Scheherazade New", serif; direction: rtl; text-shadow: 0 1px 0 rgba(201,146,43,.18); }
 ::selection { background-color: #c9922b55; }
+
+/* ===== Fluent / advanced UI layer ===== */
+:root{--ease:cubic-bezier(.22,.9,.28,1);--gold:#C9922B;--emerald:#0B4F4A}
+html{scroll-padding-top:96px}
+body{line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-enter{animation:pageIn .45s var(--ease) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.stagger>*{animation:riseIn .5s var(--ease) both}
+.stagger>*:nth-child(2){animation-delay:.06s}.stagger>*:nth-child(3){animation-delay:.12s}
+.stagger>*:nth-child(4){animation-delay:.18s}.stagger>*:nth-child(5){animation-delay:.24s}
+.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(n+7){animation-delay:.34s}
+.islamic-card{transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s ease}
+.card-hover:hover,.islamic-card.card-hover:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,79,74,.18),0 0 0 1px rgba(201,146,43,.35)}
+.dark .card-hover:hover{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(201,146,43,.45)}
+.reader-card{position:relative;overflow:hidden}
+.reader-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+.reader-card.is-active{box-shadow:0 0 0 1.5px rgba(201,146,43,.75),0 12px 32px rgba(201,146,43,.22)}
+.word-btn{transition:background-color .18s ease,transform .18s var(--ease),color .18s ease}
+.word-btn:hover{background:rgba(201,146,43,.22);transform:translateY(-1px)}
+button,a,label{transition:transform .18s var(--ease),box-shadow .22s ease,background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+button:hover{transform:translateY(-1px)}
+button:active,a:active{transform:scale(.97)}
+:focus-visible{outline:3px solid rgba(201,146,43,.75);outline-offset:3px;border-radius:8px}
+input,select{transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus{box-shadow:0 0 0 4px rgba(201,146,43,.22)}
+.islamic-toolbar{backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 12px 32px rgba(11,79,74,.18),inset 0 1px 0 rgba(255,255,255,.55)}
+.islamic-header{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.toggle-switch{display:inline-flex;align-items:center;gap:.55rem;padding:.42rem .55rem .42rem .8rem;border-radius:999px;border:1.5px solid rgba(11,79,74,.35);font-size:.875rem;background:rgba(255,255,255,.35)}
+.dark .toggle-switch{border-color:rgba(233,211,163,.4);background:rgba(255,255,255,.05)}
+.toggle-switch.is-on{background:linear-gradient(135deg,#0B4F4A,#117a6e);color:#FAF6EE;border-color:transparent}
+.dark .toggle-switch.is-on{background:linear-gradient(135deg,#C9922B,#e2b45c);color:#1F2421}
+.toggle-track{width:38px;height:22px;border-radius:999px;background:rgba(120,120,120,.35);display:inline-flex;align-items:center;padding:3px;transition:background .25s ease}
+.toggle-thumb{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .3s var(--ease)}
+.toggle-switch.is-on .toggle-track{background:rgba(201,146,43,.85)}
+.toggle-switch.is-on .toggle-thumb{transform:translateX(16px)}
+.module-card{display:block;text-align:center;border-radius:20px;padding:1rem;font-weight:700;border:1.5px solid rgba(11,79,74,.35);background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(250,246,238,.55));box-shadow:0 6px 20px rgba(11,79,74,.1)}
+.dark .module-card{border-color:rgba(233,211,163,.4);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))}
+.module-card:hover{transform:translateY(-3px);border-color:rgba(201,146,43,.8);box-shadow:0 16px 36px rgba(11,79,74,.2)}
+.module-card-primary{background:linear-gradient(135deg,#073833,#0B4F4A 55%,#147d70);color:#FAF6EE;border-color:rgba(201,146,43,.65)}
+.dark .module-card-primary{background:linear-gradient(135deg,#C9922B,#e2b45c);color:#1F2421}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.skeleton-list{display:grid;gap:.75rem}
+.skeleton-card{height:86px;border-radius:20px;border:1px solid rgba(201,146,43,.3);background:linear-gradient(100deg,rgba(11,79,74,.08) 40%,rgba(201,146,43,.22) 50%,rgba(11,79,74,.08) 60%);background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+.islamic-hero{position:relative;overflow:hidden}
+.islamic-hero::after{content:"✦";position:absolute;right:1rem;top:.7rem;color:rgba(201,146,43,.55);font-size:1.4rem;animation:riseIn .8s var(--ease) both}
+h1{line-height:1.25}h2{line-height:1.35}
+@media (max-width:480px){.arabic-text{word-break:keep-all}.toggle-switch{font-size:.8rem;padding:.38rem .45rem .38rem .65rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
