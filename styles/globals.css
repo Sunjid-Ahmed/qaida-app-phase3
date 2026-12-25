@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-parchment text-ink dark:bg-parchmentDark dark:text-parchment transition-colors duration-200;
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.arabic-text {
+  font-family: "Scheherazade New", serif;
+  direction: rtl;
+}
+
+::selection {
+  background-color: #c9922b55;
+}
