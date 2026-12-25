@@ -1,7 +1,11 @@
 // All Bangla pronunciation guides and makhraj notes below are a DRAFT.
 // Per project rule: nothing here is verified by a qualified qari yet.
 // Every lesson/line carries needsReview: true until that review happens.
-// audioUrl is null until a licensed qari recording is uploaded for that line.
+// Audio: real Quran.com word-by-word qari recordings (audio.qurancdn.com/wbw),
+// mapped per line in Dec 2026. No TTS. Where a line is a letter/syllable/rule
+// with no isolated recording, audioNoteBn honestly says it is an example word
+// containing that sound (needs review by a qualified qari). Phrase lines use
+// audioUrls: a sequence of word recordings played in order.
 // Lesson 1 contains all 29 Arabic letters (incl. hamza) plus 3 extra
 // forms (lam-alif, ta marbuta, alif maqsura), each with initial/medial/
 // final shapes (tatweel ـ shows the joining stroke).
@@ -25,7 +29,8 @@ export const qaidaLessons = [
           "medial": "ـا",
           "final": "ـا"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: الٓمٓ (2:1) — Quran.com (needs review)"
       },
       {
         "id": "l1-2",
@@ -38,7 +43,8 @@ export const qaidaLessons = [
           "medial": "ـبـ",
           "final": "ـب"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/001_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بِسْمِ (1:1) — Quran.com (needs review)"
       },
       {
         "id": "l1-3",
@@ -51,7 +57,8 @@ export const qaidaLessons = [
           "medial": "ـتـ",
           "final": "ـت"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/089_006_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تَرَ (89:6) — Quran.com (needs review)"
       },
       {
         "id": "l1-4",
@@ -64,7 +71,8 @@ export const qaidaLessons = [
           "medial": "ـثـ",
           "final": "ـث"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_005_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ثُمَّ (78:5) — Quran.com (needs review)"
       },
       {
         "id": "l1-5",
@@ -77,7 +85,8 @@ export const qaidaLessons = [
           "medial": "ـجـ",
           "final": "ـج"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/104_002_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: جَمَعَ (104:2) — Quran.com (needs review)"
       },
       {
         "id": "l1-6",
@@ -90,7 +99,8 @@ export const qaidaLessons = [
           "medial": "ـحـ",
           "final": "ـح"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_121_005.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: حَقَّ (2:121) — Quran.com (needs review)"
       },
       {
         "id": "l1-7",
@@ -103,7 +113,8 @@ export const qaidaLessons = [
           "medial": "ـخـ",
           "final": "ـخ"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_029_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: خَلَقَ (2:29) — Quran.com (needs review)"
       },
       {
         "id": "l1-8",
@@ -116,7 +127,8 @@ export const qaidaLessons = [
           "medial": "ـد",
           "final": "ـد"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/098_005_016.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: دِينُ (98:5) — Quran.com (needs review)"
       },
       {
         "id": "l1-9",
@@ -129,7 +141,8 @@ export const qaidaLessons = [
           "medial": "ـذ",
           "final": "ـذ"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/090_015_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ذَا (90:15) — Quran.com (needs review)"
       },
       {
         "id": "l1-10",
@@ -142,7 +155,8 @@ export const qaidaLessons = [
           "medial": "ـر",
           "final": "ـر"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/001_002_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رَبِّ (1:2) — Quran.com (needs review)"
       },
       {
         "id": "l1-11",
@@ -155,7 +169,8 @@ export const qaidaLessons = [
           "medial": "ـز",
           "final": "ـز"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/014_037_009.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: زَرْعٍ (14:37) — Quran.com (needs review)"
       },
       {
         "id": "l1-12",
@@ -168,7 +183,8 @@ export const qaidaLessons = [
           "medial": "ـسـ",
           "final": "ـس"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/097_005_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: سَلَٰمٌ (97:5) — Quran.com (needs review)"
       },
       {
         "id": "l1-13",
@@ -181,7 +197,8 @@ export const qaidaLessons = [
           "medial": "ـشـ",
           "final": "ـش"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/098_006_016.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: شَرُّ (98:6) — Quran.com (needs review)"
       },
       {
         "id": "l1-14",
@@ -194,7 +211,8 @@ export const qaidaLessons = [
           "medial": "ـصـ",
           "final": "ـص"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/038_001_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: صٓ (38:1) — Quran.com"
       },
       {
         "id": "l1-15",
@@ -207,7 +225,8 @@ export const qaidaLessons = [
           "medial": "ـضـ",
           "final": "ـض"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_108_017.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ضَلَّ (2:108) — Quran.com (needs review)"
       },
       {
         "id": "l1-16",
@@ -220,7 +239,8 @@ export const qaidaLessons = [
           "medial": "ـطـ",
           "final": "ـط"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/020_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: طه (20:1) — Quran.com (needs review)"
       },
       {
         "id": "l1-17",
@@ -233,7 +253,8 @@ export const qaidaLessons = [
           "medial": "ـظـ",
           "final": "ـظ"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/084_014_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ظَنَّ (84:14) — Quran.com (needs review)"
       },
       {
         "id": "l1-18",
@@ -246,7 +267,8 @@ export const qaidaLessons = [
           "medial": "ـعـ",
           "final": "ـع"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: عَلَى (81:24) — Quran.com (needs review)"
       },
       {
         "id": "l1-19",
@@ -259,7 +281,8 @@ export const qaidaLessons = [
           "medial": "ـغـ",
           "final": "ـغ"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/001_007_005.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: غَيْرِ (1:7) — Quran.com (needs review)"
       },
       {
         "id": "l1-20",
@@ -272,7 +295,8 @@ export const qaidaLessons = [
           "medial": "ـفـ",
           "final": "ـف"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_018_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: فِى (78:18) — Quran.com (needs review)"
       },
       {
         "id": "l1-21",
@@ -285,7 +309,8 @@ export const qaidaLessons = [
           "medial": "ـقـ",
           "final": "ـق"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/050_001_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: قٓ (50:1) — Quran.com"
       },
       {
         "id": "l1-22",
@@ -298,7 +323,8 @@ export const qaidaLessons = [
           "medial": "ـكـ",
           "final": "ـك"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_117_011.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: كُن (2:117) — Quran.com (needs review)"
       },
       {
         "id": "l1-23",
@@ -311,7 +337,8 @@ export const qaidaLessons = [
           "medial": "ـلـ",
           "final": "ـل"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: لَا (2:2) — Quran.com (needs review)"
       },
       {
         "id": "l1-24",
@@ -324,7 +351,8 @@ export const qaidaLessons = [
           "medial": "ـمـ",
           "final": "ـم"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_040_008.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مَا (78:40) — Quran.com (needs review)"
       },
       {
         "id": "l1-25",
@@ -337,7 +365,8 @@ export const qaidaLessons = [
           "medial": "ـنـ",
           "final": "ـن"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/068_001_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: نٓ (68:1) — Quran.com"
       },
       {
         "id": "l1-26",
@@ -350,7 +379,8 @@ export const qaidaLessons = [
           "medial": "ـو",
           "final": "ـو"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: هُوَ (81:24) — Quran.com (needs review)"
       },
       {
         "id": "l1-27",
@@ -363,7 +393,8 @@ export const qaidaLessons = [
           "medial": "ـهـ",
           "final": "ـه"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: هُوَ (81:24) — Quran.com (needs review)"
       },
       {
         "id": "l1-28",
@@ -376,7 +407,8 @@ export const qaidaLessons = [
           "medial": "ـئـ",
           "final": "ـئ"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_067_019.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَنْ (2:67) — Quran.com (needs review)"
       },
       {
         "id": "l1-29",
@@ -389,7 +421,8 @@ export const qaidaLessons = [
           "medial": "ـيـ",
           "final": "ـي"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/036_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: يسٓ (36:1) — Quran.com (needs review)"
       },
       {
         "id": "l1-30",
@@ -402,7 +435,8 @@ export const qaidaLessons = [
           "medial": "ـلا",
           "final": "ـلا"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: لَا (2:2) — Quran.com"
       },
       {
         "id": "l1-31",
@@ -415,7 +449,8 @@ export const qaidaLessons = [
           "medial": "ـة",
           "final": "ـة"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/079_012_004.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: كَرَّةٌ (79:12) — Quran.com (needs review)"
       },
       {
         "id": "l1-32",
@@ -428,7 +463,8 @@ export const qaidaLessons = [
           "medial": "ـى",
           "final": "ـى"
         },
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: عَلَى (81:24) — Quran.com (needs review)"
       }
     ],
     "quiz": [
@@ -501,84 +537,96 @@ export const qaidaLessons = [
         "arabic": "اَ",
         "banglaPronunciation": "আ (যবর/ফাতহা)",
         "makhrajNoteBn": "হরফের উপরে দাগ — ছোট 'আ' ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/079_018_005.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَن (79:18) — Quran.com (needs review)"
       },
       {
         "id": "l2-2",
         "arabic": "اِ",
         "banglaPronunciation": "ই (যের/কাসরা)",
         "makhrajNoteBn": "হরফের নিচে দাগ — ছোট 'ই' ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_017_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: إِنَّ (78:17) — Quran.com (needs review)"
       },
       {
         "id": "l2-3",
         "arabic": "اُ",
         "banglaPronunciation": "উ (পেশ/দাম্মা)",
         "makhrajNoteBn": "হরফের উপরে ছোট 'و' আকৃতির চিহ্ন — ছোট 'উ' ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/003_007_010.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أُمُّ (3:7) — Quran.com (needs review)"
       },
       {
         "id": "l2-4",
         "arabic": "بَ",
         "banglaPronunciation": "বা",
         "makhrajNoteBn": "ব + ছোট আ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/082_009_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بَلْ (82:9) — Quran.com (needs review)"
       },
       {
         "id": "l2-5",
         "arabic": "بِ",
         "banglaPronunciation": "বি",
         "makhrajNoteBn": "ব + ছোট ই।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_015_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بِهِ (78:15) — Quran.com (needs review)"
       },
       {
         "id": "l2-6",
         "arabic": "بُ",
         "banglaPronunciation": "বু",
         "makhrajNoteBn": "ব + ছোট উ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_018_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بُكْمٌ (2:18) — Quran.com (needs review)"
       },
       {
         "id": "l2-7",
         "arabic": "تَ",
         "banglaPronunciation": "তা",
         "makhrajNoteBn": "ত + ছোট আ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/089_006_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تَرَ (89:6) — Quran.com (needs review)"
       },
       {
         "id": "l2-8",
         "arabic": "تِ",
         "banglaPronunciation": "তি",
         "makhrajNoteBn": "ত + ছোট ই।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/079_012_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تِلْكَ (79:12) — Quran.com (needs review)"
       },
       {
         "id": "l2-9",
         "arabic": "تُ",
         "banglaPronunciation": "তু",
         "makhrajNoteBn": "ত + ছোট উ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_119_008.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تُسَْٔلُ (2:119) — Quran.com (needs review)"
       },
       {
         "id": "l2-10",
         "arabic": "مَ",
         "banglaPronunciation": "মা",
         "makhrajNoteBn": "ম + ছোট আ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_038_010.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مَنْ (78:38) — Quran.com (needs review)"
       },
       {
         "id": "l2-11",
         "arabic": "مِ",
         "banglaPronunciation": "মি",
         "makhrajNoteBn": "ম + ছোট ই।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_014_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مِنَ (78:14) — Quran.com (needs review)"
       },
       {
         "id": "l2-12",
         "arabic": "مُ",
         "banglaPronunciation": "মু",
         "makhrajNoteBn": "ম + ছোট উ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/084_003_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مُدَّتْ (84:3) — Quran.com (needs review)"
       }
     ],
     "quiz": [
@@ -629,63 +677,72 @@ export const qaidaLessons = [
         "arabic": "اً",
         "banglaPronunciation": "আন (দুই যবর)",
         "makhrajNoteBn": "হরফের উপরে দুই দাগ — শেষে 'ন' ধ্বনি যোগ হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/012_078_006.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَبًا (12:78) — Quran.com (needs review)"
       },
       {
         "id": "l3-2",
         "arabic": "اٍ",
         "banglaPronunciation": "ইন (দুই যের)",
         "makhrajNoteBn": "হরফের নিচে দুই দাগ — শেষে 'ন' ধ্বনি যোগ হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_009_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ذَنبٍ (81:9) — Quran.com (needs review)"
       },
       {
         "id": "l3-3",
         "arabic": "اٌ",
         "banglaPronunciation": "উন (দুই পেশ)",
         "makhrajNoteBn": "হরফের উপরে দুই পেশ — শেষে 'ন' ধ্বনি যোগ হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/098_003_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: كُتُبٌ (98:3) — Quran.com (needs review)"
       },
       {
         "id": "l3-4",
         "arabic": "بً",
         "banglaPronunciation": "বান",
         "makhrajNoteBn": "বা + ন ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/012_078_006.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَبًا (12:78) — Quran.com (needs review)"
       },
       {
         "id": "l3-5",
         "arabic": "بٍ",
         "banglaPronunciation": "বিন",
         "makhrajNoteBn": "বি + ন ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_009_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ذَنبٍ (81:9) — Quran.com (needs review)"
       },
       {
         "id": "l3-6",
         "arabic": "بٌ",
         "banglaPronunciation": "বুন",
         "makhrajNoteBn": "বু + ন ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/098_003_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: كُتُبٌ (98:3) — Quran.com (needs review)"
       },
       {
         "id": "l3-7",
         "arabic": "تً",
         "banglaPronunciation": "তান",
         "makhrajNoteBn": "তা + ন ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/021_060_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: فَتًى (21:60) — Quran.com (needs review)"
       },
       {
         "id": "l3-8",
         "arabic": "تٍ",
         "banglaPronunciation": "তিন",
         "makhrajNoteBn": "তি + ন ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/003_096_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بَيْتٍ (3:96) — Quran.com (needs review)"
       },
       {
         "id": "l3-9",
         "arabic": "تٌ",
         "banglaPronunciation": "তুন",
         "makhrajNoteBn": "তু + ন ধ্বনি।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/004_012_067.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أُخْتٌ (4:12) — Quran.com (needs review)"
       }
     ],
     "quiz": [
@@ -725,42 +782,48 @@ export const qaidaLessons = [
         "arabic": "اْ",
         "banglaPronunciation": "সুকূন/জযম চিহ্ন",
         "makhrajNoteBn": "হরফের উপরে ছোট গোল চিহ্ন — হরফটি থামিয়ে, স্বরধ্বনি ছাড়া পড়তে হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/087_014_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: قَدْ (87:14) — Quran.com (needs review)"
       },
       {
         "id": "l4-2",
         "arabic": "أَبْ",
         "banglaPronunciation": "আব",
         "makhrajNoteBn": "বা থামিয়ে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/006_104_008.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَبْصَرَ (6:104) — Quran.com (needs review)"
       },
       {
         "id": "l4-3",
         "arabic": "أَتْ",
         "banglaPronunciation": "আত",
         "makhrajNoteBn": "তা থামিয়ে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/006_151_004.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَتْلُ (6:151) — Quran.com (needs review)"
       },
       {
         "id": "l4-4",
         "arabic": "أَسْ",
         "banglaPronunciation": "আস",
         "makhrajNoteBn": "সীন থামিয়ে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/020_077_006.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَسْرِ (20:77) — Quran.com (needs review)"
       },
       {
         "id": "l4-5",
         "arabic": "أَمْ",
         "banglaPronunciation": "আম",
         "makhrajNoteBn": "মীম থামিয়ে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_006_007.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: أَمْ (2:6) — Quran.com"
       },
       {
         "id": "l4-6",
         "arabic": "أَنْ",
         "banglaPronunciation": "আন",
         "makhrajNoteBn": "নূন থামিয়ে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_067_019.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: أَنْ (2:67) — Quran.com"
       }
     ],
     "quiz": [
@@ -800,63 +863,72 @@ export const qaidaLessons = [
         "arabic": "بَا",
         "banglaPronunciation": "বা— (টেনে)",
         "makhrajNoteBn": "যবরের পর আলিফ থাকলে টেনে পড়তে হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_173_017.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بَاغٍ (2:173) — Quran.com (needs review)"
       },
       {
         "id": "l5-2",
         "arabic": "بِي",
         "banglaPronunciation": "বী— (টেনে)",
         "makhrajNoteBn": "যেরের পর ইয়া (সুকূনসহ) থাকলে টেনে পড়তে হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_186_017.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بِى (2:186) — Quran.com (needs review)"
       },
       {
         "id": "l5-3",
         "arabic": "بُو",
         "banglaPronunciation": "বূ— (টেনে)",
         "makhrajNoteBn": "পেশের পর ওয়াও (সুকূনসহ) থাকলে টেনে পড়তে হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/025_018_021.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بُورًا (25:18) — Quran.com (needs review)"
       },
       {
         "id": "l5-4",
         "arabic": "تَا",
         "banglaPronunciation": "তা— (টেনে)",
         "makhrajNoteBn": "যবর + আলিফ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/005_039_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تَابَ (5:39) — Quran.com (needs review)"
       },
       {
         "id": "l5-5",
         "arabic": "تِي",
         "banglaPronunciation": "তী— (টেনে)",
         "makhrajNoteBn": "যের + ইয়া।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/050_023_006.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: عَتِيدٌ (50:23) — Quran.com (needs review)"
       },
       {
         "id": "l5-6",
         "arabic": "تُو",
         "banglaPronunciation": "তূ— (টেনে)",
         "makhrajNoteBn": "পেশ + ওয়াও।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/003_027_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تُولِجُ (3:27) — Quran.com (needs review)"
       },
       {
         "id": "l5-7",
         "arabic": "مَا",
         "banglaPronunciation": "মা— (টেনে)",
         "makhrajNoteBn": "যবর + আলিফ।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_040_008.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: مَا (78:40) — Quran.com"
       },
       {
         "id": "l5-8",
         "arabic": "مِي",
         "banglaPronunciation": "মী— (টেনে)",
         "makhrajNoteBn": "যের + ইয়া।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_083_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مِيثَٰقَ (2:83) — Quran.com (needs review)"
       },
       {
         "id": "l5-9",
         "arabic": "مُو",
         "banglaPronunciation": "মূ— (টেনে)",
         "makhrajNoteBn": "পেশ + ওয়াও।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_053_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مُوسَى (2:53) — Quran.com (needs review)"
       }
     ],
     "quiz": [
@@ -896,42 +968,48 @@ export const qaidaLessons = [
         "arabic": "بَّ",
         "banglaPronunciation": "ব্বা",
         "makhrajNoteBn": "তাশদীদ থাকলে হরফটি দ্বিগুণ/চেপে পড়তে হয়।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/106_003_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رَبَّ (106:3) — Quran.com (needs review)"
       },
       {
         "id": "l6-2",
         "arabic": "بِّ",
         "banglaPronunciation": "ব্বি",
         "makhrajNoteBn": "চেপে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/001_002_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رَبِّ (1:2) — Quran.com (needs review)"
       },
       {
         "id": "l6-3",
         "arabic": "بُّ",
         "banglaPronunciation": "ব্বু",
         "makhrajNoteBn": "চেপে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/081_029_007.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رَبُّ (81:29) — Quran.com (needs review)"
       },
       {
         "id": "l6-4",
         "arabic": "تَّ",
         "banglaPronunciation": "ত্তা",
         "makhrajNoteBn": "চেপে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/021_034_009.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مِّتَّ (21:34) — Quran.com (needs review)"
       },
       {
         "id": "l6-5",
         "arabic": "مَّ",
         "banglaPronunciation": "ম্মা",
         "makhrajNoteBn": "মীমে তাশদীদ হলে গুন্নাহসহ চেপে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: عَمَّ (78:1) — Quran.com (needs review)"
       },
       {
         "id": "l6-6",
         "arabic": "نَّ",
         "banglaPronunciation": "ন্না",
         "makhrajNoteBn": "নূনে তাশদীদ হলে গুন্নাহসহ চেপে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_017_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: إِنَّ (78:17) — Quran.com (needs review)"
       }
     ],
     "quiz": [
@@ -971,49 +1049,56 @@ export const qaidaLessons = [
         "arabic": "قْ",
         "banglaPronunciation": "ক্বাফ — কলকলা",
         "makhrajNoteBn": "কলকলার হরফ: ق ط ب ج د — সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/044_049_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ذُقْ (44:49) — Quran.com (needs review)"
       },
       {
         "id": "l7-2",
         "arabic": "طْ",
         "banglaPronunciation": "ত্বা — কলকলা",
         "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/085_012_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بَطْشَ (85:12) — Quran.com (needs review)"
       },
       {
         "id": "l7-3",
         "arabic": "بْ",
         "banglaPronunciation": "বা — কলকলা",
         "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/003_038_008.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: هَبْ (3:38) — Quran.com (needs review)"
       },
       {
         "id": "l7-4",
         "arabic": "جْ",
         "banglaPronunciation": "জীম — কলকলা",
         "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/084_025_007.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَجْرٌ (84:25) — Quran.com (needs review)"
       },
       {
         "id": "l7-5",
         "arabic": "دْ",
         "banglaPronunciation": "দাল — কলকলা",
         "makhrajNoteBn": "সুকূন থাকলে প্রতিধ্বনিসহ পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/087_014_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: قَدْ (87:14) — Quran.com (needs review)"
       },
       {
         "id": "l7-6",
         "arabic": "نّ",
         "banglaPronunciation": "নূন — গুন্নাহ",
         "makhrajNoteBn": "নাক দিয়ে ধ্বনি বের করে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/002_048_007.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: نَّفْسٍ (2:48) — Quran.com (needs review)"
       },
       {
         "id": "l7-7",
         "arabic": "مّ",
         "banglaPronunciation": "মীম — গুন্নাহ",
         "makhrajNoteBn": "নাক দিয়ে ধ্বনি বের করে পড়ুন।",
-        "audioUrl": null
+        "audioUrl": "https://audio.qurancdn.com/wbw/078_036_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مِّن (78:36) — Quran.com (needs review)"
       }
     ],
     "quiz": [
@@ -1053,56 +1138,64 @@ export const qaidaLessons = [
       "arabic": "بَتَ",
       "banglaPronunciation": "বাতা",
       "makhrajNoteBn": "বা + তা যুক্ত করে পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_261_010.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَنبَتَتْ (2:261) — Quran.com (needs review)"
     },
     {
       "id": "l8-2",
       "arabic": "كَتَبَ",
       "banglaPronunciation": "কাতাবা",
       "makhrajNoteBn": "কাফ-তা-বা যুক্ত রূপ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_187_031.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: كَتَبَ (2:187) — Quran.com"
     },
     {
       "id": "l8-3",
       "arabic": "مَدْرَسَة",
       "banglaPronunciation": "মাদরাসা",
       "makhrajNoteBn": "অনুশীলন শব্দ: বিদ্যালয়।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/006_105_005.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: دَرَسْتَ (6:105) — Quran.com (needs review)"
     },
     {
       "id": "l8-4",
       "arabic": "كِتَاب",
       "banglaPronunciation": "কিতাব",
       "makhrajNoteBn": "অনুশীলন শব্দ: বই।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/083_007_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: كِتَٰبَ (83:7) — Quran.com"
     },
     {
       "id": "l8-5",
       "arabic": "بَاب",
       "banglaPronunciation": "বাব",
       "makhrajNoteBn": "অনুশীলন শব্দ: দরজা।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/012_067_006.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: بَابٍ (12:67) — Quran.com"
     },
     {
       "id": "l8-6",
       "arabic": "نُور",
       "banglaPronunciation": "নূর",
       "makhrajNoteBn": "অনুশীলন শব্দ: আলো।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/005_015_022.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: نُورٌ (5:15) — Quran.com"
     },
     {
       "id": "l8-7",
       "arabic": "سَلَام",
       "banglaPronunciation": "সালাম",
       "makhrajNoteBn": "অনুশীলন শব্দ: শান্তি।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/097_005_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: سَلَٰمٌ (97:5) — Quran.com"
     },
     {
       "id": "l8-8",
       "arabic": "قَلَم",
       "banglaPronunciation": "কলম",
       "makhrajNoteBn": "অনুশীলন শব্দ: কলম।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/096_004_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بِٱلْقَلَمِ (96:4) — Quran.com (needs review)"
     }
   ],
   "quiz": [
@@ -1142,56 +1235,64 @@ export const qaidaLessons = [
       "arabic": "مَنْ",
       "banglaPronunciation": "মান",
       "makhrajNoteBn": "কে — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_008_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: مَن (2:8) — Quran.com"
     },
     {
       "id": "l9-2",
       "arabic": "فِي",
       "banglaPronunciation": "ফী",
       "makhrajNoteBn": "মধ্যে — টেনে পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/078_018_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: فِى (78:18) — Quran.com"
     },
     {
       "id": "l9-3",
       "arabic": "عَلَى",
       "banglaPronunciation": "আলা",
       "makhrajNoteBn": "উপরে — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/081_024_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: عَلَى (81:24) — Quran.com"
     },
     {
       "id": "l9-4",
       "arabic": "إِلَى",
       "banglaPronunciation": "ইলা",
       "makhrajNoteBn": "দিকে — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/088_017_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: إِلَى (88:17) — Quran.com"
     },
     {
       "id": "l9-5",
       "arabic": "هُوَ",
       "banglaPronunciation": "হুওয়া",
       "makhrajNoteBn": "সে — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: هُوَ (81:24) — Quran.com"
     },
     {
       "id": "l9-6",
       "arabic": "هِيَ",
       "banglaPronunciation": "হিয়া",
       "makhrajNoteBn": "সে (স্ত্রী) — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/079_013_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: هِىَ (79:13) — Quran.com"
     },
     {
       "id": "l9-7",
       "arabic": "مَا",
       "banglaPronunciation": "মা",
       "makhrajNoteBn": "কী/না — টেনে পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/078_040_008.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: مَا (78:40) — Quran.com"
     },
     {
       "id": "l9-8",
       "arabic": "لَا",
       "banglaPronunciation": "লা",
       "makhrajNoteBn": "না — টেনে পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: لَا (2:2) — Quran.com"
     }
   ],
   "quiz": [
@@ -1231,35 +1332,45 @@ export const qaidaLessons = [
       "arabic": "هٰذَا كِتَابٌ",
       "banglaPronunciation": "হাযা কিতাবুন",
       "makhrajNoteBn": "এটি একটি বই — অনুশীলন বাক্য।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_025_022.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_025_022.mp3", "https://audio.qurancdn.com/wbw/083_007_003.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: هَٰذَا + كِتَٰبَ (2:25, 83:7) — Quran.com"
     },
     {
       "id": "l10-2",
       "arabic": "هُوَ طَالِبٌ",
       "banglaPronunciation": "হুওয়া ত্বালিবুন",
       "makhrajNoteBn": "সে একজন ছাত্র — অনুশীলন বাক্য।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/081_024_002.mp3", "https://audio.qurancdn.com/wbw/018_041_008.mp3"],
+        "audioNoteBn": "শব্দ ধরে অডিও: هُوَ + طَلَبًا (طالب-এর মূল ধ্বনির উদাহরণ, 18:41) — Quran.com (needs review)"
     },
     {
       "id": "l10-3",
       "arabic": "الْبَابُ كَبِيرٌ",
       "banglaPronunciation": "আলবাবু কাবীরুন",
       "makhrajNoteBn": "দরজাটি বড় — অনুশীলন বাক্য।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_058_012.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_058_012.mp3", "https://audio.qurancdn.com/wbw/002_217_011.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: ٱلْبَابَ + كَبِيرٌ (2:58, 2:217) — Quran.com"
     },
     {
       "id": "l10-4",
       "arabic": "الْعِلْمُ نُورٌ",
       "banglaPronunciation": "আলইলমু নূরুন",
       "makhrajNoteBn": "জ্ঞান আলো — অনুশীলন বাক্য।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/003_019_017.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/003_019_017.mp3", "https://audio.qurancdn.com/wbw/005_015_022.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: ٱلْعِلْمُ + نُورٌ (3:19, 5:15) — Quran.com"
     },
     {
       "id": "l10-5",
       "arabic": "أَنَا طَالِبٌ",
       "banglaPronunciation": "আনা ত্বালিবুন",
       "makhrajNoteBn": "আমি একজন ছাত্র — অনুশীলন বাক্য।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_258_021.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_258_021.mp3", "https://audio.qurancdn.com/wbw/018_041_008.mp3"],
+        "audioNoteBn": "শব্দ ধরে অডিও: أَنَا + طَلَبًا (طالب-এর মূল ধ্বনির উদাহরণ, 18:41) — Quran.com (needs review)"
     }
   ],
   "quiz": [
@@ -1299,49 +1410,56 @@ export const qaidaLessons = [
       "arabic": "م",
       "banglaPronunciation": "মীম চিহ্ন",
       "makhrajNoteBn": "এখানে অবশ্যই থামতে হয় (ওয়াকফে লাযিম)।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/078_040_008.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مَا (78:40) — Quran.com (needs review)"
     },
     {
       "id": "l11-2",
       "arabic": "ط",
       "banglaPronunciation": "ত্বা চিহ্ন",
       "makhrajNoteBn": "থামা উত্তম।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/020_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: طه (20:1) — Quran.com (needs review)"
     },
     {
       "id": "l11-3",
       "arabic": "ج",
       "banglaPronunciation": "জীম চিহ্ন",
       "makhrajNoteBn": "থামা বা মিলিয়ে পড়া — দুটোই চলে।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/104_002_002.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: جَمَعَ (104:2) — Quran.com (needs review)"
     },
     {
       "id": "l11-4",
       "arabic": "صلى",
       "banglaPronunciation": "সল্লা চিহ্ন",
       "makhrajNoteBn": "মিলিয়ে পড়া উত্তম।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/096_010_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: صَلَّىٰٓ (96:10) — Quran.com (needs review)"
     },
     {
       "id": "l11-5",
       "arabic": "قلى",
       "banglaPronunciation": "ক্বল্লা চিহ্ন",
       "makhrajNoteBn": "থামা উত্তম।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/093_003_005.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: قَلَىٰ (93:3) — Quran.com (needs review)"
     },
     {
       "id": "l11-6",
       "arabic": "لا",
       "banglaPronunciation": "লা চিহ্ন",
       "makhrajNoteBn": "এখানে থামা যাবে না।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: لَا (2:2) — Quran.com"
     },
     {
       "id": "l11-7",
       "arabic": "۞",
       "banglaPronunciation": "রুকূ চিহ্ন",
       "makhrajNoteBn": "বিষয়/অংশ শেষের চিহ্ন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_001_001.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: الٓمٓ (2:1) — Quran.com (needs review)"
     }
   ],
   "quiz": [
@@ -1381,56 +1499,72 @@ export const qaidaLessons = [
       "arabic": "نْ + ء ه ع ح غ خ",
       "banglaPronunciation": "ইযহার",
       "makhrajNoteBn": "গলার ৬ হরফের আগে নূন স্পষ্ট পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_074_033.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_074_033.mp3", "https://audio.qurancdn.com/wbw/002_074_034.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: مِنْ + خَشْيَةِ (2:74) — Quran.com (needs review)"
     },
     {
       "id": "l12-2",
       "arabic": "مِنْ هَادٍ",
       "banglaPronunciation": "মিন হাদিন",
       "makhrajNoteBn": "ইযহারের অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_074_033.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_074_033.mp3", "https://audio.qurancdn.com/wbw/007_186_005.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: مِنْ + هَادِىَ (2:74, 7:186) — Quran.com"
     },
     {
       "id": "l12-3",
       "arabic": "نْ + ي ر م ل و ن",
       "banglaPronunciation": "ইদগাম",
       "makhrajNoteBn": "নূন পরের হরফে মিশিয়ে পড়ুন (কিছুতে গুন্নাহসহ)।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_008_003.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_008_003.mp3", "https://audio.qurancdn.com/wbw/002_008_004.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: مَن + يَقُولُ (2:8, 2:8) — Quran.com (needs review)"
     },
     {
       "id": "l12-4",
       "arabic": "مَنْ يَقُولُ",
       "banglaPronunciation": "মাইঁ ইয়াকূলু",
       "makhrajNoteBn": "ইদগামের অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_008_003.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_008_003.mp3", "https://audio.qurancdn.com/wbw/002_008_004.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: مَن + يَقُولُ (2:8, 2:8) — Quran.com"
     },
     {
       "id": "l12-5",
       "arabic": "نْ + ب",
       "banglaPronunciation": "ইকলাব",
       "makhrajNoteBn": "বা-এর আগে নূন মীমে বদলে গুন্নাহসহ পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_027_005.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_027_005.mp3", "https://audio.qurancdn.com/wbw/002_027_006.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: مِن + بَعْدِ (2:27, 2:27) — Quran.com (needs review)"
     },
     {
       "id": "l12-6",
       "arabic": "مِنْ بَعْدِ",
       "banglaPronunciation": "মিম বা'দি",
       "makhrajNoteBn": "ইকলাবের অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_027_005.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_027_005.mp3", "https://audio.qurancdn.com/wbw/002_027_006.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: مِن + بَعْدِ (2:27, 2:27) — Quran.com"
     },
     {
       "id": "l12-7",
       "arabic": "نْ + বাকি ১৫ হরফ",
       "banglaPronunciation": "ইখফা",
       "makhrajNoteBn": "নূন লুকিয়ে গুন্নাহসহ পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_025_025.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_025_025.mp3", "https://audio.qurancdn.com/wbw/002_025_026.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: مِن + قَبْلُ (2:25, 2:25) — Quran.com (needs review)"
     },
     {
       "id": "l12-8",
       "arabic": "مِنْ قَبْلُ",
       "banglaPronunciation": "মিং ক্বাবলু",
       "makhrajNoteBn": "ইখফার অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_025_025.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_025_025.mp3", "https://audio.qurancdn.com/wbw/002_025_026.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: مِن + قَبْلُ (2:25, 2:25) — Quran.com"
     }
   ],
   "quiz": [
@@ -1481,42 +1615,54 @@ export const qaidaLessons = [
       "arabic": "مْ + ب",
       "banglaPronunciation": "ইখফা শাফাবী",
       "makhrajNoteBn": "বা-এর আগে মীম লুকিয়ে গুন্নাহসহ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/028_052_006.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/028_052_006.mp3", "https://audio.qurancdn.com/wbw/028_052_007.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: هُم + بِهِ (28:52, 28:52) — Quran.com (needs review)"
     },
     {
       "id": "l13-2",
       "arabic": "هُمْ بِهِ",
       "banglaPronunciation": "হুম বিহী",
       "makhrajNoteBn": "অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/028_052_006.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/028_052_006.mp3", "https://audio.qurancdn.com/wbw/028_052_007.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: هُم + بِهِ (28:52, 28:52) — Quran.com"
     },
     {
       "id": "l13-3",
       "arabic": "مْ + م",
       "banglaPronunciation": "ইদগাম মিছলাইন",
       "makhrajNoteBn": "মীমের আগে মীম মিশিয়ে গুন্নাহসহ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/005_036_006.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/005_036_006.mp3", "https://audio.qurancdn.com/wbw/005_036_007.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: لَهُم + مَّا (5:36, 5:36) — Quran.com (needs review)"
     },
     {
       "id": "l13-4",
       "arabic": "لَهُمْ مَا",
       "banglaPronunciation": "লাহুম মা",
       "makhrajNoteBn": "অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/005_036_006.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/005_036_006.mp3", "https://audio.qurancdn.com/wbw/005_036_007.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: لَهُم + مَّا (5:36, 5:36) — Quran.com"
     },
     {
       "id": "l13-5",
       "arabic": "مْ + বাকি হরফ",
       "banglaPronunciation": "ইযহার শাফাবী",
       "makhrajNoteBn": "মীম স্পষ্ট পড়ুন, বিশেষ করে ওয়াও/ফা-এর আগে সতর্ক থাকুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_039_009.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_039_009.mp3", "https://audio.qurancdn.com/wbw/002_039_010.mp3"],
+        "audioNoteBn": "নিয়মের উদাহরণ অডিও: هُمْ + فِيهَا (2:39, 2:39) — Quran.com (needs review)"
     },
     {
       "id": "l13-6",
       "arabic": "هُمْ فِيهَا",
       "banglaPronunciation": "হুম ফীহা",
       "makhrajNoteBn": "অনুশীলন উদাহরণ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_039_009.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_039_009.mp3", "https://audio.qurancdn.com/wbw/002_039_010.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: هُمْ + فِيهَا (2:39, 2:39) — Quran.com"
     }
   ],
   "quiz": [
@@ -1556,42 +1702,49 @@ export const qaidaLessons = [
       "arabic": "بَا",
       "banglaPronunciation": "মাদ্দে ত্ববীঈ",
       "makhrajNoteBn": "আলিফ/ওয়াও/ইয়া দিয়ে স্বাভাবিক টান (২ হরকত)।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_173_017.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بَاغٍ (2:173) — Quran.com (needs review)"
     },
     {
       "id": "l14-2",
       "arabic": "جَآءَ",
       "banglaPronunciation": "মাদ্দে মুত্তাসিল",
       "makhrajNoteBn": "এক শব্দে মাদ্দের পর হামযা — বেশি টান।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/110_001_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: جَآءَ (110:1) — Quran.com"
     },
     {
       "id": "l14-3",
       "arabic": "فِيٓ أَنْفُسِكُمْ",
       "banglaPronunciation": "মাদ্দে মুনফাসিল",
       "makhrajNoteBn": "মাদ্দের পর পরের শব্দের শুরুতে হামযা।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_235_012.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_235_012.mp3", "https://audio.qurancdn.com/wbw/002_235_013.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: فِىٓ + أَنفُسِكُمْ (2:235, 2:235) — Quran.com"
     },
     {
       "id": "l14-4",
       "arabic": "الضَّآلِّينَ",
       "banglaPronunciation": "মাদ্দে লাযিম",
       "makhrajNoteBn": "মাদ্দের পর তাশদীদ/সুকূন — সবচেয়ে লম্বা টান।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_007_009.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱلضَّآلِّينَ (1:7) — Quran.com"
     },
     {
       "id": "l14-5",
       "arabic": "نَسْتَعِينُ",
       "banglaPronunciation": "মাদ্দে আরিয",
       "makhrajNoteBn": "থামার কারণে শেষে টান বাড়ে।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_005_004.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: نَسْتَعِينُ (1:5) — Quran.com"
     },
     {
       "id": "l14-6",
       "arabic": "لِين",
       "banglaPronunciation": "মাদ্দে লীন",
       "makhrajNoteBn": "যবরের পর ওয়াও/ইয়া সুকূনসহ থামলে টান।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/020_044_004.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: لَّيِّنًا (20:44) — Quran.com (needs review)"
     }
   ],
   "quiz": [
@@ -1631,42 +1784,48 @@ export const qaidaLessons = [
       "arabic": "رَ",
       "banglaPronunciation": "রা ভারী",
       "makhrajNoteBn": "রায় যবর/পেশ থাকলে ভারী (তাফখীম)।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_002_003.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رَبِّ (1:2) — Quran.com (needs review)"
     },
     {
       "id": "l15-2",
       "arabic": "رُ",
       "banglaPronunciation": "রা ভারী",
       "makhrajNoteBn": "পেশ থাকলেও ভারী।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/003_183_019.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رُسُلٌ (3:183) — Quran.com (needs review)"
     },
     {
       "id": "l15-3",
       "arabic": "رِ",
       "banglaPronunciation": "রা হালকা",
       "makhrajNoteBn": "রায় যের থাকলে হালকা (তারকীক)।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/003_117_009.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رِيحٍ (3:117) — Quran.com (needs review)"
     },
     {
       "id": "l15-4",
       "arabic": "بِرِّ",
       "banglaPronunciation": "বিররি",
       "makhrajNoteBn": "যেরের কারণে হালকা — অনুশীলন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_189_013.mp3",
+        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ٱلْبِرُّ (2:189) — Quran.com (needs review)"
     },
     {
       "id": "l15-5",
       "arabic": "قُرْآن",
       "banglaPronunciation": "কুরআন",
       "makhrajNoteBn": "আগে পেশ থাকায় সাকিন রা ভারী — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/085_021_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: قُرْءَانٌ (85:21) — Quran.com"
     },
     {
       "id": "l15-6",
       "arabic": "فِرْعَوْن",
       "banglaPronunciation": "ফিরআউন",
       "makhrajNoteBn": "আগে যের থাকায় সাকিন রা হালকা — অনুশীলন শব্দ।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/079_017_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: فِرْعَوْنَ (79:17) — Quran.com"
     }
   ],
   "quiz": [
@@ -1706,28 +1865,33 @@ export const qaidaLessons = [
       "arabic": "اللَّه",
       "banglaPronunciation": "আল্লাহ (লাম ভারী)",
       "makhrajNoteBn": "আগে যবর/পেশ থাকলে লাম ভারী।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_001_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱللَّهِ (1:1) — Quran.com"
     },
     {
       "id": "l16-2",
       "arabic": "بِاللَّه",
       "banglaPronunciation": "বিল্লাহ (লাম হালকা)",
       "makhrajNoteBn": "আগে যের থাকলে লাম হালকা।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/085_008_007.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: بِٱللَّهِ (85:8) — Quran.com"
     },
     {
       "id": "l16-3",
       "arabic": "لِلَّه",
       "banglaPronunciation": "লিল্লাহ (লাম হালকা)",
       "makhrajNoteBn": "আগে যের — হালকা পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_002_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: لِلَّهِ (1:2) — Quran.com"
     },
     {
       "id": "l16-4",
       "arabic": "نَصْرُ اللَّه",
       "banglaPronunciation": "নাসরুল্লাহ (লাম ভারী)",
       "makhrajNoteBn": "আগে পেশ — ভারী পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/002_214_025.mp3",
+        "audioUrls": ["https://audio.qurancdn.com/wbw/002_214_025.mp3", "https://audio.qurancdn.com/wbw/002_214_026.mp3"],
+        "audioNoteBn": "শব্দ ধরে ধরে কুরআনের অডিও: نَصْرُ + ٱللَّهِ (2:214, 2:214) — Quran.com"
     }
   ],
   "quiz": [
@@ -1767,63 +1931,72 @@ export const qaidaLessons = [
       "arabic": "الْحَمْدُ",
       "banglaPronunciation": "আলহামদু",
       "makhrajNoteBn": "অনুশীলন শব্দ — পূর্ণ সূরা আম্মা পারা/সম্পূর্ণ কুরআন অংশে অডিওসহ পড়ুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_002_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱلْحَمْدُ (1:2) — Quran.com"
     },
     {
       "id": "l17-2",
       "arabic": "الرَّحْمٰن",
       "banglaPronunciation": "আররাহমান",
       "makhrajNoteBn": "তাশদীদ ও মাদ্দ খেয়াল করুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_001_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱلرَّحْمَٰنِ (1:1) — Quran.com"
     },
     {
       "id": "l17-3",
       "arabic": "الرَّحِيم",
       "banglaPronunciation": "আররাহীম",
       "makhrajNoteBn": "থামলে মাদ্দে আরিয হবে।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_001_004.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱلرَّحِيمِ (1:1) — Quran.com"
     },
     {
       "id": "l17-4",
       "arabic": "مَالِك",
       "banglaPronunciation": "মালিক",
       "makhrajNoteBn": "মাদ্দে ত্ববীঈ টানুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_004_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: مَٰلِكِ (1:4) — Quran.com"
     },
     {
       "id": "l17-5",
       "arabic": "نَعْبُدُ",
       "banglaPronunciation": "না'বুদু",
       "makhrajNoteBn": "আইন স্পষ্ট করুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_005_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: نَعْبُدُ (1:5) — Quran.com"
     },
     {
       "id": "l17-6",
       "arabic": "نَسْتَعِينُ",
       "banglaPronunciation": "নাস্তা'ঈন",
       "makhrajNoteBn": "থামলে শেষে টান বাড়বে।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_005_004.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: نَسْتَعِينُ (1:5) — Quran.com"
     },
     {
       "id": "l17-7",
       "arabic": "اهْدِنَا",
       "banglaPronunciation": "ইহদিনা",
       "makhrajNoteBn": "দাল স্পষ্ট করুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_006_001.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱهْدِنَا (1:6) — Quran.com"
     },
     {
       "id": "l17-8",
       "arabic": "الصِّرَاط",
       "banglaPronunciation": "আসসিরাত্ব",
       "makhrajNoteBn": "সোয়াদ ও ত্বা ভারী করুন।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_006_002.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱلصِّرَٰطَ (1:6) — Quran.com"
     },
     {
       "id": "l17-9",
       "arabic": "الْمُسْتَقِيم",
       "banglaPronunciation": "আলমুস্তাক্বীম",
       "makhrajNoteBn": "ক্বাফ ভারী, থামলে টান।",
-      "audioUrl": null
+      "audioUrl": "https://audio.qurancdn.com/wbw/001_006_003.mp3",
+        "audioNoteBn": "কুরআনের শব্দের অডিও: ٱلْمُسْتَقِيمَ (1:6) — Quran.com"
     }
   ],
   "quiz": [
