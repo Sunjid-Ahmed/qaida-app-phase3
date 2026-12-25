@@ -63,6 +63,23 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
         {line.makhrajNoteBn && (
           <div className="text-xs opacity-70 max-w-[320px]">{line.makhrajNoteBn}</div>
         )}
+        {line.shapes && (
+          <div className="mt-2 flex items-stretch justify-center gap-2" dir="rtl">
+            {[
+              ["শুরুতে", line.shapes.initial],
+              ["মাঝে", line.shapes.medial],
+              ["শেষে", line.shapes.final],
+            ].map(([label, form]) => (
+              <div
+                key={label}
+                className="rounded-2xl border border-teal/20 dark:border-gold-soft/20 px-4 py-2 min-w-[76px]"
+              >
+                <div className="arabic-text text-3xl leading-snug">{form}</div>
+                <div className="text-[11px] opacity-60" dir="ltr">{label}</div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
