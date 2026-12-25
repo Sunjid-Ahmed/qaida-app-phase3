@@ -32,7 +32,8 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
 
   return (
     <div
-      className={`islamic-card reader-card rounded-3xl border p-4 mb-3 transition-all ${
+      id={`qaida-line-${line.id}`}
+      className={`islamic-card reader-card ayah-anchor rounded-3xl border p-4 mb-3 transition-all ${
         isActive
           ? "is-active border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"

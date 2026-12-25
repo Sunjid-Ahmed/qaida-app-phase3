@@ -11,6 +11,7 @@ import AyahRow from "./AyahRow";
 import AttributionFooter from "./AttributionFooter";
 import DisplayToggles, { useDisplayPrefs } from "./DisplayToggles";
 import { useAudio } from "./AudioProvider";
+import { useActiveLineScroll, ReturnToActiveButton } from "./ActiveLineScroll";
 
 // Playback itself lives in the global AudioProvider (single <audio>
 // element above the page tree), so a surah keeps playing — with the top
@@ -113,37 +114,13 @@ export default function SurahReader({
   }, [chapterNumber]);
 
   // ---- Auto line-wise scroll -------------------------------------------
-  // While this surah plays, keep the active ayah centred. A manual scroll
-  // (wheel / touch / scroll keys) pauses auto-scroll for 5 seconds so the
-  // page never fights the reader. Reduced-motion gets an instant jump.
-  const manualScrollUntilRef = useRef(0);
+  // Keeps the active ayah centred; manual scroll pauses only briefly,
+  // then the page returns to the playing line (see ActiveLineScroll).
   const scrolledForRef = useRef(null);
-
-  useEffect(() => {
-    function markManual() {
-      manualScrollUntilRef.current = Date.now() + 5000;
-    }
-    function onKey(e) {
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(e.key)) markManual();
-    }
-    window.addEventListener("wheel", markManual, { passive: true });
-    window.addEventListener("touchmove", markManual, { passive: true });
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("wheel", markManual);
-      window.removeEventListener("touchmove", markManual);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!verses || !currentVerseKey || !isPlaying) return;
-    if (Date.now() < manualScrollUntilRef.current) return;
-    const el = document.getElementById(`ayah-${currentVerseKey}`);
-    if (!el) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
-  }, [verses, currentVerseKey, isPlaying]);
+  const { offscreen, scrollToActive } = useActiveLineScroll(
+    currentVerseKey ? `ayah-${currentVerseKey}` : null,
+    isPlaying
+  );
 
   // Returning to the reader mid-playback (or via mini-player title link
   // #ayah-2:5): jump straight to the active / linked ayah once loaded.
@@ -268,6 +245,7 @@ export default function SurahReader({
           <AttributionFooter />
         </div>
       )}
+      <ReturnToActiveButton offscreen={offscreen} onClick={scrollToActive} />
     </div>
   );
 }
