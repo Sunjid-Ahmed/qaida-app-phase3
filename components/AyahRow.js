@@ -9,6 +9,10 @@ export default function AyahRow({
   isActiveAyah,
   onPlayAyah,
   onPlayWord,
+  showPronunciation = true,
+  showMeaning = true,
+  isPlaying = false,
+  isPaused = false,
 }) {
   const [recording, setRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState(null);
@@ -41,7 +45,7 @@ export default function AyahRow({
 
   return (
     <div
-      className={`rounded-xl border p-4 mb-3 ${
+      className={`rounded-xl border p-4 mb-3 bg-white/60 dark:bg-white/5 backdrop-blur-[1px] ${
         isActiveAyah
           ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"
@@ -69,10 +73,12 @@ export default function AyahRow({
                 >
                   {w.textIndopak}
                 </button>
-                <span className="text-sm font-medium" dir="auto">
-                  {latinToBanglaPronunciation(w.transliteration)}
-                </span>
-                {w.meaningBn && (
+                {showPronunciation && (
+                  <span className="text-sm font-medium" dir="auto">
+                    {latinToBanglaPronunciation(w.transliteration)}
+                  </span>
+                )}
+                {showMeaning && w.meaningBn && (
                   <span className="text-[11px] opacity-60 max-w-[90px] text-center" dir="auto">
                     {w.meaningBn}
                   </span>
@@ -83,21 +89,25 @@ export default function AyahRow({
         )}
       </div>
 
-      <p className="text-base mt-3" dir="auto">
-        <span className="text-xs opacity-60">উচ্চারণ (সহায়ক): </span>
-        {ayahBanglaPronunciation(ayah.words)}
-      </p>
-      <p className="text-sm mt-1 opacity-90" dir="auto">
-        <span className="text-xs opacity-60">অর্থ: </span>
-        {ayah.translationHtml}
-      </p>
+      {showPronunciation && (
+        <p className="text-base mt-3" dir="auto">
+          <span className="text-xs opacity-60">উচ্চারণ (সহায়ক): </span>
+          {ayahBanglaPronunciation(ayah.words)}
+        </p>
+      )}
+      {showMeaning && (
+        <p className="text-sm mt-1 opacity-90" dir="auto">
+          <span className="text-xs opacity-60">অর্থ: </span>
+          {ayah.translationHtml}
+        </p>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           onClick={onPlayAyah}
           className="px-3 py-1.5 rounded-full bg-teal text-parchment text-sm dark:bg-gold dark:text-ink"
         >
-          ▶ পুরো আয়াত শুনুন
+          {isPlaying ? "⏸ বিরতি দিন" : isPaused ? "▶ আবার চালান" : "▶ পুরো আয়াত শুনুন"}
         </button>
         <button
           onClick={toggleRecording}

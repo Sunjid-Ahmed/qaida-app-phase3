@@ -30,7 +30,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-gold-soft/60 dark:border-teal/40">
+      <header className="border-b-2 border-gold/60 dark:border-gold/40 bg-parchment/80 dark:bg-parchmentDark/80 backdrop-blur">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
           <Link href="/" className="text-lg font-semibold text-teal dark:text-gold-soft">
             কুরআন শিক্ষা

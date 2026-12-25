@@ -8,6 +8,7 @@ import {
 } from "../lib/quranApi";
 import AyahRow from "./AyahRow";
 import AttributionFooter from "./AttributionFooter";
+import DisplayToggles, { useDisplayPrefs } from "./DisplayToggles";
 
 export default function SurahReader({
   chapterNumber,
@@ -29,6 +30,8 @@ export default function SurahReader({
   const [repeatCount, setRepeatCount] = useState(1);
   const [slow, setSlow] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const prefs = useDisplayPrefs();
 
   const audioRef = useRef(null);
   const repeatsLeftRef = useRef(0);
@@ -42,6 +45,21 @@ export default function SurahReader({
   useEffect(() => {
     autoPlayRef.current = autoPlay;
   }, [autoPlay]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = slow ? 0.7 : 1;
+  }, [slow]);
+
+  useEffect(() => {
+    function onKey(e) {
+      if (e.code !== "Space") return;
+      const tag = e.target?.tagName;
+      if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(tag)) return;
+      if (togglePauseResume()) e.preventDefault();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   useEffect(() => {
     if (!chapterNumber) return;
@@ -132,7 +150,27 @@ export default function SurahReader({
     playUrl(word.audioUrl);
   }
 
+  // Instant pause/resume: same element, never touch src/currentTime.
+  function togglePauseResume() {
+    const audio = audioRef.current;
+    if (!audio || !audio.src) return false;
+    if (!audio.paused) { audio.pause(); return true; }
+    if (audio.currentTime > 0 && !audio.ended) {
+      audio.playbackRate = slow ? 0.7 : 1;
+      audio.play().catch(() => {});
+      return true;
+    }
+    return false;
+  }
+
+  function toggleAyah(verseKey) {
+    if (currentVerseKey === verseKey && modeRef.current === "ayah" && togglePauseResume()) return;
+    repeatsLeftRef.current = repeatCount;
+    playAyah(verseKey);
+  }
+
   function handleEnded() {
+    setIsPlaying(false);
     if (modeRef.current === "word") {
       setActiveWordIndex(null);
       return;
@@ -184,7 +222,8 @@ export default function SurahReader({
 
       {verses && (
         <>
-          <div className="flex flex-wrap items-center gap-3 mb-4 text-sm">
+          <DisplayToggles prefs={prefs}>
+          <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-1">
               স্ক্রিপ্ট:
               <select
@@ -215,23 +254,29 @@ export default function SurahReader({
             </label>
             <button
               onClick={() => {
+                if (autoPlay && togglePauseResume()) return; // pause/resume in place
                 const next = !autoPlay;
                 setAutoPlay(next);
                 if (next && verses[0]) {
                   repeatsLeftRef.current = repeatCount;
                   playAyah(verses[0].verseKey);
+                } else if (!next) {
+                  audioRef.current?.pause();
                 }
               }}
               className="px-3 py-1 rounded-full border border-teal/40 dark:border-gold-soft/40"
             >
-              {autoPlay ? "⏸ অটো-প্লে থামান" : "▶ পুরো সূরা অটো-প্লে করুন"}
+              {autoPlay ? (isPlaying ? "⏸ বিরতি দিন" : "▶ আবার চালান") : "▶ পুরো সূরা অটো-প্লে করুন"}
             </button>
           </div>
+          </DisplayToggles>
 
           <audio
             ref={audioRef}
             onTimeUpdate={handleTimeUpdate}
             onEnded={handleEnded}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
             preload="auto"
             className="hidden"
           />
@@ -244,10 +289,11 @@ export default function SurahReader({
               scriptMode={scriptMode}
               isActiveAyah={currentVerseKey === ayah.verseKey}
               activeWordIndex={activeWordIndex}
-              onPlayAyah={() => {
-                repeatsLeftRef.current = repeatCount;
-                playAyah(ayah.verseKey);
-              }}
+              showPronunciation={prefs.showPronunciation}
+              showMeaning={prefs.showMeaning}
+              isPlaying={isPlaying && currentVerseKey === ayah.verseKey}
+              isPaused={!isPlaying && currentVerseKey === ayah.verseKey}
+              onPlayAyah={() => toggleAyah(ayah.verseKey)}
               onPlayWord={(pos) => playWord(ayah.verseKey, pos)}
             />
           ))}

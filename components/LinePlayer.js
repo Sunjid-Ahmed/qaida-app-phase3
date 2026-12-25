@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 // audio exists, the learner can still read the Bangla pronunciation guide,
 // upload a temporary file for testing, or record their own voice.
 
-export default function LinePlayer({ line, hasAudio, isActive, onPlay, onUpload }) {
+export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaused, showPronunciation = true, showMeaning = true, onPlay, onUpload }) {
   const [recording, setRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState(null);
   const mediaRecorderRef = useRef(null);
@@ -44,7 +44,7 @@ export default function LinePlayer({ line, hasAudio, isActive, onPlay, onUpload 
 
   return (
     <div
-      className={`rounded-xl border p-4 mb-3 transition-colors ${
+      className={`rounded-xl border p-4 mb-3 transition-colors bg-white/60 dark:bg-white/5 ${
         isActive
           ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"
@@ -52,11 +52,13 @@ export default function LinePlayer({ line, hasAudio, isActive, onPlay, onUpload 
     >
       <div className="flex flex-col items-center text-center gap-1">
         <div className="arabic-text text-4xl">{line.arabic}</div>
-        <div className="font-semibold">
-          <span className="text-xs opacity-60 font-normal">উচ্চারণ: </span>
-          {line.banglaPronunciation}
-        </div>
-        {line.makhrajNoteBn && (
+        {showPronunciation && (
+          <div className="font-semibold">
+            <span className="text-xs opacity-60 font-normal">উচ্চারণ: </span>
+            {line.banglaPronunciation}
+          </div>
+        )}
+        {showMeaning && line.makhrajNoteBn && (
           <div className="text-xs opacity-70 max-w-[320px]">{line.makhrajNoteBn}</div>
         )}
       </div>
@@ -67,7 +69,7 @@ export default function LinePlayer({ line, hasAudio, isActive, onPlay, onUpload 
             onClick={onPlay}
             className="px-3 py-1.5 rounded-full bg-teal text-parchment text-sm dark:bg-gold dark:text-ink"
           >
-            ▶ শুনুন
+            {isPlaying ? "⏸ বিরতি দিন" : isPaused ? "▶ আবার চালান" : "▶ শুনুন"}
           </button>
         ) : (
           <>
