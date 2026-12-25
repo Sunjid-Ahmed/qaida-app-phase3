@@ -8,7 +8,6 @@ import {
   fetchAyahAudio,
 } from "../lib/quranApi";
 import AyahRow from "./AyahRow";
-import AttributionFooter from "./AttributionFooter";
 import DisplayToggles, { useDisplayPrefs } from "./DisplayToggles";
 import { useAudio } from "./AudioProvider";
 import { useActiveLineScroll, ReturnToActiveButton } from "./ActiveLineScroll";
@@ -242,7 +241,6 @@ export default function SurahReader({
             />
           ))}
 
-          <AttributionFooter />
         </div>
       )}
       <ReturnToActiveButton offscreen={offscreen} onClick={scrollToActive} />
