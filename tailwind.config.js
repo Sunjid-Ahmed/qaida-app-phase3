@@ -8,18 +8,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        parchment: "#F2ECDC",
-        parchmentDark: "#14201D",
+        parchment: "#EAFFF5",
+        parchmentDark: "#06231C",
         teal: {
-          DEFAULT: "#0F766E",
-          dark: "#0B5F57",
-          light: "#E6F2EF",
+          DEFAULT: "#00A878",
+          dark: "#007A5C",
+          light: "#DFF7EE",
         },
         gold: {
-          DEFAULT: "#B98A2F",
-          soft: "#E9DCB8",
+          DEFAULT: "#00A878",
+          soft: "#BFF0DD",
         },
-        ink: "#20302A",
+        ink: "#12312A",
       },
       fontFamily: {
         bn: ['"Hind Siliguri"', "sans-serif"],

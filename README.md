@@ -168,3 +168,7 @@ with attribution shown in the app:
 *ধাপে ধাপে কুরআন পড়া শিখুন — আজ থেকেই শুরু করি।*
 
 </div>
+
+## License
+
+[MIT](LICENSE) © 2026 Sunjid Ahmed Siyem. Quran text, translations, and audio remain subject to their respective sources' terms.
