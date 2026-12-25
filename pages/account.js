@@ -13,10 +13,7 @@ export default function Account() {
       <div>
         <h1 className="text-xl font-semibold mb-3">অ্যাকাউন্ট</h1>
         <p className="text-sm opacity-80">
-          এখনো Supabase কনফিগার করা হয়নি, তাই প্রোগ্রেস আপাতত আপনার ব্রাউজারেই
-          (localStorage) সেভ হচ্ছে — এটা কাজ করার জন্য সাইন ইন করার দরকার নেই।
-          একাধিক ডিভাইসে প্রোগ্রেস সিঙ্ক করতে চাইলে README_BN.md-এর Phase 2
-          অংশে Supabase সেটআপ ধাপ অনুসরণ করুন।
+          সাইন ইন ছাড়াই পড়া যাবে — আপনার প্রোগ্রেস এই ডিভাইসেই সেভ হচ্ছে।
         </p>
       </div>
     );
