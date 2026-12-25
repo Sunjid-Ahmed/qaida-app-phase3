@@ -45,7 +45,7 @@ export default function AyahRow({
 
   return (
     <div
-      className={`rounded-xl border p-4 mb-3 bg-white/60 dark:bg-white/5 backdrop-blur-[1px] ${
+      className={`islamic-card rounded-2xl border p-4 mb-3 ${
         isActiveAyah
           ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"

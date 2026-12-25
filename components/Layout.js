@@ -30,9 +30,13 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b-2 border-gold/60 dark:border-gold/40 bg-parchment/80 dark:bg-parchmentDark/80 backdrop-blur">
+      <header className="islamic-header">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold text-teal dark:text-gold-soft">
+          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-teal dark:text-gold-soft">
+            <svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+              <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill="none" stroke="#C9922B" strokeWidth="2.4"/>
+              <circle cx="24" cy="24" r="5" fill="#0B4F4A"/>
+            </svg>
             কুরআন শিক্ষা
           </Link>
           <div className="flex items-center gap-2">
@@ -52,6 +56,7 @@ export default function Layout({ children }) {
         </div>
       </header>
       <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-6">{children}</main>
+      <footer className="islamic-footer" aria-hidden="true">✦ ✦ ✦</footer>
     </div>
   );
 }

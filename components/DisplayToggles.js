@@ -69,16 +69,20 @@ function Toggle({ label, checked, onChange }) {
 }
 
 // Sticky top toolbar — stays visible while scrolling the reader/Qaida.
-export default function DisplayToggles({ prefs, children }) {
+export default function DisplayToggles({ prefs, children, showPronunciationToggle = true, showMeaningToggle = true }) {
   return (
-    <div className="sticky top-0 z-20 -mx-2 px-2 py-2 mb-4 rounded-b-xl bg-parchment/95 dark:bg-parchmentDark/95 backdrop-blur border-b border-gold/40">
+    <div className="islamic-toolbar sticky top-2 z-20 -mx-1 px-3 py-2.5 mb-4">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Toggle
-          label="উচ্চারণ"
-          checked={prefs.showPronunciation}
-          onChange={prefs.setShowPronunciation}
-        />
-        <Toggle label="অর্থ" checked={prefs.showMeaning} onChange={prefs.setShowMeaning} />
+        {showPronunciationToggle && (
+          <Toggle
+            label="উচ্চারণ"
+            checked={prefs.showPronunciation}
+            onChange={prefs.setShowPronunciation}
+          />
+        )}
+        {showMeaningToggle && (
+          <Toggle label="অর্থ" checked={prefs.showMeaning} onChange={prefs.setShowMeaning} />
+        )}
         {children}
       </div>
     </div>

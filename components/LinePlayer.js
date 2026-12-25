@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 // audio exists, the learner can still read the Bangla pronunciation guide,
 // upload a temporary file for testing, or record their own voice.
 
-export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaused, showPronunciation = true, showMeaning = true, onPlay, onUpload }) {
+export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaused, showPronunciation = true, onPlay, onUpload }) {
   const [recording, setRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState(null);
   const mediaRecorderRef = useRef(null);
@@ -44,7 +44,7 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
 
   return (
     <div
-      className={`rounded-xl border p-4 mb-3 transition-colors bg-white/60 dark:bg-white/5 ${
+      className={`islamic-card rounded-2xl border p-4 mb-3 transition-all ${
         isActive
           ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"
@@ -58,7 +58,7 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
             {line.banglaPronunciation}
           </div>
         )}
-        {showMeaning && line.makhrajNoteBn && (
+        {line.makhrajNoteBn && (
           <div className="text-xs opacity-70 max-w-[320px]">{line.makhrajNoteBn}</div>
         )}
       </div>
