@@ -13,12 +13,14 @@ import {
   unlockLesson,
 } from "../../lib/syncProgress";
 import { useAuth } from "../../components/AuthContext";
+import { useAudio } from "../../components/AudioProvider";
 
 export default function LessonPage() {
   const router = useRouter();
   const { id } = router.query;
   const lesson = id ? getLessonById(id) : null;
   const { user } = useAuth();
+  const globalAudio = useAudio();
 
   const [progress, setProgress] = useState(null);
   const [mode, setMode] = useState("lines"); // lines | quiz | result
@@ -97,6 +99,7 @@ export default function LessonPage() {
     const line = lessonRef.current.lines[index];
     const url = audioUrlFor(line);
     if (!url || !audioRef.current) return;
+    globalAudio.stop(); // never overlap Qaida line audio with recitation
     repeatsLeftRef.current = repeatCount;
     // Only reset src when it changes — resetting re-buffers and stutters.
     if (audioRef.current.src !== url) audioRef.current.src = url;
