@@ -2,28 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   @apply bg-parchment text-ink dark:bg-parchmentDark dark:text-parchment transition-colors duration-200;
   font-family: "Hind Siliguri", sans-serif;
-  /* Islamic geometric lattice (8-point star / girih-style), pure SVG pattern.
-     Very low opacity so text contrast stays readable in light + dark. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230B4F4A' stroke-opacity='0.10' stroke-width='1.4'%3E%3Cpath d='M48 8 L58 38 L88 48 L58 58 L48 88 L38 58 L8 48 L38 38 Z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3Cpath d='M0 0 L24 24 M96 0 L72 24 M0 96 L24 72 M96 96 L72 72'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3C/g%3E%3Cg fill='%23C9922B' fill-opacity='0.12'%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 96px 96px;
+  /* Rich Islamic theme: emerald/gold wash + 8-point star girih lattice (pure SVG, no images). */
+  background-image:
+    radial-gradient(900px 480px at 50% -120px, rgba(11,79,74,.20), transparent 65%),
+    radial-gradient(700px 420px at 100% 0%, rgba(201,146,43,.16), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(11,79,74,.12), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%230B4F4A' stroke-opacity='0.13' stroke-width='1.5'%3E%3Cpath d='M56 8 L68 44 L104 56 L68 68 L56 104 L44 68 L8 56 L44 44 Z'/%3E%3Ccircle cx='56' cy='56' r='16'/%3E%3Ccircle cx='56' cy='56' r='7'/%3E%3Crect x='28' y='28' width='56' height='56' transform='rotate(45 56 56)'/%3E%3Cpath d='M0 0 L28 28 M112 0 L84 28 M0 112 L28 84 M112 112 L84 84'/%3E%3C/g%3E%3Cg fill='%23C9922B' fill-opacity='0.18'%3E%3Ccircle cx='56' cy='56' r='3.5'/%3E%3Ccircle cx='0' cy='0' r='3.5'/%3E%3Ccircle cx='112' cy='0' r='3.5'/%3E%3Ccircle cx='0' cy='112' r='3.5'/%3E%3Ccircle cx='112' cy='112' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, auto, 112px 112px;
+  background-attachment: fixed;
 }
-
 .dark body {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C9922B' stroke-opacity='0.13' stroke-width='1.4'%3E%3Cpath d='M48 8 L58 38 L88 48 L58 58 L48 88 L38 58 L8 48 L38 38 Z'/%3E%3Ccircle cx='48' cy='48' r='13'/%3E%3Cpath d='M0 0 L24 24 M96 0 L72 24 M0 96 L24 72 M96 96 L72 72'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3C/g%3E%3Cg fill='%232E8B7A' fill-opacity='0.16'%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='96' cy='0' r='3'/%3E%3Ccircle cx='0' cy='96' r='3'/%3E%3Ccircle cx='96' cy='96' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:
+    radial-gradient(900px 480px at 50% -120px, rgba(46,139,122,.28), transparent 65%),
+    radial-gradient(700px 420px at 100% 0%, rgba(201,146,43,.20), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(11,79,74,.35), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none' stroke='%23C9922B' stroke-opacity='0.16' stroke-width='1.5'%3E%3Cpath d='M56 8 L68 44 L104 56 L68 68 L56 104 L44 68 L8 56 L44 44 Z'/%3E%3Ccircle cx='56' cy='56' r='16'/%3E%3Ccircle cx='56' cy='56' r='7'/%3E%3Crect x='28' y='28' width='56' height='56' transform='rotate(45 56 56)'/%3E%3Cpath d='M0 0 L28 28 M112 0 L84 28 M0 112 L28 84 M112 112 L84 84'/%3E%3C/g%3E%3Cg fill='%232E8B7A' fill-opacity='0.22'%3E%3Ccircle cx='56' cy='56' r='3.5'/%3E%3Ccircle cx='0' cy='0' r='3.5'/%3E%3Ccircle cx='112' cy='0' r='3.5'/%3E%3Ccircle cx='0' cy='112' r='3.5'/%3E%3Ccircle cx='112' cy='112' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.arabic-text {
-  font-family: "Scheherazade New", serif;
-  direction: rtl;
+/* Mihrab-arch header with gold trim */
+.islamic-header {
+  position: relative;
+  background: linear-gradient(180deg, rgba(11,79,74,.14), rgba(250,246,238,.82));
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid rgba(201,146,43,.65);
+  box-shadow: 0 6px 24px rgba(11,79,74,.12);
 }
+.dark .islamic-header { background: linear-gradient(180deg, rgba(11,79,74,.55), rgba(18,23,21,.85)); }
+.islamic-header::after {
+  content: ""; position: absolute; left: 50%; bottom: -11px; width: 22px; height: 22px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #FAF6EE; border-right: 2px solid rgba(201,146,43,.65); border-bottom: 2px solid rgba(201,146,43,.65);
+}
+.dark .islamic-header::after { background: #121715; }
 
-::selection {
-  background-color: #c9922b55;
+.islamic-hero {
+  text-align: center; padding: 1.6rem 1rem 1.3rem;
+  border: 1.5px solid rgba(201,146,43,.55);
+  border-radius: 999px 999px 24px 24px / 180px 180px 24px 24px;
+  background: linear-gradient(180deg, rgba(11,79,74,.12), rgba(255,255,255,.55));
+  box-shadow: inset 0 0 0 5px rgba(250,246,238,.55), inset 0 0 0 6.5px rgba(201,146,43,.35), 0 10px 30px rgba(11,79,74,.12);
 }
+.dark .islamic-hero { background: linear-gradient(180deg, rgba(11,79,74,.45), rgba(255,255,255,.04)); box-shadow: inset 0 0 0 5px rgba(18,23,21,.5), inset 0 0 0 6.5px rgba(201,146,43,.4), 0 10px 30px rgba(0,0,0,.35); }
+
+.islamic-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(250,246,238,.62));
+  box-shadow: 0 4px 18px rgba(11,79,74,.10), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.dark .islamic-card { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03)); box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+
+.islamic-toolbar {
+  border: 1.5px solid rgba(201,146,43,.5); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(250,246,238,.96), rgba(220,234,232,.92));
+  backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(11,79,74,.14);
+}
+.dark .islamic-toolbar { background: linear-gradient(180deg, rgba(18,23,21,.96), rgba(7,56,51,.92)); }
+
+.islamic-footer { text-align: center; color: rgba(201,146,43,.8); letter-spacing: .6em; padding: 1rem 0 1.4rem; font-size: .8rem; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button { transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease; }
+button:hover { box-shadow: 0 3px 12px rgba(11,79,74,.18); }
+button:active { transform: scale(.97); }
+h1, h2 { letter-spacing: .01em; }
+.arabic-text { font-family: "Scheherazade New", serif; direction: rtl; text-shadow: 0 1px 0 rgba(201,146,43,.18); }
+::selection { background-color: #c9922b55; }
