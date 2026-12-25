@@ -47,7 +47,7 @@ export default function JuzPage() {
       </Link>
       <h1 className="text-xl font-semibold mt-1 mb-1">পারা {juz}</h1>
       <p className="text-xs opacity-60 mb-4">
-        বাংলা অনুবাদ: মুহিউদ্দীন খান · একাধিক সূরা থাকলে একের পর এক দেখানো হচ্ছে।
+        বাংলা অনুবাদ: মুহিউদ্দীন খান
       </p>
 
       {error && <p className="text-sm text-red-500">{error}</p>}
