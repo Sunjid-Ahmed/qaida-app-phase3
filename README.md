@@ -159,7 +159,8 @@ with attribution shown in the app:
 | Recitation audio | Mishary Rashid al-Afasy, per-ayah + per-word files via Quran.com |
 | Tajweed colour coding | [AlQuran.cloud](https://alquran.cloud) `quran-tajweed` edition |
 | Bangla pronunciation | Helper generated from Quran.com Latin transliteration — **labelled “সহায়ক / needs review”**, not a substitute for listening to the qari |
-| Qaida lessons | Marked **needs review** until checked by a qualified qari; real qari audio only — never text-to-speech |
+| Qaida lessons | Marked **needs review** until checked by a qualified qari; real recordings only — never text-to-speech |
+| Qaida letter-name audio (`public/audio/letters/`) | [arabic-alphabet-audio](https://github.com/razunatmohammed88-cyber/arabic-alphabet-audio) by razunatmohammed88-cyber, MIT License — isolated recordings saying only each letter's name |
 
 <div align="center">
 
@@ -171,4 +172,6 @@ with attribution shown in the app:
 
 ## License
 
-[MIT](LICENSE) © 2026 Sunjid Ahmed Siyem. Quran text, translations, and audio remain subject to their respective sources' terms.
+[MIT](LICENSE) © 2026 Sunjid Ahmed Siyem. Quran text, translations, and recitation audio remain subject to their respective sources' terms.
+
+Letter-name audio in `public/audio/letters/` is from [arabic-alphabet-audio](https://github.com/razunatmohammed88-cyber/arabic-alphabet-audio), MIT License, Copyright (c) 2025 razunatmohammed88-cyber.
