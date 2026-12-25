@@ -1,22 +1,10 @@
 import { useRef, useState } from "react";
 
-// Audio comes from real Quran.com word-by-word qari recordings mapped in
-// data/qaidaData.js (audioNoteBn says honestly when it is an example word
-// containing the sound, not an isolated recording). This component never
-// falls back to text-to-speech — that is a hard rule from the project spec.
-// The upload slot only shows for a line with no mapped audio.
-
-export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaused, showPronunciation = true, onPlay, onUpload }) {
+export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaused, showPronunciation = true, onPlay }) {
   const [recording, setRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState(null);
   const mediaRecorderRef = useRef(null);
   const chunksRef = useRef([]);
-
-  function handleFileUpload(e) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    onUpload(line.id, URL.createObjectURL(file));
-  }
 
   async function toggleRecording() {
     if (recording) {
@@ -83,21 +71,13 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {hasAudio ? (
+        {hasAudio && (
           <button
             onClick={onPlay}
             className="px-3 py-1.5 rounded-full bg-teal text-parchment text-sm dark:bg-gold dark:text-ink"
           >
             {isPlaying ? "⏸ বিরতি দিন" : isPaused ? "▶ আবার চালান" : "▶ শুনুন"}
           </button>
-        ) : (
-          <>
-            <span className="text-xs opacity-70">অডিও নেই</span>
-            <label className="px-3 py-1.5 rounded-full border border-dashed border-teal/50 dark:border-gold-soft/50 text-xs cursor-pointer">
-              অডিও আপলোড করুন
-              <input type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
-            </label>
-          </>
         )}
 
         <button
