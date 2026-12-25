@@ -1,0 +1,94 @@
+import { useRef, useState } from "react";
+
+// NOTE: audioUrl is null for every line until a licensed qari recording is
+// uploaded (see data/qaidaData.js). This component never falls back to
+// text-to-speech — that is a hard rule from the project spec. Until real
+// audio exists, the learner can still read the Bangla pronunciation guide,
+// upload a temporary file for testing, or record their own voice.
+
+export default function LinePlayer({ line, hasAudio, isActive, onPlay, onUpload }) {
+  const [recording, setRecording] = useState(false);
+  const [recordedUrl, setRecordedUrl] = useState(null);
+  const mediaRecorderRef = useRef(null);
+  const chunksRef = useRef([]);
+
+  function handleFileUpload(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    onUpload(line.id, URL.createObjectURL(file));
+  }
+
+  async function toggleRecording() {
+    if (recording) {
+      mediaRecorderRef.current?.stop();
+      setRecording(false);
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (e) => chunksRef.current.push(e.data);
+      recorder.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+        setRecordedUrl(URL.createObjectURL(blob));
+        stream.getTracks().forEach((t) => t.stop());
+      };
+      recorder.start();
+      mediaRecorderRef.current = recorder;
+      setRecording(true);
+    } catch {
+      alert("মাইক্রোফোন অনুমতি পাওয়া যায়নি।");
+    }
+  }
+
+  return (
+    <div
+      className={`rounded-xl border p-4 mb-3 transition-colors ${
+        isActive
+          ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
+          : "border-teal/20 dark:border-gold-soft/20"
+      }`}
+    >
+      <div className="flex items-center justify-between gap-4">
+        <div className="arabic-text text-4xl">{line.arabic}</div>
+        <div className="text-right">
+          <div className="font-semibold">{line.banglaPronunciation}</div>
+          {line.makhrajNoteBn && (
+            <div className="text-xs opacity-70 mt-1 max-w-[200px]">{line.makhrajNoteBn}</div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {hasAudio ? (
+          <button
+            onClick={onPlay}
+            className="px-3 py-1.5 rounded-full bg-teal text-parchment text-sm dark:bg-gold dark:text-ink"
+          >
+            ▶ শুনুন
+          </button>
+        ) : (
+          <>
+            <span className="text-xs opacity-70">অডিও এখনো আপলোড করা হয়নি (needs review)</span>
+            <label className="px-3 py-1.5 rounded-full border border-dashed border-teal/50 dark:border-gold-soft/50 text-xs cursor-pointer">
+              অস্থায়ী অডিও আপলোড করুন
+              <input type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
+            </label>
+          </>
+        )}
+
+        <button
+          onClick={toggleRecording}
+          className={`px-3 py-1.5 rounded-full text-sm border ${
+            recording ? "bg-red-500 text-white border-red-500" : "border-teal/40 dark:border-gold-soft/40"
+          }`}
+        >
+          {recording ? "■ থামান" : "🎙 আমার কণ্ঠ রেকর্ড করুন"}
+        </button>
+
+        {recordedUrl && <audio controls src={recordedUrl} className="h-8" />}
+      </div>
+    </div>
+  );
+}
