@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { getLessonById, getNextLessonId } from "../../data/qaidaData";
 import LinePlayer from "../../components/LinePlayer";
 import QuizPlayer from "../../components/QuizPlayer";
+import DisplayToggles, { useDisplayPrefs } from "../../components/DisplayToggles";
 import {
   loadProgress,
   saveProgress,
@@ -27,6 +28,8 @@ export default function LessonPage() {
   const [slow, setSlow] = useState(false);
   const [autoPlay, setAutoPlay] = useState(false);
   const [result, setResult] = useState(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const prefs = useDisplayPrefs();
 
   const audioRef = useRef(null);
   const repeatsLeftRef = useRef(0);
@@ -73,6 +76,23 @@ export default function LessonPage() {
     setUploadedAudio((m) => ({ ...m, [lineId]: url }));
   }
 
+  function togglePauseResume() {
+    const audio = audioRef.current;
+    if (!audio || !audio.src) return false;
+    if (!audio.paused) { audio.pause(); return true; }
+    if (audio.currentTime > 0 && !audio.ended) {
+      audio.playbackRate = slow ? 0.7 : 1;
+      audio.play().catch(() => {});
+      return true;
+    }
+    return false;
+  }
+
+  function toggleLine(index) {
+    if (currentIndex === index && togglePauseResume()) return;
+    playLine(index);
+  }
+
   function playLine(index) {
     const line = lessonRef.current.lines[index];
     const url = audioUrlFor(line);
@@ -87,6 +107,7 @@ export default function LessonPage() {
   }
 
   function handleEnded() {
+    setIsPlaying(false);
     repeatsLeftRef.current -= 1;
     if (repeatsLeftRef.current > 0) {
       audioRef.current.currentTime = 0;
@@ -134,7 +155,8 @@ export default function LessonPage() {
 
       {mode === "lines" && (
         <>
-          <div className="flex flex-wrap items-center gap-3 mb-4 text-sm">
+          <DisplayToggles prefs={prefs}>
+          <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-1">
               পুনরাবৃত্তি:
               <select
@@ -154,17 +176,20 @@ export default function LessonPage() {
             </label>
             <button
               onClick={() => {
+                if (autoPlay && togglePauseResume()) return;
                 const next = !autoPlay;
                 setAutoPlay(next);
                 if (next) playLine(0);
+                else audioRef.current?.pause();
               }}
               className="px-3 py-1 rounded-full border border-teal/40 dark:border-gold-soft/40"
             >
-              {autoPlay ? "⏸ অটো-প্লে থামান" : "▶ সব লাইন অটো-প্লে করুন"}
+              {autoPlay ? (isPlaying ? "⏸ বিরতি দিন" : "▶ আবার চালান") : "▶ সব লাইন অটো-প্লে করুন"}
             </button>
           </div>
+          </DisplayToggles>
 
-          <audio ref={audioRef} onEnded={handleEnded} preload="auto" className="hidden" />
+          <audio ref={audioRef} onEnded={handleEnded} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} preload="auto" className="hidden" />
 
           {lesson.lines.map((line, i) => (
             <LinePlayer
@@ -172,7 +197,11 @@ export default function LessonPage() {
               line={line}
               hasAudio={!!audioUrlFor(line)}
               isActive={currentIndex === i}
-              onPlay={() => playLine(i)}
+              isPlaying={isPlaying && currentIndex === i}
+              isPaused={!isPlaying && currentIndex === i}
+              showPronunciation={prefs.showPronunciation}
+              showMeaning={prefs.showMeaning}
+              onPlay={() => toggleLine(i)}
               onUpload={handleUpload}
             />
           ))}
