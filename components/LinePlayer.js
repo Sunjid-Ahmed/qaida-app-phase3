@@ -83,9 +83,6 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        {hasAudio && line.audioNoteBn && (
-          <span className="w-full text-[11px] opacity-60">{line.audioNoteBn}</span>
-        )}
         {hasAudio ? (
           <button
             onClick={onPlay}
@@ -95,9 +92,9 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
           </button>
         ) : (
           <>
-            <span className="text-xs opacity-70">অডিও এখনো আপলোড করা হয়নি (needs review)</span>
+            <span className="text-xs opacity-70">অডিও নেই</span>
             <label className="px-3 py-1.5 rounded-full border border-dashed border-teal/50 dark:border-gold-soft/50 text-xs cursor-pointer">
-              অস্থায়ী অডিও আপলোড করুন
+              অডিও আপলোড করুন
               <input type="file" accept="audio/*" onChange={handleFileUpload} className="hidden" />
             </label>
           </>

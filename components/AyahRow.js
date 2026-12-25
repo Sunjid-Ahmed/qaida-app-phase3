@@ -94,7 +94,7 @@ export default function AyahRow({
 
       {showPronunciation && (
         <p className="text-base mt-3" dir="auto">
-          <span className="text-xs opacity-60">উচ্চারণ (সহায়ক): </span>
+          <span className="text-xs opacity-60">উচ্চারণ: </span>
           {ayahBanglaPronunciation(ayah.words)}
         </p>
       )}

@@ -177,8 +177,7 @@ export default function SurahReader({
           <h1 className="surah-panel-title">{nameBn || `সূরা ${chapterNumber}`}</h1>
           {!hideIntro && (
             <p className="surah-panel-intro">
-              বাংলা অনুবাদ: মুহিউদ্দীন খান · প্রতিটি শব্দের নিচে বাংলা উচ্চারণ ও অর্থ দেওয়া আছে।
-              উচ্চারণ শুধু সহায়ক (needs review) — সঠিক উচ্চারণ অডিও শুনে শিখুন।
+              বাংলা অনুবাদ: মুহিউদ্দীন খান
             </p>
           )}
           <MosqueSilhouette />
@@ -186,8 +185,7 @@ export default function SurahReader({
       ) : (
         !hideIntro && (
           <p className="text-xs opacity-60 mb-3">
-            বাংলা অনুবাদ: মুহিউদ্দীন খান · প্রতিটি শব্দের নিচে বাংলা উচ্চারণ ও অর্থ দেওয়া আছে।
-            উচ্চারণ শুধু সহায়ক (needs review) — সঠিক উচ্চারণ অডিও শুনে শিখুন।
+            বাংলা অনুবাদ: মুহিউদ্দীন খান
           </p>
         )
       )}

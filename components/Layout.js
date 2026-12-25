@@ -94,7 +94,7 @@ export default function Layout({ children }) {
               Live App
             </a>
           </div>
-          <p className="developer-copy">© 2026 Sunjid Ahmed Siyem · MIT License</p>
+          <p className="developer-copy">© 2026 Sunjid Ahmed Siyem</p>
         </section>
       </footer>
     </div>
