@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 
-// NOTE: audioUrl is null for every line until a licensed qari recording is
-// uploaded (see data/qaidaData.js). This component never falls back to
-// text-to-speech — that is a hard rule from the project spec. Until real
-// audio exists, the learner can still read the Bangla pronunciation guide,
-// upload a temporary file for testing, or record their own voice.
+// Audio comes from real Quran.com word-by-word qari recordings mapped in
+// data/qaidaData.js (audioNoteBn says honestly when it is an example word
+// containing the sound, not an isolated recording). This component never
+// falls back to text-to-speech — that is a hard rule from the project spec.
+// The upload slot only shows for a line with no mapped audio.
 
 export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaused, showPronunciation = true, onPlay, onUpload }) {
   const [recording, setRecording] = useState(false);
@@ -83,6 +83,9 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
+        {hasAudio && line.audioNoteBn && (
+          <span className="w-full text-[11px] opacity-60">{line.audioNoteBn}</span>
+        )}
         {hasAudio ? (
           <button
             onClick={onPlay}
