@@ -51,7 +51,7 @@ export default function JuzPage() {
       </p>
 
       {error && <p className="text-sm text-red-500">{error}</p>}
-      {!sections && !error && <p className="text-sm opacity-70">লোড হচ্ছে...</p>}
+      {!sections && !error && <div className="skeleton-list" aria-label="লোড হচ্ছে"><div className="skeleton-card"/><div className="skeleton-card"/><div className="skeleton-card"/></div>}
 
       {sections?.map((s) => (
         <div key={s.chapterNumber} className="mb-8">
