@@ -1,8 +1,12 @@
 // All Bangla pronunciation guides and makhraj notes below are a DRAFT.
 // Per project rule: nothing here is verified by a qualified qari yet.
 // Every lesson/line carries needsReview: true until that review happens.
-// Audio: real Quran.com word-by-word qari recordings (audio.qurancdn.com/wbw),
-// mapped per line in Dec 2026. No TTS. Where a line is a letter/syllable/rule
+// Audio: Lesson 1 letters use isolated letter-name recordings from
+// arabic-alphabet-audio (MIT, github.com/razunatmohammed88-cyber/
+// arabic-alphabet-audio) in public/audio/letters/ — only the letter itself.
+// Other lines: real Quran.com word-by-word qari recordings
+// (audio.qurancdn.com/wbw), mapped per line in Dec 2026. No TTS.
+// Where a line is a syllable/rule
 // with no isolated recording, audioNoteBn honestly says it is an example word
 // containing that sound (needs review by a qualified qari). Phrase lines use
 // audioUrls: a sequence of word recordings played in order.
@@ -29,8 +33,8 @@ export const qaidaLessons = [
           "medial": "ـا",
           "final": "ـا"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_001_001.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: الٓمٓ (2:1) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/alif.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-2",
@@ -43,8 +47,8 @@ export const qaidaLessons = [
           "medial": "ـبـ",
           "final": "ـب"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/001_001_001.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: بِسْمِ (1:1) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/baa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-3",
@@ -57,8 +61,8 @@ export const qaidaLessons = [
           "medial": "ـتـ",
           "final": "ـت"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/089_006_002.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: تَرَ (89:6) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/taa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-4",
@@ -71,8 +75,8 @@ export const qaidaLessons = [
           "medial": "ـثـ",
           "final": "ـث"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/078_005_001.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ثُمَّ (78:5) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/thaa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-5",
@@ -85,8 +89,8 @@ export const qaidaLessons = [
           "medial": "ـجـ",
           "final": "ـج"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/104_002_002.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: جَمَعَ (104:2) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/jiim.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-6",
@@ -99,8 +103,8 @@ export const qaidaLessons = [
           "medial": "ـحـ",
           "final": "ـح"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_121_005.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: حَقَّ (2:121) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/haa-heavy.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-7",
@@ -113,8 +117,8 @@ export const qaidaLessons = [
           "medial": "ـخـ",
           "final": "ـخ"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_029_003.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: خَلَقَ (2:29) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/khaa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-8",
@@ -127,8 +131,8 @@ export const qaidaLessons = [
           "medial": "ـد",
           "final": "ـد"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/098_005_016.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: دِينُ (98:5) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/daal.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-9",
@@ -141,8 +145,8 @@ export const qaidaLessons = [
           "medial": "ـذ",
           "final": "ـذ"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/090_015_002.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ذَا (90:15) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/thaal.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-10",
@@ -155,8 +159,8 @@ export const qaidaLessons = [
           "medial": "ـر",
           "final": "ـر"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/001_002_003.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: رَبِّ (1:2) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/raa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-11",
@@ -169,8 +173,8 @@ export const qaidaLessons = [
           "medial": "ـز",
           "final": "ـز"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/014_037_009.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: زَرْعٍ (14:37) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/zaay.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-12",
@@ -183,8 +187,8 @@ export const qaidaLessons = [
           "medial": "ـسـ",
           "final": "ـس"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/097_005_001.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: سَلَٰمٌ (97:5) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/siin.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-13",
@@ -197,8 +201,8 @@ export const qaidaLessons = [
           "medial": "ـشـ",
           "final": "ـش"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/098_006_016.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: شَرُّ (98:6) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/shiin.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-14",
@@ -211,8 +215,8 @@ export const qaidaLessons = [
           "medial": "ـصـ",
           "final": "ـص"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/038_001_001.mp3",
-        "audioNoteBn": "কুরআনের শব্দের অডিও: صٓ (38:1) — Quran.com"
+        "audioUrl": "/audio/letters/saad.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-15",
@@ -225,8 +229,8 @@ export const qaidaLessons = [
           "medial": "ـضـ",
           "final": "ـض"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_108_017.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ضَلَّ (2:108) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/daad.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-16",
@@ -239,8 +243,8 @@ export const qaidaLessons = [
           "medial": "ـطـ",
           "final": "ـط"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/020_001_001.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: طه (20:1) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/taa-heavy.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-17",
@@ -253,8 +257,8 @@ export const qaidaLessons = [
           "medial": "ـظـ",
           "final": "ـظ"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/084_014_002.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: ظَنَّ (84:14) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/thaa-heavy.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-18",
@@ -267,8 +271,8 @@ export const qaidaLessons = [
           "medial": "ـعـ",
           "final": "ـع"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_003.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: عَلَى (81:24) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/ayn.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-19",
@@ -281,8 +285,8 @@ export const qaidaLessons = [
           "medial": "ـغـ",
           "final": "ـغ"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/001_007_005.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: غَيْرِ (1:7) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/ghayn.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-20",
@@ -295,8 +299,8 @@ export const qaidaLessons = [
           "medial": "ـفـ",
           "final": "ـف"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/078_018_003.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: فِى (78:18) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/faa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-21",
@@ -309,8 +313,8 @@ export const qaidaLessons = [
           "medial": "ـقـ",
           "final": "ـق"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/050_001_001.mp3",
-        "audioNoteBn": "কুরআনের শব্দের অডিও: قٓ (50:1) — Quran.com"
+        "audioUrl": "/audio/letters/qaaf.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-22",
@@ -323,8 +327,8 @@ export const qaidaLessons = [
           "medial": "ـكـ",
           "final": "ـك"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_117_011.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: كُن (2:117) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/kaaf.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-23",
@@ -337,8 +341,8 @@ export const qaidaLessons = [
           "medial": "ـلـ",
           "final": "ـل"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: لَا (2:2) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/laam.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-24",
@@ -351,8 +355,8 @@ export const qaidaLessons = [
           "medial": "ـمـ",
           "final": "ـم"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/078_040_008.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: مَا (78:40) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/miim.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-25",
@@ -365,8 +369,8 @@ export const qaidaLessons = [
           "medial": "ـنـ",
           "final": "ـن"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/068_001_001.mp3",
-        "audioNoteBn": "কুরআনের শব্দের অডিও: نٓ (68:1) — Quran.com"
+        "audioUrl": "/audio/letters/nuun.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-26",
@@ -379,8 +383,8 @@ export const qaidaLessons = [
           "medial": "ـو",
           "final": "ـو"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: هُوَ (81:24) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/waaw.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-27",
@@ -393,8 +397,8 @@ export const qaidaLessons = [
           "medial": "ـهـ",
           "final": "ـه"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_002.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: هُوَ (81:24) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/haa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-28",
@@ -407,8 +411,8 @@ export const qaidaLessons = [
           "medial": "ـئـ",
           "final": "ـئ"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_067_019.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: أَنْ (2:67) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/hamzah.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-29",
@@ -421,8 +425,8 @@ export const qaidaLessons = [
           "medial": "ـيـ",
           "final": "ـي"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/036_001_001.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: يسٓ (36:1) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/yaa.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-30",
@@ -435,8 +439,8 @@ export const qaidaLessons = [
           "medial": "ـلا",
           "final": "ـلا"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/002_002_003.mp3",
-        "audioNoteBn": "কুরআনের শব্দের অডিও: لَا (2:2) — Quran.com"
+        "audioUrl": "/audio/letters/laam-alif.mp3",
+        "audioNoteBn": "শুধু হরফের নামের অডিও — arabic-alphabet-audio (MIT)"
       },
       {
         "id": "l1-31",
@@ -449,8 +453,8 @@ export const qaidaLessons = [
           "medial": "ـة",
           "final": "ـة"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/079_012_004.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: كَرَّةٌ (79:12) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/taa.mp3",
+        "audioNoteBn": "সবচেয়ে কাছের হরফ-অডিও: তা (মিলিয়ে পড়লে তা ধ্বনি) — arabic-alphabet-audio (MIT, needs review)"
       },
       {
         "id": "l1-32",
@@ -463,8 +467,8 @@ export const qaidaLessons = [
           "medial": "ـى",
           "final": "ـى"
         },
-        "audioUrl": "https://audio.qurancdn.com/wbw/081_024_003.mp3",
-        "audioNoteBn": "উদাহরণ শব্দে এই ধ্বনি শুনুন: عَلَى (81:24) — Quran.com (needs review)"
+        "audioUrl": "/audio/letters/alif.mp3",
+        "audioNoteBn": "সবচেয়ে কাছের হরফ-অডিও: আলিফ (আলিফের ধ্বনি) — arabic-alphabet-audio (MIT, needs review)"
       }
     ],
     "quiz": [
