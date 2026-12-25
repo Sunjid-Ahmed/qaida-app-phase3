@@ -35,6 +35,8 @@ export default function LessonPage() {
 
   const audioRef = useRef(null);
   const repeatsLeftRef = useRef(0);
+  const queueRef = useRef([]); // word-audio sequence for phrase lines
+  const queueIdxRef = useRef(0);
   const autoPlayRef = useRef(false);
   const lessonRef = useRef(null);
 
@@ -95,26 +97,41 @@ export default function LessonPage() {
     playLine(index);
   }
 
-  function playLine(index) {
-    const line = lessonRef.current.lines[index];
-    const url = audioUrlFor(line);
+  function playQueueItem() {
+    const url = queueRef.current[queueIdxRef.current];
     if (!url || !audioRef.current) return;
-    globalAudio.stop(); // never overlap Qaida line audio with recitation
-    repeatsLeftRef.current = repeatCount;
     // Only reset src when it changes — resetting re-buffers and stutters.
     if (audioRef.current.src !== url) audioRef.current.src = url;
     else audioRef.current.currentTime = 0;
     audioRef.current.playbackRate = slow ? 0.7 : 1;
     audioRef.current.play().catch(() => {});
+  }
+
+  function playLine(index) {
+    const line = lessonRef.current.lines[index];
+    const uploaded = uploadedAudio[line.id];
+    const urls = uploaded ? [uploaded] : line.audioUrls?.length ? line.audioUrls : line.audioUrl ? [line.audioUrl] : [];
+    if (!urls.length || !audioRef.current) return;
+    globalAudio.stop(); // never overlap Qaida line audio with recitation
+    repeatsLeftRef.current = repeatCount;
+    queueRef.current = urls;
+    queueIdxRef.current = 0;
+    playQueueItem();
     setCurrentIndex(index);
   }
 
   function handleEnded() {
+    // Phrase lines: play the next word recording in the sequence first.
+    if (queueIdxRef.current < queueRef.current.length - 1) {
+      queueIdxRef.current += 1;
+      playQueueItem();
+      return;
+    }
     setIsPlaying(false);
     repeatsLeftRef.current -= 1;
     if (repeatsLeftRef.current > 0) {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play();
+      queueIdxRef.current = 0;
+      playQueueItem();
       return;
     }
     if (autoPlayRef.current) {
