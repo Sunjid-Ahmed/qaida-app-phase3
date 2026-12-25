@@ -87,7 +87,7 @@ export default function QuranHome() {
     <div>
       <h1 className="text-xl font-semibold mb-1">সম্পূর্ণ কুরআন</h1>
       <p className="text-xs opacity-60 mb-4">
-        সূরা, বিষয় অথবা পারা অনুসারে পড়তে পারবেন — তালিকা সরাসরি Quran.com API থেকে আনা হয়।
+        সূরা, বিষয় অথবা পারা অনুসারে পড়ুন।
       </p>
 
       <div className="islamic-toolbar sticky top-2 z-10 flex flex-wrap gap-2 p-2 mb-4 text-sm">
