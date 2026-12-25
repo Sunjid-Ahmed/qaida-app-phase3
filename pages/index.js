@@ -26,9 +26,9 @@ export default function Home() {
   return (
     <div>
       <div className="islamic-hero mb-6">
-        <div className="text-gold text-lg tracking-[0.5em]" aria-hidden="true">✦ ✦ ✦</div>
-        <h1 className="text-3xl font-bold mb-1">Quran App</h1>
-        <p className="opacity-80">আসসালামু আলাইকুম — ধাপে ধাপে কুরআন পড়া শিখুন, আজ থেকেই শুরু করি।</p>
+        <div className="hero-ornament text-lg" aria-hidden="true">✦ ✦ ✦</div>
+        <h1 className="hero-title mb-2">Quran App</h1>
+        <p className="hero-subtitle">আসসালামু আলাইকুম — ধাপে ধাপে কুরআন পড়া শিখুন, আজ থেকেই শুরু করি।</p>
       </div>
 
       <div className="islamic-card rounded-2xl border border-teal/20 dark:border-gold-soft/20 p-4 mb-6 flex items-center justify-between">
@@ -49,19 +49,22 @@ export default function Home() {
           href="/qaida"
           className="module-card module-card-primary"
         >
-          কায়দা (হরফ ও হরকত শিখুন) →
+          কায়দা →
+          <span className="module-card-sub">হরফ ও হরকত শিখুন</span>
         </Link>
         <Link
           href="/amma"
           className="module-card"
         >
-          আম্মা পারা (সূরা পড়ুন) →
+          আম্মা পারা →
+          <span className="module-card-sub">ছোট সূরা পড়ুন ও শুনুন</span>
         </Link>
         <Link
           href="/quran"
           className="module-card"
         >
-          সম্পূর্ণ কুরআন (সূরা বা পারা অনুসারে) →
+          সম্পূর্ণ কুরআন →
+          <span className="module-card-sub">সূরা, বিষয় বা পারা অনুসারে</span>
         </Link>
       </div>
 
