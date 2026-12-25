@@ -44,22 +44,22 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="grid gap-3">
+      <div className="grid gap-3 stagger">
         <Link
           href="/qaida"
-          className="block text-center rounded-xl bg-teal text-parchment dark:bg-gold dark:text-ink font-semibold py-3"
+          className="module-card module-card-primary"
         >
           কায়দা (হরফ ও হরকত শিখুন) →
         </Link>
         <Link
           href="/amma"
-          className="block text-center rounded-xl border border-teal/40 dark:border-gold-soft/40 font-semibold py-3"
+          className="module-card"
         >
           আম্মা পারা (সূরা পড়ুন) →
         </Link>
         <Link
           href="/quran"
-          className="block text-center rounded-xl border border-teal/40 dark:border-gold-soft/40 font-semibold py-3"
+          className="module-card"
         >
           সম্পূর্ণ কুরআন (সূরা বা পারা অনুসারে) →
         </Link>
