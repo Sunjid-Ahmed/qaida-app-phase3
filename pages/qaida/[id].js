@@ -155,7 +155,7 @@ export default function LessonPage() {
 
       {mode === "lines" && (
         <>
-          <DisplayToggles prefs={prefs}>
+          <DisplayToggles prefs={prefs} showMeaningToggle={false}>
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-1">
               পুনরাবৃত্তি:
@@ -200,7 +200,6 @@ export default function LessonPage() {
               isPlaying={isPlaying && currentIndex === i}
               isPaused={!isPlaying && currentIndex === i}
               showPronunciation={prefs.showPronunciation}
-              showMeaning={prefs.showMeaning}
               onPlay={() => toggleLine(i)}
               onUpload={handleUpload}
             />
