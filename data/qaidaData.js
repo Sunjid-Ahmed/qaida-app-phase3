@@ -1040,7 +1040,817 @@ export const qaidaLessons = [
         "correctIndex": 1
       }
     ]
-  }
+  },
+{
+  "id": "lesson-8",
+  "order": 8,
+  "titleBn": "পাঠ ৮: যুক্ত হরফ ও শব্দ গঠন",
+  "type": "joined",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l8-1",
+      "arabic": "بَتَ",
+      "banglaPronunciation": "বাতা",
+      "makhrajNoteBn": "বা + তা যুক্ত করে পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-2",
+      "arabic": "كَتَبَ",
+      "banglaPronunciation": "কাতাবা",
+      "makhrajNoteBn": "কাফ-তা-বা যুক্ত রূপ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-3",
+      "arabic": "مَدْرَسَة",
+      "banglaPronunciation": "মাদরাসা",
+      "makhrajNoteBn": "অনুশীলন শব্দ: বিদ্যালয়।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-4",
+      "arabic": "كِتَاب",
+      "banglaPronunciation": "কিতাব",
+      "makhrajNoteBn": "অনুশীলন শব্দ: বই।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-5",
+      "arabic": "بَاب",
+      "banglaPronunciation": "বাব",
+      "makhrajNoteBn": "অনুশীলন শব্দ: দরজা।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-6",
+      "arabic": "نُور",
+      "banglaPronunciation": "নূর",
+      "makhrajNoteBn": "অনুশীলন শব্দ: আলো।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-7",
+      "arabic": "سَلَام",
+      "banglaPronunciation": "সালাম",
+      "makhrajNoteBn": "অনুশীলন শব্দ: শান্তি।",
+      "audioUrl": null
+    },
+    {
+      "id": "l8-8",
+      "arabic": "قَلَم",
+      "banglaPronunciation": "কলম",
+      "makhrajNoteBn": "অনুশীলন শব্দ: কলম।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q8-1",
+      "questionBn": "كِتَاب — উচ্চারণ কী?",
+      "options": [
+        "কাতাবা",
+        "কিতাব",
+        "কুতুব",
+        "কিতাবুন"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q8-2",
+      "questionBn": "কোন হরফ পরের হরফের সাথে যুক্ত হয় না?",
+      "options": [
+        "ب",
+        "ك",
+        "ا",
+        "م"
+      ],
+      "correctIndex": 2
+    }
+  ]
+},
+{
+  "id": "lesson-9",
+  "order": 9,
+  "titleBn": "পাঠ ৯: ছোট শব্দ পড়া",
+  "type": "words",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l9-1",
+      "arabic": "مَنْ",
+      "banglaPronunciation": "মান",
+      "makhrajNoteBn": "কে — অনুশীলন শব্দ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-2",
+      "arabic": "فِي",
+      "banglaPronunciation": "ফী",
+      "makhrajNoteBn": "মধ্যে — টেনে পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-3",
+      "arabic": "عَلَى",
+      "banglaPronunciation": "আলা",
+      "makhrajNoteBn": "উপরে — অনুশীলন শব্দ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-4",
+      "arabic": "إِلَى",
+      "banglaPronunciation": "ইলা",
+      "makhrajNoteBn": "দিকে — অনুশীলন শব্দ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-5",
+      "arabic": "هُوَ",
+      "banglaPronunciation": "হুওয়া",
+      "makhrajNoteBn": "সে — অনুশীলন শব্দ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-6",
+      "arabic": "هِيَ",
+      "banglaPronunciation": "হিয়া",
+      "makhrajNoteBn": "সে (স্ত্রী) — অনুশীলন শব্দ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-7",
+      "arabic": "مَا",
+      "banglaPronunciation": "মা",
+      "makhrajNoteBn": "কী/না — টেনে পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l9-8",
+      "arabic": "لَا",
+      "banglaPronunciation": "লা",
+      "makhrajNoteBn": "না — টেনে পড়ুন।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q9-1",
+      "questionBn": "فِي — উচ্চারণ কী?",
+      "options": [
+        "ফা",
+        "ফী",
+        "ফু",
+        "ফাই"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q9-2",
+      "questionBn": "عَلَى — অর্থ কী?",
+      "options": [
+        "মধ্যে",
+        "উপরে",
+        "দিকে",
+        "কে"
+      ],
+      "correctIndex": 1
+    }
+  ]
+},
+{
+  "id": "lesson-10",
+  "order": 10,
+  "titleBn": "পাঠ ১০: বাক্য পড়া",
+  "type": "sentences",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l10-1",
+      "arabic": "هٰذَا كِتَابٌ",
+      "banglaPronunciation": "হাযা কিতাবুন",
+      "makhrajNoteBn": "এটি একটি বই — অনুশীলন বাক্য।",
+      "audioUrl": null
+    },
+    {
+      "id": "l10-2",
+      "arabic": "هُوَ طَالِبٌ",
+      "banglaPronunciation": "হুওয়া ত্বালিবুন",
+      "makhrajNoteBn": "সে একজন ছাত্র — অনুশীলন বাক্য।",
+      "audioUrl": null
+    },
+    {
+      "id": "l10-3",
+      "arabic": "الْبَابُ كَبِيرٌ",
+      "banglaPronunciation": "আলবাবু কাবীরুন",
+      "makhrajNoteBn": "দরজাটি বড় — অনুশীলন বাক্য।",
+      "audioUrl": null
+    },
+    {
+      "id": "l10-4",
+      "arabic": "الْعِلْمُ نُورٌ",
+      "banglaPronunciation": "আলইলমু নূরুন",
+      "makhrajNoteBn": "জ্ঞান আলো — অনুশীলন বাক্য।",
+      "audioUrl": null
+    },
+    {
+      "id": "l10-5",
+      "arabic": "أَنَا طَالِبٌ",
+      "banglaPronunciation": "আনা ত্বালিবুন",
+      "makhrajNoteBn": "আমি একজন ছাত্র — অনুশীলন বাক্য।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q10-1",
+      "questionBn": "هٰذَا كِتَابٌ — অর্থ কী?",
+      "options": [
+        "সে ছাত্র",
+        "এটি একটি বই",
+        "দরজা বড়",
+        "জ্ঞান আলো"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q10-2",
+      "questionBn": "বাক্য পড়ার সময় কী খেয়াল রাখতে হয়?",
+      "options": [
+        "তাড়াহুড়া",
+        "প্রতিটি হরকত স্পষ্ট করা",
+        "বাদ দেওয়া",
+        "শুধু শেষ শব্দ"
+      ],
+      "correctIndex": 1
+    }
+  ]
+},
+{
+  "id": "lesson-11",
+  "order": 11,
+  "titleBn": "পাঠ ১১: ওয়াকফ চিহ্ন (থামার নিয়ম)",
+  "type": "waqf",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l11-1",
+      "arabic": "م",
+      "banglaPronunciation": "মীম চিহ্ন",
+      "makhrajNoteBn": "এখানে অবশ্যই থামতে হয় (ওয়াকফে লাযিম)।",
+      "audioUrl": null
+    },
+    {
+      "id": "l11-2",
+      "arabic": "ط",
+      "banglaPronunciation": "ত্বা চিহ্ন",
+      "makhrajNoteBn": "থামা উত্তম।",
+      "audioUrl": null
+    },
+    {
+      "id": "l11-3",
+      "arabic": "ج",
+      "banglaPronunciation": "জীম চিহ্ন",
+      "makhrajNoteBn": "থামা বা মিলিয়ে পড়া — দুটোই চলে।",
+      "audioUrl": null
+    },
+    {
+      "id": "l11-4",
+      "arabic": "صلى",
+      "banglaPronunciation": "সল্লা চিহ্ন",
+      "makhrajNoteBn": "মিলিয়ে পড়া উত্তম।",
+      "audioUrl": null
+    },
+    {
+      "id": "l11-5",
+      "arabic": "قلى",
+      "banglaPronunciation": "ক্বল্লা চিহ্ন",
+      "makhrajNoteBn": "থামা উত্তম।",
+      "audioUrl": null
+    },
+    {
+      "id": "l11-6",
+      "arabic": "لا",
+      "banglaPronunciation": "লা চিহ্ন",
+      "makhrajNoteBn": "এখানে থামা যাবে না।",
+      "audioUrl": null
+    },
+    {
+      "id": "l11-7",
+      "arabic": "۞",
+      "banglaPronunciation": "রুকূ চিহ্ন",
+      "makhrajNoteBn": "বিষয়/অংশ শেষের চিহ্ন।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q11-1",
+      "questionBn": "কোন চিহ্নে অবশ্যই থামতে হয়?",
+      "options": [
+        "لا",
+        "م",
+        "ج",
+        "صلى"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q11-2",
+      "questionBn": "لا চিহ্নের অর্থ কী?",
+      "options": [
+        "থামুন",
+        "থামা যাবে না",
+        "টেনে পড়ুন",
+        "গুন্নাহ"
+      ],
+      "correctIndex": 1
+    }
+  ]
+},
+{
+  "id": "lesson-12",
+  "order": 12,
+  "titleBn": "পাঠ ১২: নূন সাকিন ও তানবীনের নিয়ম",
+  "type": "noon-sakin",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l12-1",
+      "arabic": "نْ + ء ه ع ح غ خ",
+      "banglaPronunciation": "ইযহার",
+      "makhrajNoteBn": "গলার ৬ হরফের আগে নূন স্পষ্ট পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-2",
+      "arabic": "مِنْ هَادٍ",
+      "banglaPronunciation": "মিন হাদিন",
+      "makhrajNoteBn": "ইযহারের অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-3",
+      "arabic": "نْ + ي ر م ل و ن",
+      "banglaPronunciation": "ইদগাম",
+      "makhrajNoteBn": "নূন পরের হরফে মিশিয়ে পড়ুন (কিছুতে গুন্নাহসহ)।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-4",
+      "arabic": "مَنْ يَقُولُ",
+      "banglaPronunciation": "মাইঁ ইয়াকূলু",
+      "makhrajNoteBn": "ইদগামের অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-5",
+      "arabic": "نْ + ب",
+      "banglaPronunciation": "ইকলাব",
+      "makhrajNoteBn": "বা-এর আগে নূন মীমে বদলে গুন্নাহসহ পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-6",
+      "arabic": "مِنْ بَعْدِ",
+      "banglaPronunciation": "মিম বা'দি",
+      "makhrajNoteBn": "ইকলাবের অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-7",
+      "arabic": "نْ + বাকি ১৫ হরফ",
+      "banglaPronunciation": "ইখফা",
+      "makhrajNoteBn": "নূন লুকিয়ে গুন্নাহসহ পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l12-8",
+      "arabic": "مِنْ قَبْلُ",
+      "banglaPronunciation": "মিং ক্বাবলু",
+      "makhrajNoteBn": "ইখফার অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q12-1",
+      "questionBn": "বা-এর আগে নূন সাকিন হলে কোন নিয়ম?",
+      "options": [
+        "ইযহার",
+        "ইকলাব",
+        "ইখফা",
+        "কলকলা"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q12-2",
+      "questionBn": "গলার হরফের আগে নূন কীভাবে পড়তে হয়?",
+      "options": [
+        "লুকিয়ে",
+        "মিশিয়ে",
+        "স্পষ্ট (ইযহার)",
+        "বাদ দিয়ে"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "q12-3",
+      "questionBn": "ইখফায় কী থাকে?",
+      "options": [
+        "গুন্নাহ",
+        "কলকলা",
+        "মাদ্দ",
+        "থামা"
+      ],
+      "correctIndex": 0
+    }
+  ]
+},
+{
+  "id": "lesson-13",
+  "order": 13,
+  "titleBn": "পাঠ ১৩: মীম সাকিনের নিয়ম",
+  "type": "meem-sakin",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l13-1",
+      "arabic": "مْ + ب",
+      "banglaPronunciation": "ইখফা শাফাবী",
+      "makhrajNoteBn": "বা-এর আগে মীম লুকিয়ে গুন্নাহসহ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l13-2",
+      "arabic": "هُمْ بِهِ",
+      "banglaPronunciation": "হুম বিহী",
+      "makhrajNoteBn": "অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l13-3",
+      "arabic": "مْ + م",
+      "banglaPronunciation": "ইদগাম মিছলাইন",
+      "makhrajNoteBn": "মীমের আগে মীম মিশিয়ে গুন্নাহসহ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l13-4",
+      "arabic": "لَهُمْ مَا",
+      "banglaPronunciation": "লাহুম মা",
+      "makhrajNoteBn": "অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l13-5",
+      "arabic": "مْ + বাকি হরফ",
+      "banglaPronunciation": "ইযহার শাফাবী",
+      "makhrajNoteBn": "মীম স্পষ্ট পড়ুন, বিশেষ করে ওয়াও/ফা-এর আগে সতর্ক থাকুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l13-6",
+      "arabic": "هُمْ فِيهَا",
+      "banglaPronunciation": "হুম ফীহা",
+      "makhrajNoteBn": "অনুশীলন উদাহরণ।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q13-1",
+      "questionBn": "মীম সাকিনের পর মীম এলে কোন নিয়ম?",
+      "options": [
+        "ইযহার",
+        "ইদগাম মিছলাইন",
+        "কলকলা",
+        "ওয়াকফ"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q13-2",
+      "questionBn": "বা-এর আগে মীম সাকিনে কী হয়?",
+      "options": [
+        "ইখফা শাফাবী",
+        "ইযহার",
+        "মাদ্দ",
+        "থামা"
+      ],
+      "correctIndex": 0
+    }
+  ]
+},
+{
+  "id": "lesson-14",
+  "order": 14,
+  "titleBn": "পাঠ ১৪: মাদের প্রকার",
+  "type": "madd-types",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l14-1",
+      "arabic": "بَا",
+      "banglaPronunciation": "মাদ্দে ত্ববীঈ",
+      "makhrajNoteBn": "আলিফ/ওয়াও/ইয়া দিয়ে স্বাভাবিক টান (২ হরকত)।",
+      "audioUrl": null
+    },
+    {
+      "id": "l14-2",
+      "arabic": "جَآءَ",
+      "banglaPronunciation": "মাদ্দে মুত্তাসিল",
+      "makhrajNoteBn": "এক শব্দে মাদ্দের পর হামযা — বেশি টান।",
+      "audioUrl": null
+    },
+    {
+      "id": "l14-3",
+      "arabic": "فِيٓ أَنْفُسِكُمْ",
+      "banglaPronunciation": "মাদ্দে মুনফাসিল",
+      "makhrajNoteBn": "মাদ্দের পর পরের শব্দের শুরুতে হামযা।",
+      "audioUrl": null
+    },
+    {
+      "id": "l14-4",
+      "arabic": "الضَّآلِّينَ",
+      "banglaPronunciation": "মাদ্দে লাযিম",
+      "makhrajNoteBn": "মাদ্দের পর তাশদীদ/সুকূন — সবচেয়ে লম্বা টান।",
+      "audioUrl": null
+    },
+    {
+      "id": "l14-5",
+      "arabic": "نَسْتَعِينُ",
+      "banglaPronunciation": "মাদ্দে আরিয",
+      "makhrajNoteBn": "থামার কারণে শেষে টান বাড়ে।",
+      "audioUrl": null
+    },
+    {
+      "id": "l14-6",
+      "arabic": "لِين",
+      "banglaPronunciation": "মাদ্দে লীন",
+      "makhrajNoteBn": "যবরের পর ওয়াও/ইয়া সুকূনসহ থামলে টান।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q14-1",
+      "questionBn": "স্বাভাবিক মাদ্দ কত হরকত?",
+      "options": [
+        "১",
+        "২",
+        "৪",
+        "৬"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q14-2",
+      "questionBn": "মাদ্দে লাযিমে মাদ্দের পর কী থাকে?",
+      "options": [
+        "হামযা",
+        "তাশদীদ/সুকূন",
+        "তানবীন",
+        "কিছু না"
+      ],
+      "correctIndex": 1
+    }
+  ]
+},
+{
+  "id": "lesson-15",
+  "order": 15,
+  "titleBn": "পাঠ ১৫: রা-এর নিয়ম (তাফখীম ও তারকীক)",
+  "type": "ra-rules",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l15-1",
+      "arabic": "رَ",
+      "banglaPronunciation": "রা ভারী",
+      "makhrajNoteBn": "রায় যবর/পেশ থাকলে ভারী (তাফখীম)।",
+      "audioUrl": null
+    },
+    {
+      "id": "l15-2",
+      "arabic": "رُ",
+      "banglaPronunciation": "রা ভারী",
+      "makhrajNoteBn": "পেশ থাকলেও ভারী।",
+      "audioUrl": null
+    },
+    {
+      "id": "l15-3",
+      "arabic": "رِ",
+      "banglaPronunciation": "রা হালকা",
+      "makhrajNoteBn": "রায় যের থাকলে হালকা (তারকীক)।",
+      "audioUrl": null
+    },
+    {
+      "id": "l15-4",
+      "arabic": "بِرِّ",
+      "banglaPronunciation": "বিররি",
+      "makhrajNoteBn": "যেরের কারণে হালকা — অনুশীলন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l15-5",
+      "arabic": "قُرْآن",
+      "banglaPronunciation": "কুরআন",
+      "makhrajNoteBn": "আগে পেশ থাকায় সাকিন রা ভারী — অনুশীলন শব্দ।",
+      "audioUrl": null
+    },
+    {
+      "id": "l15-6",
+      "arabic": "فِرْعَوْن",
+      "banglaPronunciation": "ফিরআউন",
+      "makhrajNoteBn": "আগে যের থাকায় সাকিন রা হালকা — অনুশীলন শব্দ।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q15-1",
+      "questionBn": "রায় যের থাকলে রা কেমন হয়?",
+      "options": [
+        "ভারী",
+        "হালকা",
+        "গুন্নাহ",
+        "কলকলা"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q15-2",
+      "questionBn": "রায় যবর থাকলে?",
+      "options": [
+        "হালকা",
+        "ভারী",
+        "থামা",
+        "মাদ্দ"
+      ],
+      "correctIndex": 1
+    }
+  ]
+},
+{
+  "id": "lesson-16",
+  "order": 16,
+  "titleBn": "পাঠ ১৬: আল্লাহ শব্দের লাম",
+  "type": "allah-lam",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l16-1",
+      "arabic": "اللَّه",
+      "banglaPronunciation": "আল্লাহ (লাম ভারী)",
+      "makhrajNoteBn": "আগে যবর/পেশ থাকলে লাম ভারী।",
+      "audioUrl": null
+    },
+    {
+      "id": "l16-2",
+      "arabic": "بِاللَّه",
+      "banglaPronunciation": "বিল্লাহ (লাম হালকা)",
+      "makhrajNoteBn": "আগে যের থাকলে লাম হালকা।",
+      "audioUrl": null
+    },
+    {
+      "id": "l16-3",
+      "arabic": "لِلَّه",
+      "banglaPronunciation": "লিল্লাহ (লাম হালকা)",
+      "makhrajNoteBn": "আগে যের — হালকা পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l16-4",
+      "arabic": "نَصْرُ اللَّه",
+      "banglaPronunciation": "নাসরুল্লাহ (লাম ভারী)",
+      "makhrajNoteBn": "আগে পেশ — ভারী পড়ুন।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q16-1",
+      "questionBn": "আগে যের থাকলে আল্লাহ শব্দের লাম?",
+      "options": [
+        "ভারী",
+        "হালকা",
+        "গুন্নাহ",
+        "কলকলা"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q16-2",
+      "questionBn": "আগে যবর/পেশ থাকলে লাম?",
+      "options": [
+        "হালকা",
+        "ভারী",
+        "বাদ",
+        "থামা"
+      ],
+      "correctIndex": 1
+    }
+  ]
+},
+{
+  "id": "lesson-17",
+  "order": 17,
+  "titleBn": "পাঠ ১৭: সূরা ফাতিহা অনুশীলন",
+  "type": "practice",
+  "needsReview": true,
+  "lines": [
+    {
+      "id": "l17-1",
+      "arabic": "الْحَمْدُ",
+      "banglaPronunciation": "আলহামদু",
+      "makhrajNoteBn": "অনুশীলন শব্দ — পূর্ণ সূরা আম্মা পারা/সম্পূর্ণ কুরআন অংশে অডিওসহ পড়ুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-2",
+      "arabic": "الرَّحْمٰن",
+      "banglaPronunciation": "আররাহমান",
+      "makhrajNoteBn": "তাশদীদ ও মাদ্দ খেয়াল করুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-3",
+      "arabic": "الرَّحِيم",
+      "banglaPronunciation": "আররাহীম",
+      "makhrajNoteBn": "থামলে মাদ্দে আরিয হবে।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-4",
+      "arabic": "مَالِك",
+      "banglaPronunciation": "মালিক",
+      "makhrajNoteBn": "মাদ্দে ত্ববীঈ টানুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-5",
+      "arabic": "نَعْبُدُ",
+      "banglaPronunciation": "না'বুদু",
+      "makhrajNoteBn": "আইন স্পষ্ট করুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-6",
+      "arabic": "نَسْتَعِينُ",
+      "banglaPronunciation": "নাস্তা'ঈন",
+      "makhrajNoteBn": "থামলে শেষে টান বাড়বে।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-7",
+      "arabic": "اهْدِنَا",
+      "banglaPronunciation": "ইহদিনা",
+      "makhrajNoteBn": "দাল স্পষ্ট করুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-8",
+      "arabic": "الصِّرَاط",
+      "banglaPronunciation": "আসসিরাত্ব",
+      "makhrajNoteBn": "সোয়াদ ও ত্বা ভারী করুন।",
+      "audioUrl": null
+    },
+    {
+      "id": "l17-9",
+      "arabic": "الْمُسْتَقِيم",
+      "banglaPronunciation": "আলমুস্তাক্বীম",
+      "makhrajNoteBn": "ক্বাফ ভারী, থামলে টান।",
+      "audioUrl": null
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q17-1",
+      "questionBn": "পূর্ণ সূরা ফাতিহা কোথায় অডিওসহ পড়বেন?",
+      "options": [
+        "কায়দা পাঠে",
+        "আম্মা পারা/সম্পূর্ণ কুরআন অংশে",
+        "কুইজে",
+        "কোথাও না"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "q17-2",
+      "questionBn": "الرَّحِيم থামলে কোন মাদ্দ হয়?",
+      "options": [
+        "লাযিম",
+        "আরিয",
+        "লীন",
+        "মুত্তাসিল"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}
 ];
 
 export function getLessonById(id) {
