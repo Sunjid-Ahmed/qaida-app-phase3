@@ -1,8 +1,8 @@
 <div align="center">
 
-# ✦ কুরআন শিক্ষা — Qaida to Quran ✦
+# ✦ Quran App ✦
 
-### Quran reading for Bangla beginners, step by step: **Qaida → Amma Para → Full Quran**
+### কুরআন শিক্ষা — Quran reading for Bangla beginners, step by step: **Qaida → Amma Para → Full Quran**
 
 [![Live](https://img.shields.io/badge/🌐_Live-qaida--app--phase3.vercel.app-0B4F4A?style=for-the-badge)](https://qaida-app-phase3.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=next.js)](https://nextjs.org)
