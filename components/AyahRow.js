@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { latinToBanglaPronunciation, ayahBanglaPronunciation } from "../lib/banglaPronunciation";
 
 export default function AyahRow({
   ayah,
@@ -55,25 +56,39 @@ export default function AyahRow({
             dangerouslySetInnerHTML={{ __html: tajweedHtml || ayah.textIndopak }}
           />
         ) : (
-          <div className="arabic-text text-3xl leading-loose flex-1 text-right flex flex-wrap justify-end gap-x-1">
+          <div className="flex-1 flex flex-wrap justify-end gap-x-2 gap-y-2" dir="rtl">
             {ayah.words.map((w) => (
-              <button
-                key={w.position}
-                onClick={() => onPlayWord(w.position)}
-                className={`rounded px-0.5 ${
-                  isActiveAyah && activeWordIndex === w.position
-                    ? "bg-gold text-ink dark:bg-gold dark:text-ink"
-                    : ""
-                }`}
-              >
-                {w.textIndopak}
-              </button>
+              <span key={w.position} className="flex flex-col items-center">
+                <button
+                  onClick={() => onPlayWord(w.position)}
+                  className={`arabic-text text-3xl leading-loose rounded px-0.5 ${
+                    isActiveAyah && activeWordIndex === w.position
+                      ? "bg-gold text-ink dark:bg-gold dark:text-ink"
+                      : ""
+                  }`}
+                >
+                  {w.textIndopak}
+                </button>
+                <span className="text-sm font-medium" dir="auto">
+                  {latinToBanglaPronunciation(w.transliteration)}
+                </span>
+                {w.meaningBn && (
+                  <span className="text-[11px] opacity-60 max-w-[90px] text-center" dir="auto">
+                    {w.meaningBn}
+                  </span>
+                )}
+              </span>
             ))}
           </div>
         )}
       </div>
 
-      <p className="text-sm mt-2 opacity-90" dir="auto">
+      <p className="text-base mt-3" dir="auto">
+        <span className="text-xs opacity-60">উচ্চারণ (সহায়ক): </span>
+        {ayahBanglaPronunciation(ayah.words)}
+      </p>
+      <p className="text-sm mt-1 opacity-90" dir="auto">
+        <span className="text-xs opacity-60">অর্থ: </span>
         {ayah.translationHtml}
       </p>
 

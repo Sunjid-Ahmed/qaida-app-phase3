@@ -4,6 +4,7 @@ import {
   fetchChapterVerses,
   fetchTajweedBySurah,
   fetchChapterAudioWithSegments,
+  fetchAyahAudio,
 } from "../lib/quranApi";
 import AyahRow from "./AyahRow";
 import AttributionFooter from "./AttributionFooter";
@@ -32,9 +33,11 @@ export default function SurahReader({
   const audioRef = useRef(null);
   const repeatsLeftRef = useRef(0);
   const autoPlayRef = useRef(false);
-  const stopAtMsRef = useRef(null);
   const versesRef = useRef(null);
   const audioDataRef = useRef(null);
+  const ayahAudioRef = useRef({});
+  const modeRef = useRef(null); // 'ayah' | 'word'
+  const preloadRef = useRef(null);
 
   useEffect(() => {
     autoPlayRef.current = autoPlay;
@@ -48,9 +51,10 @@ export default function SurahReader({
     Promise.all([
       fetchChapterVerses(chapterNumber),
       fetchTajweedBySurah(chapterNumber),
-      fetchChapterAudioWithSegments(chapterNumber),
+      fetchChapterAudioWithSegments(chapterNumber).catch(() => null), // timing only
+      fetchAyahAudio(chapterNumber),
     ])
-      .then(([v, tajweed, audio]) => {
+      .then(([v, tajweed, audio, ayahAudio]) => {
         if (!active) return;
         const filtered = ayahRange
           ? v.filter((a) => a.verseNumber >= ayahRange.start && a.verseNumber <= ayahRange.end)
@@ -60,6 +64,8 @@ export default function SurahReader({
         setTajweedMap(tajweed);
         setAudioData(audio);
         audioDataRef.current = audio;
+        ayahAudioRef.current = ayahAudio;
+        preloadAyah(filtered[0]?.verseKey);
       })
       .catch((err) => {
         if (active) setError(err.message || "ডেটা লোড করা যায়নি");
@@ -69,60 +75,71 @@ export default function SurahReader({
     };
   }, [chapterNumber]);
 
-  function handleTimeUpdate() {
-    const audio = audioRef.current;
-    if (!audio || !currentVerseKey) return;
-    const nowMs = audio.currentTime * 1000;
-    const verseAudio = audioDataRef.current?.byVerseKey[currentVerseKey];
-    if (!verseAudio) return;
-
-    const seg = verseAudio.segments.find((s) => nowMs >= s[1] && nowMs < s[2]);
-    setActiveWordIndex(seg ? seg[0] : null);
-
-    if (stopAtMsRef.current != null && nowMs >= stopAtMsRef.current) {
-      audio.pause();
-    }
+  // Preload an ayah mp3 in background so play starts instantly.
+  function preloadAyah(verseKey) {
+    const url = verseKey && ayahAudioRef.current[verseKey];
+    if (!url || typeof Audio === "undefined") return;
+    if (preloadRef.current?.src === url) return;
+    const a = new Audio();
+    a.preload = "auto";
+    a.src = url;
+    preloadRef.current = a;
   }
 
-  function playRange(startMs, endMs) {
+  // Single shared <audio>: only touch src when it actually changes.
+  // (Resetting src to the big chapter mp3 on every play/seek was the
+  // stutter cause — browser re-buffered from scratch each time.)
+  function playUrl(url) {
     const audio = audioRef.current;
-    if (!audio || !audioDataRef.current) return;
-    audio.src = audioDataRef.current.audioUrl;
+    if (!audio || !url) return;
+    if (audio.src !== url) audio.src = url;
+    else audio.currentTime = 0;
     audio.playbackRate = slow ? 0.7 : 1;
-    audio.currentTime = startMs / 1000;
-    stopAtMsRef.current = endMs;
-    audio.play();
+    audio.play().catch(() => {});
+  }
+
+  function handleTimeUpdate() {
+    const audio = audioRef.current;
+    if (!audio || !currentVerseKey || modeRef.current !== "ayah") return;
+    const verseAudio = audioDataRef.current?.byVerseKey[currentVerseKey];
+    if (!verseAudio?.segments?.length) return;
+    // segments are chapter-file ms; per-ayah file starts at verse start
+    const nowMs = verseAudio.startMs + audio.currentTime * 1000;
+    const seg = verseAudio.segments.find((s) => nowMs >= s[1] && nowMs < s[2]);
+    setActiveWordIndex(seg ? seg[0] : null);
   }
 
   function playAyah(verseKey) {
-    const verseAudio = audioDataRef.current?.byVerseKey[verseKey];
-    if (!verseAudio) return;
-    repeatsLeftRef.current = repeatCount;
+    const url = ayahAudioRef.current[verseKey];
+    if (!url) return;
+    modeRef.current = "ayah";
     setCurrentVerseKey(verseKey);
-    playRange(verseAudio.startMs, verseAudio.endMs);
+    setActiveWordIndex(null);
+    playUrl(url);
+    const list = versesRef.current || [];
+    const idx = list.findIndex((v) => v.verseKey === verseKey);
+    preloadAyah(list[idx + 1]?.verseKey);
   }
 
   function playWord(verseKey, wordPosition) {
-    const verseAudio = audioDataRef.current?.byVerseKey[verseKey];
-    const seg = verseAudio?.segments.find((s) => s[0] === wordPosition);
-    if (!seg) return;
+    const verse = (versesRef.current || []).find((v) => v.verseKey === verseKey);
+    const word = verse?.words.find((w) => w.position === wordPosition);
+    if (!word?.audioUrl) return;
+    modeRef.current = "word";
     repeatsLeftRef.current = 1;
     setCurrentVerseKey(verseKey);
-    playRange(seg[1], seg[2]);
+    setActiveWordIndex(wordPosition);
+    playUrl(word.audioUrl);
   }
 
-  function handlePause() {
-    const audio = audioRef.current;
-    if (!audio || !currentVerseKey) return;
-    const verseAudio = audioDataRef.current?.byVerseKey[currentVerseKey];
-    if (!verseAudio) return;
-    const reachedStop =
-      stopAtMsRef.current != null && audio.currentTime * 1000 >= stopAtMsRef.current - 30;
-    if (!reachedStop) return; // user-initiated pause elsewhere
-
+  function handleEnded() {
+    if (modeRef.current === "word") {
+      setActiveWordIndex(null);
+      return;
+    }
     repeatsLeftRef.current -= 1;
-    if (repeatsLeftRef.current > 0) {
-      playRange(verseAudio.startMs, verseAudio.endMs);
+    if (repeatsLeftRef.current > 0 && currentVerseKey) {
+      playUrl(ayahAudioRef.current[currentVerseKey]); // same src, no re-buffer
       return;
     }
     if (autoPlayRef.current) {
@@ -130,12 +147,11 @@ export default function SurahReader({
       const idx = list.findIndex((v) => v.verseKey === currentVerseKey);
       const next = list[idx + 1];
       if (next) {
-        setTimeout(() => {
-          repeatsLeftRef.current = repeatCount;
-          playAyah(next.verseKey);
-        }, 400);
+        repeatsLeftRef.current = repeatCount;
+        playAyah(next.verseKey);
         return;
       }
+      setAutoPlay(false);
     }
     setActiveWordIndex(null);
   }
@@ -152,8 +168,8 @@ export default function SurahReader({
       )}
       {!hideIntro && (
         <p className="text-xs opacity-60 mb-3">
-          বাংলা অনুবাদ: মুহিউদ্দীন খান · শব্দভিত্তিক বাংলা অর্থ এখনো একটি
-          ভেরিফাইড উৎস থেকে যুক্ত করা হয়নি — পুরো আয়াতের অনুবাদ নিচে দেখানো হচ্ছে।
+          বাংলা অনুবাদ: মুহিউদ্দীন খান · প্রতিটি শব্দের নিচে বাংলা উচ্চারণ ও অর্থ দেওয়া আছে।
+          উচ্চারণ শুধু সহায়ক (needs review) — সঠিক উচ্চারণ অডিও শুনে শিখুন।
         </p>
       )}
 
@@ -215,7 +231,8 @@ export default function SurahReader({
           <audio
             ref={audioRef}
             onTimeUpdate={handleTimeUpdate}
-            onPause={handlePause}
+            onEnded={handleEnded}
+            preload="auto"
             className="hidden"
           />
 

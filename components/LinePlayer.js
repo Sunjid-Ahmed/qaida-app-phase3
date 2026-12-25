@@ -50,14 +50,15 @@ export default function LinePlayer({ line, hasAudio, isActive, onPlay, onUpload 
           : "border-teal/20 dark:border-gold-soft/20"
       }`}
     >
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col items-center text-center gap-1">
         <div className="arabic-text text-4xl">{line.arabic}</div>
-        <div className="text-right">
-          <div className="font-semibold">{line.banglaPronunciation}</div>
-          {line.makhrajNoteBn && (
-            <div className="text-xs opacity-70 mt-1 max-w-[200px]">{line.makhrajNoteBn}</div>
-          )}
+        <div className="font-semibold">
+          <span className="text-xs opacity-60 font-normal">উচ্চারণ: </span>
+          {line.banglaPronunciation}
         </div>
+        {line.makhrajNoteBn && (
+          <div className="text-xs opacity-70 max-w-[320px]">{line.makhrajNoteBn}</div>
+        )}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
