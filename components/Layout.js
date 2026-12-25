@@ -62,9 +62,7 @@ export default function Layout({ children }) {
       <footer className="developer-footer">
         <div className="islamic-divider" aria-hidden="true"><span>✦ ✦ ✦</span></div>
         <section className="developer-card" aria-label="Developer">
-          <p className="developer-label">Developer</p>
           <p className="developer-name">Sunjid Ahmed Siyem</p>
-          <p className="developer-role">Quran App — কায়দা থেকে কুরআন শিক্ষা</p>
           <div className="developer-links">
             <a
               className="developer-link"
@@ -77,24 +75,7 @@ export default function Layout({ children }) {
               </svg>
               GitHub · Sunjid-Ahmed
             </a>
-            <a
-              className="developer-link developer-link-ghost"
-              href="https://github.com/Sunjid-Ahmed/quran-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Repository
-            </a>
-            <a
-              className="developer-link developer-link-ghost"
-              href="https://quran-app-bn.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live App
-            </a>
           </div>
-          <p className="developer-copy">© 2026 Sunjid Ahmed Siyem</p>
         </section>
       </footer>
     </div>
