@@ -45,9 +45,9 @@ export default function AyahRow({
 
   return (
     <div
-      className={`islamic-card rounded-2xl border p-4 mb-3 ${
+      className={`islamic-card reader-card rounded-3xl border p-4 mb-3 ${
         isActiveAyah
-          ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
+          ? "is-active border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"
       }`}
     >
@@ -65,7 +65,7 @@ export default function AyahRow({
               <span key={w.position} className="flex flex-col items-center">
                 <button
                   onClick={() => onPlayWord(w.position)}
-                  className={`arabic-text text-3xl leading-loose rounded px-0.5 ${
+                  className={`word-btn arabic-text text-3xl leading-loose rounded-lg px-1 ${
                     isActiveAyah && activeWordIndex === w.position
                       ? "bg-gold text-ink dark:bg-gold dark:text-ink"
                       : ""

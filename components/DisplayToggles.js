@@ -57,13 +57,10 @@ function Toggle({ label, checked, onChange }) {
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`px-3 py-1.5 rounded-full border text-sm transition-colors ${
-        checked
-          ? "bg-teal text-parchment border-teal dark:bg-gold dark:text-ink dark:border-gold"
-          : "border-teal/40 dark:border-gold-soft/40 opacity-70"
-      }`}
+      className={`toggle-switch ${checked ? "is-on" : ""}`}
     >
-      {label}: {checked ? "সহ ✓" : "ছাড়া"}
+      <span>{label}: {checked ? "সহ" : "ছাড়া"}</span>
+      <span className="toggle-track" aria-hidden="true"><span className="toggle-thumb" /></span>
     </button>
   );
 }

@@ -218,7 +218,7 @@ export default function SurahReader({
         </p>
       )}
 
-      {!verses && !error && <p className="text-sm opacity-70">লোড হচ্ছে...</p>}
+      {!verses && !error && <div className="skeleton-list" aria-label="লোড হচ্ছে"><div className="skeleton-card"/><div className="skeleton-card"/><div className="skeleton-card"/></div>}
 
       {verses && (
         <>

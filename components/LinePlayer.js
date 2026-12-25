@@ -44,9 +44,9 @@ export default function LinePlayer({ line, hasAudio, isActive, isPlaying, isPaus
 
   return (
     <div
-      className={`islamic-card rounded-2xl border p-4 mb-3 transition-all ${
+      className={`islamic-card reader-card rounded-3xl border p-4 mb-3 transition-all ${
         isActive
-          ? "border-gold bg-gold-soft/30 dark:bg-teal/30"
+          ? "is-active border-gold bg-gold-soft/30 dark:bg-teal/30"
           : "border-teal/20 dark:border-gold-soft/20"
       }`}
     >
