@@ -173,12 +173,6 @@ export default function LessonPage() {
           <path fill="rgba(0,95,71,.55)" d="M366 2 a7 7 0 1 0 6 11 a5.6 5.6 0 1 1 -6 -11 Z" />
         </svg>
       </div>
-      {lesson.needsReview && (
-        <p className="text-xs text-gold mb-4">
-          ⚠️ এই পাঠের বাংলা উচ্চারণ ও তাজবীদ নোট এখনো একজন যোগ্য ক্বারী কর্তৃক পর্যালোচিত
-          হয়নি। শুদ্ধ তিলাওয়াত শেখার জন্য অডিও ও একজন শিক্ষকের সহায়তা নিন।
-        </p>
-      )}
 
       {mode === "lines" && (
         <div className="reader-shell">

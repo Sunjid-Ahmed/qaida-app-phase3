@@ -42,7 +42,6 @@ export default function QaidaList() {
                 <div className="text-xs opacity-60">
                   {lesson.lines.length} টি লাইন
                   {score ? ` · স্কোর ${score.correct}/${score.total}` : ""}
-                  {lesson.needsReview ? " · পর্যালোচনাধীন" : ""}
                 </div>
               </div>
               {unlocked ? (
