@@ -27,8 +27,8 @@ export default function Home() {
     <div>
       <div className="islamic-hero mb-6">
         <div className="text-gold text-lg tracking-[0.5em]" aria-hidden="true">✦ ✦ ✦</div>
-        <h1 className="text-3xl font-bold mb-1">আসসালামু আলাইকুম</h1>
-        <p className="opacity-80">ধাপে ধাপে কুরআন পড়া শিখুন — আজ থেকেই শুরু করি।</p>
+        <h1 className="text-3xl font-bold mb-1">Quran App</h1>
+        <p className="opacity-80">আসসালামু আলাইকুম — ধাপে ধাপে কুরআন পড়া শিখুন, আজ থেকেই শুরু করি।</p>
       </div>
 
       <div className="islamic-card rounded-2xl border border-teal/20 dark:border-gold-soft/20 p-4 mb-6 flex items-center justify-between">
