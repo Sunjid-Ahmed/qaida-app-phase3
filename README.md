@@ -1,33 +1,170 @@
-# Qaida App — Quran Reading for Bangla Beginners
+<div align="center">
 
-Bangla-interface website to learn Quran reading step by step: **Qaida → Amma Para (Juz 30) → Full Quran**.
+# ✦ কুরআন শিক্ষা — Qaida to Quran ✦
 
-**Live:** https://qaida-app-phase3.vercel.app
+### Quran reading for Bangla beginners, step by step: **Qaida → Amma Para → Full Quran**
 
-## Features
-- Qaida lessons (letters, harakat, tanween, sukoon, madd, tashdeed, basic tajweed) with quizzes and lesson unlocking
-- Amma Para and full Quran reader (by surah and by para/juz)
-- IndoPak Arabic text, Bangla translation, per-ayah audio, repeat/slow/auto-play, word tap-to-hear, tajweed colour coding
-- Progress, streak and bookmarks; optional Supabase magic-link sign-in with progress sync
-- Dark mode, mobile-friendly
+[![Live](https://img.shields.io/badge/🌐_Live-qaida--app--phase3.vercel.app-0B4F4A?style=for-the-badge)](https://qaida-app-phase3.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth_%2B_Sync-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com)
 
-## Data sources
-Quran text, translation and audio are loaded live from verified APIs (Quran.com / AlQuran.cloud) — nothing is hardcoded. Attribution is shown in the app footer. Qaida content is marked "needs review" until checked by a qualified qari.
+**Live site:** https://qaida-app-phase3.vercel.app ·
+**Repository:** https://github.com/Sunjid-Ahmed/qaida-app-phase3
 
-## Run locally
+A free, Bangla-interface web app that teaches Quran reading from the very
+first letter: Qaida lessons (letters, harakat, tanween, sukoon, madd,
+tashdeed, basic tajweed), then Amma Para (Juz 30), then the complete
+Quran — with real qari audio, word-by-word Bangla pronunciation and
+meaning, and progress that syncs across devices.
+
+</div>
+
+---
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/home.png" alt="Home dashboard" /><br />
+      <sub><b>Home dashboard</b> — streak, progress and the three learning stages</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/quran-tabs.png" alt="Full Quran browsing" /><br />
+      <sub><b>Full Quran</b> — সূরা / বিষয় / পারা tabs, search, Makki–Madani filter</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/reader-playing.png" alt="Surah reader playing" /><br />
+      <sub><b>Surah reader</b> — IndoPak text, উচ্চারণ + অর্থ toggles, active ayah glow</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mini-player.png" alt="Global mini player on dashboard" /><br />
+      <sub><b>Global mini player</b> — surah keeps playing on the dashboard, top bar controls</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/reader.png" alt="Auto-scrolling reader" /><br />
+      <sub><b>Auto line-wise scroll</b> — the playing ayah stays centred</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/qaida.png" alt="Qaida lesson" /><br />
+      <sub><b>Qaida lesson</b> — letters with makhraj notes and pronunciation guide</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## ✨ Features
+
+| Area | What you get |
+| --- | --- |
+| 📖 **Qaida** | Step-by-step lessons — letters & shapes, makhraj, harakat, tanween, sukoon, madd, tashdeed, basic tajweed — with quizzes, lesson unlocking and weak-letter revision |
+| 🌙 **Amma Para** | Al-Fatiha + Juz 30 surahs in a beginner-friendly reader |
+| 🕌 **Full Quran** | All 114 surahs organised **সূরা অনুসারে** (search, Makki/Madani filter), **বিষয় অনুসারে** (8 topic collections: নামাজ ও দোয়া, ধৈর্য ও সান্ত্বনা, নবীদের কাহিনি, আখিরাত, পরিবার ও সমাজ, সৃষ্টি ও প্রকৃতি, ঈমান ও তাওহীদ, ছোট সূরা) and **পারা অনুসারে** (30 juz) |
+| 🔊 **Real qari audio** | Per-ayah mp3 (Mishary Rashid al-Afasy via Quran.com), tap any word to hear it, word highlight follows the recitation |
+| ▶️ **Global mini player** | Start a surah, navigate anywhere — dashboard included — and the top bar keeps showing the surah, ayah and progress with ⏮ ▶/⏸ ⏭ ✕; auto-play advances ayah by ayah across pages; tap the title to return to the exact ayah |
+| 📜 **Auto line-wise scroll** | The playing ayah smoothly scrolls to screen centre; manual scrolling pauses it for 5 s; `prefers-reduced-motion` respected |
+| ⏸️ **Instant pause/resume** | Same audio element, no re-buffering or stutter; Space bar works app-wide; repeat ১/৩/৫/১০ বার, slow speed, full-surah auto-play |
+| 🔤 **Bangla pronunciation** | Helper উচ্চারণ under every word, every ayah and every Qaida line — clearly labelled *needs review* |
+| 📝 **Bangla meaning** | Word-by-word meaning plus full ayah translation (মুহিউদ্দীন খান) |
+| 🎚️ **Display toggles** | Sticky উচ্চারণ সহ/ছাড়া and অর্থ সহ/ছাড়া switches, remembered between visits (Qaida pages show pronunciation only) |
+| 🎙️ **Record & compare** | Record your own voice on any ayah/line and play it back |
+| 📈 **Progress** | Streak, completed lessons, bookmarks — stored locally, optionally synced with Supabase magic-link sign-in |
+| 🎨 **Islamic theme** | Emerald/gold girih geometry, mihrab-arch header, glass toolbar, smooth animations, skeleton loading, light + dark mode, mobile-friendly |
+
+---
+
+## 🛠️ Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 14 (pages router) + React 18 |
+| Styling | Tailwind CSS 3 + custom Islamic theme CSS |
+| Auth & sync | Supabase (magic-link email auth, Postgres + Row Level Security) |
+| Quran data | Quran.com API v4 + AlQuran.cloud (live at request time) |
+| Hosting | Vercel (auto-deploy from GitHub `main`) |
+
+## 🗂️ Project structure
+
+```
+qaida-app/
+├── components/   # Layout, AudioProvider (global player), MiniPlayer,
+│                 # SurahReader, AyahRow, LinePlayer, DisplayToggles, …
+├── data/         # Qaida lessons, Juz Amma list, topic collections
+├── lib/          # Quran API client, Bangla pronunciation converter,
+│                 # progress + Supabase sync
+├── pages/        # /  /qaida  /amma  /quran  /quran/juz  /account
+├── public/       # favicon
+├── styles/       # globals.css — emerald/gold girih theme
+├── supabase/     # schema.sql (user_progress + bookmarks, RLS)
+└── docs/screenshots/
+```
+
+---
+
+## 🚀 Run locally
+
 ```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000
 
-## Environment (optional Supabase)
+Open http://localhost:3000 — no API keys needed for reading; Quran text,
+translation and audio load live from the public APIs below.
+
+### Environment (optional Supabase sign-in + sync)
+
 Copy `.env.example` to `.env.local`:
-```
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-```
-Without these, progress stays in the browser. Schema: `supabase/schema.sql`.
 
-## Deploy
-GitHub → Vercel (Next.js preset). Add the two Supabase env vars in Vercel, then set Supabase Auth Site URL + Redirect URL to the live domain.
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://<your-project>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your publishable/anon key>
+```
+
+Without these the app still works fully — progress just stays in the
+browser. To enable sync:
+
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql)
+   in the SQL editor (creates `user_progress` + `bookmarks` with
+   per-user Row Level Security policies).
+2. In **Authentication → URL Configuration**, set the Site URL to your
+   live domain and add `https://<your-domain>/**` as a Redirect URL.
+
+### Deploy
+
+GitHub → Vercel with the Next.js preset. Add the two Supabase env vars in
+Vercel (**Settings → Environment Variables**), deploy, then point the
+Supabase Auth URLs at the production domain as above. Every push to
+`main` auto-deploys.
+
+---
+
+## 📚 Data sources & accuracy rules
+
+Quran text, translation and audio are **never generated, typed from
+memory or edited by AI** — everything loads live from verified sources,
+with attribution shown in the app:
+
+| Content | Source |
+| --- | --- |
+| Arabic text (IndoPak script), word data | [Quran.com API](https://api.quran.com/api/v4) (Quran Foundation / Tanzil) |
+| Bangla translation | মুহিউদ্দীন খান, via Quran.com API |
+| Recitation audio | Mishary Rashid al-Afasy, per-ayah + per-word files via Quran.com |
+| Tajweed colour coding | [AlQuran.cloud](https://alquran.cloud) `quran-tajweed` edition |
+| Bangla pronunciation | Helper generated from Quran.com Latin transliteration — **labelled “সহায়ক / needs review”**, not a substitute for listening to the qari |
+| Qaida lessons | Marked **needs review** until checked by a qualified qari; real qari audio only — never text-to-speech |
+
+<div align="center">
+
+✦ ✦ ✦
+
+*ধাপে ধাপে কুরআন পড়া শিখুন — আজ থেকেই শুরু করি।*
+
+</div>
