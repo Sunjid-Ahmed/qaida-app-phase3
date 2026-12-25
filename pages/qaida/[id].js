@@ -78,10 +78,11 @@ export default function LessonPage() {
     const url = audioUrlFor(line);
     if (!url || !audioRef.current) return;
     repeatsLeftRef.current = repeatCount;
-    audioRef.current.src = url;
+    // Only reset src when it changes — resetting re-buffers and stutters.
+    if (audioRef.current.src !== url) audioRef.current.src = url;
+    else audioRef.current.currentTime = 0;
     audioRef.current.playbackRate = slow ? 0.7 : 1;
-    audioRef.current.currentTime = 0;
-    audioRef.current.play();
+    audioRef.current.play().catch(() => {});
     setCurrentIndex(index);
   }
 
@@ -163,7 +164,7 @@ export default function LessonPage() {
             </button>
           </div>
 
-          <audio ref={audioRef} onEnded={handleEnded} className="hidden" />
+          <audio ref={audioRef} onEnded={handleEnded} preload="auto" className="hidden" />
 
           {lesson.lines.map((line, i) => (
             <LinePlayer
