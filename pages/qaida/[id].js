@@ -24,7 +24,6 @@ export default function LessonPage() {
 
   const [progress, setProgress] = useState(null);
   const [mode, setMode] = useState("lines"); // lines | quiz | result
-  const [uploadedAudio, setUploadedAudio] = useState({}); // lineId -> blob url, session only
   const [currentIndex, setCurrentIndex] = useState(-1);
   const [repeatCount, setRepeatCount] = useState(1);
   const [slow, setSlow] = useState(false);
@@ -72,12 +71,8 @@ export default function LessonPage() {
     );
   }
 
-  function audioUrlFor(line) {
-    return line.audioUrl || uploadedAudio[line.id] || null;
-  }
-
-  function handleUpload(lineId, url) {
-    setUploadedAudio((m) => ({ ...m, [lineId]: url }));
+  function hasAudioFor(line) {
+    return Boolean(line.audioUrl || line.audioUrls?.length);
   }
 
   function togglePauseResume() {
@@ -109,8 +104,7 @@ export default function LessonPage() {
 
   function playLine(index) {
     const line = lessonRef.current.lines[index];
-    const uploaded = uploadedAudio[line.id];
-    const urls = uploaded ? [uploaded] : line.audioUrls?.length ? line.audioUrls : line.audioUrl ? [line.audioUrl] : [];
+    const urls = line.audioUrls?.length ? line.audioUrls : line.audioUrl ? [line.audioUrl] : [];
     if (!urls.length || !audioRef.current) return;
     globalAudio.stop(); // never overlap Qaida line audio with recitation
     repeatsLeftRef.current = repeatCount;
@@ -216,13 +210,12 @@ export default function LessonPage() {
             <LinePlayer
               key={line.id}
               line={line}
-              hasAudio={!!audioUrlFor(line)}
+              hasAudio={hasAudioFor(line)}
               isActive={currentIndex === i}
               isPlaying={isPlaying && currentIndex === i}
               isPaused={!isPlaying && currentIndex === i}
               showPronunciation={prefs.showPronunciation}
               onPlay={() => toggleLine(i)}
-              onUpload={handleUpload}
             />
           ))}
 
