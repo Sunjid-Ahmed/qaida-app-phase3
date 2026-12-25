@@ -14,6 +14,7 @@ import {
 } from "../../lib/syncProgress";
 import { useAuth } from "../../components/AuthContext";
 import { useAudio } from "../../components/AudioProvider";
+import { useActiveLineScroll, ReturnToActiveButton } from "../../components/ActiveLineScroll";
 
 export default function LessonPage() {
   const router = useRouter();
@@ -46,6 +47,12 @@ export default function LessonPage() {
   useEffect(() => {
     if (lesson) lessonRef.current = lesson;
   }, [lesson]);
+
+  const activeLineId =
+    mode === "lines" && currentIndex >= 0 && lesson?.lines?.[currentIndex]
+      ? `qaida-line-${lesson.lines[currentIndex].id}`
+      : null;
+  const { offscreen, scrollToActive } = useActiveLineScroll(activeLineId, isPlaying);
 
   useEffect(() => {
     let active = true;
@@ -225,6 +232,7 @@ export default function LessonPage() {
           >
             কুইজ শুরু করুন
           </button>
+          <ReturnToActiveButton offscreen={offscreen} onClick={scrollToActive} />
         </div>
       )}
 
